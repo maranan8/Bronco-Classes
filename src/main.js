@@ -1,0 +1,254 @@
+import './styles.css';
+import { courses, areas } from './data.js';
+
+const icons = {
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8 8 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path></svg>',
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5v12Z"></path><path d="M4 7.5v12M8 7h8"></path></svg>',
+  filter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>',
+  external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>'
+};
+
+let state = {
+  query: '',
+  area: 'All areas',
+  level: 'All levels',
+  term: 'All terms',
+  favoritesOnly: false,
+  favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
+  selected: null
+};
+
+const app = document.querySelector('#app');
+
+function logo() {
+  return `<a class="brand" href="#" aria-label="Bronco Classes home">
+    <span class="brand-mark"><span>B</span></span>
+    <span>Bronco Classes</span>
+  </a>`;
+}
+
+function layout() {
+  app.innerHTML = `
+    <header class="site-header">
+      ${logo()}
+      <nav class="header-actions" aria-label="Primary navigation">
+        <button class="nav-link favorites-link" type="button">${icons.heart}<span>Saved</span><b class="saved-count">${state.favorites.size}</b></button>
+        <a class="nav-link" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer"><span>CPP Schedule</span>${icons.external}</a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle color theme">${document.documentElement.dataset.theme === 'dark' ? icons.sun : icons.moon}</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> Built for Broncos</div>
+          <h1>Find your next<br/><em>great class.</em></h1>
+          <p>Search Cal Poly Pomona courses without fighting the catalog.</p>
+          <div class="search-shell">
+            <span class="search-icon">${icons.search}</span>
+            <input id="hero-search" autocomplete="off" placeholder="Try “machine learning” or “CS 2400”" aria-label="Search courses" />
+            <kbd>⌘ K</kbd>
+            <div class="suggestions" hidden></div>
+          </div>
+          <div class="quick-links">
+            <span>Popular:</span>
+            <button data-query="data structures">Data structures</button>
+            <button data-query="artificial intelligence">AI</button>
+            <button data-query="web">Web development</button>
+          </div>
+        </div>
+        <div class="hero-badge" aria-hidden="true"><span class="badge-top">CAL POLY</span><strong>CPP</strong><span>POMONA</span></div>
+      </section>
+
+      <section class="catalog" id="catalog">
+        <div class="catalog-heading">
+          <div>
+            <p class="section-kicker">Explore the catalog</p>
+            <h2>Computer Science</h2>
+          </div>
+          <p class="catalog-intro">Browse the first department in Bronco Classes. More majors are on the way.</p>
+        </div>
+        <div class="toolbar">
+          <div class="filter-group" aria-label="Course filters">
+            <label>Area<select id="area-filter">${areas.map(a => `<option>${a}</option>`).join('')}</select></label>
+            <label>Level<select id="level-filter"><option>All levels</option><option value="1000">1000 level</option><option value="2000">2000 level</option><option value="3000">3000 level</option><option value="4000">4000 level</option></select></label>
+            <label>Term<select id="term-filter"><option>All terms</option><option>Fall</option><option>Spring</option><option>Summer</option></select></label>
+          </div>
+          <div class="result-count"></div>
+        </div>
+        <div class="active-search" hidden></div>
+        <div class="course-grid"></div>
+        <div class="empty-state" hidden>
+          <div>${icons.search}</div><h3>No classes found</h3><p>Try a different keyword or clear your filters.</p><button class="primary-button clear-filters">Clear filters</button>
+        </div>
+      </section>
+      <section class="coming-soon">
+        <span class="big-cp">CPP</span>
+        <div><p class="section-kicker">Growing with you</p><h2>More of Cal Poly Pomona,<br/>one department at a time.</h2><p>Computer Science is just the start. Engineering, business, science, and more are coming next.</p></div>
+        <button class="outline-button request-major">Request a major ${icons.arrow}</button>
+      </section>
+    </main>
+    <footer><div>${logo()}<p>An unofficial, student-made course explorer for Cal Poly Pomona.</p></div><div class="footer-meta"><span>Made with care in Pomona, CA</span><span>Course information may change. Always verify with the official catalog.</span></div></footer>
+    <div class="modal-backdrop" hidden><article class="course-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></article></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  `;
+  bindEvents();
+  renderCourses();
+}
+
+function filteredCourses() {
+  const words = state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return courses.filter(course => {
+    const haystack = `${course.code} ${course.title} ${course.description} ${course.tags.join(' ')} ${course.area}`.toLowerCase();
+    return words.every(word => haystack.includes(word)) &&
+      (state.area === 'All areas' || course.area === state.area) &&
+      (state.level === 'All levels' || course.level === state.level) &&
+      (state.term === 'All terms' || course.terms.includes(state.term)) &&
+      (!state.favoritesOnly || state.favorites.has(course.code));
+  });
+}
+
+function courseCard(course) {
+  const saved = state.favorites.has(course.code);
+  return `<article class="course-card" data-code="${course.code}" tabindex="0">
+    <div class="card-top"><span class="course-code">${course.code}</span><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
+    <h3>${course.title}</h3>
+    <p>${course.description}</p>
+    <div class="card-bottom"><div><span>${course.units} units</span><span>${course.area}</span></div><button class="round-arrow" aria-label="View ${course.code}">${icons.arrow}</button></div>
+  </article>`;
+}
+
+function renderCourses() {
+  const results = filteredCourses();
+  const grid = document.querySelector('.course-grid');
+  grid.innerHTML = results.map(courseCard).join('');
+  document.querySelector('.result-count').textContent = `${results.length} ${results.length === 1 ? 'course' : 'courses'}`;
+  document.querySelector('.empty-state').hidden = results.length !== 0;
+  document.querySelector('.saved-count').textContent = state.favorites.size;
+  document.querySelector('.favorites-link').classList.toggle('active', state.favoritesOnly);
+  const active = document.querySelector('.active-search');
+  active.hidden = !state.query;
+  active.innerHTML = state.query ? `Showing results for <strong>“${escapeHtml(state.query)}”</strong><button aria-label="Clear search">${icons.close}</button>` : '';
+}
+
+function showSuggestions(value) {
+  const box = document.querySelector('.suggestions');
+  if (!value.trim()) { box.hidden = true; return; }
+  const found = courses.filter(c => `${c.code} ${c.title} ${c.tags}`.toLowerCase().includes(value.toLowerCase())).slice(0, 5);
+  if (!found.length) { box.hidden = true; return; }
+  box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${c.title}</span><small>${c.units} units</small></button>`).join('');
+  box.hidden = false;
+}
+
+function openCourse(code) {
+  const course = courses.find(c => c.code === code);
+  if (!course) return;
+  state.selected = course;
+  const saved = state.favorites.has(code);
+  const modal = document.querySelector('.course-modal');
+  modal.innerHTML = `
+    <button class="modal-close icon-button" aria-label="Close course details">${icons.close}</button>
+    <div class="modal-code">${course.code}</div>
+    <h2 id="modal-title">${course.title}</h2>
+    <div class="modal-pills"><span>${course.units} units</span><span>${course.area}</span><span>${course.level} level</span></div>
+    <p class="modal-description">${course.description}</p>
+    <div class="detail-block"><span>Typically offered</span><strong>${course.terms.join(' · ')}</strong></div>
+    <div class="detail-block"><span>Prerequisites</span><strong>${course.prerequisite}</strong></div>
+    <div class="topic-list">${course.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    <div class="modal-actions"><button class="primary-button modal-save ${saved ? 'is-saved' : ''}" data-save="${course.code}">${icons.heart} ${saved ? 'Saved to my classes' : 'Save this class'}</button><a href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer">Check live schedule ${icons.external}</a></div>
+    <p class="data-note">Planning preview — confirm prerequisites and availability in the official CPP catalog.</p>`;
+  document.querySelector('.modal-backdrop').hidden = false;
+  document.body.classList.add('modal-open');
+  modal.querySelector('.modal-close').focus();
+}
+
+function closeModal() {
+  document.querySelector('.modal-backdrop').hidden = true;
+  document.body.classList.remove('modal-open');
+  state.selected = null;
+}
+
+function toggleSave(code) {
+  state.favorites.has(code) ? state.favorites.delete(code) : state.favorites.add(code);
+  localStorage.setItem('bronco-favorites', JSON.stringify([...state.favorites]));
+  showToast(state.favorites.has(code) ? `${code} saved to your classes` : `${code} removed from saved`);
+  renderCourses();
+  if (state.selected?.code === code) openCourse(code);
+}
+
+function showToast(message) {
+  const toast = document.querySelector('.toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function runSearch(value) {
+  state.query = value.trim();
+  document.querySelector('#hero-search').value = value;
+  document.querySelector('.suggestions').hidden = true;
+  renderCourses();
+  document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearFilters() {
+  state = { ...state, query: '', area: 'All areas', level: 'All levels', term: 'All terms', favoritesOnly: false };
+  document.querySelector('#hero-search').value = '';
+  document.querySelector('#area-filter').value = 'All areas';
+  document.querySelector('#level-filter').value = 'All levels';
+  document.querySelector('#term-filter').value = 'All terms';
+  renderCourses();
+}
+
+function bindEvents() {
+  const input = document.querySelector('#hero-search');
+  input.addEventListener('input', e => showSuggestions(e.target.value));
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(e.target.value); if (e.key === 'Escape') document.querySelector('.suggestions').hidden = true; });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && !document.querySelector('.modal-backdrop').hidden) closeModal();
+  });
+  document.querySelectorAll('.quick-links button').forEach(button => button.addEventListener('click', () => runSearch(button.dataset.query)));
+  document.querySelector('#area-filter').addEventListener('change', e => { state.area = e.target.value; renderCourses(); });
+  document.querySelector('#level-filter').addEventListener('change', e => { state.level = e.target.value; renderCourses(); });
+  document.querySelector('#term-filter').addEventListener('change', e => { state.term = e.target.value; renderCourses(); });
+  document.querySelector('.favorites-link').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; renderCourses(); document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' }); });
+  document.querySelector('.theme-toggle').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('bronco-theme', next);
+    document.querySelector('.theme-toggle').innerHTML = next === 'dark' ? icons.sun : icons.moon;
+  });
+  document.querySelector('.modal-backdrop').addEventListener('click', e => { if (e.target.classList.contains('modal-backdrop')) closeModal(); });
+  document.querySelector('.course-grid').addEventListener('keydown', e => {
+    const card = e.target.closest('.course-card');
+    if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCourse(card.dataset.code); }
+  });
+  document.querySelector('.clear-filters').addEventListener('click', clearFilters);
+  document.querySelector('.request-major').addEventListener('click', () => showToast('Major requests are opening soon!'));
+  document.addEventListener('click', e => {
+    const searchClear = e.target.closest('.active-search button');
+    if (searchClear) { state.query = ''; input.value = ''; renderCourses(); return; }
+    const save = e.target.closest('[data-save]');
+    if (save) { e.stopPropagation(); toggleSave(save.dataset.save); return; }
+    const suggestion = e.target.closest('[data-course]');
+    if (suggestion) { openCourse(suggestion.dataset.course); document.querySelector('.suggestions').hidden = true; return; }
+    const card = e.target.closest('.course-card');
+    if (card) openCourse(card.dataset.code);
+    if (e.target.closest('.modal-close')) closeModal();
+  });
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+}
+
+const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+document.documentElement.dataset.theme = preferredTheme;
+layout();
