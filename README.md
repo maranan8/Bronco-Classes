@@ -18,6 +18,8 @@ Create a production build with `npm run build`.
 - Course detail views with prerequisite and topic summaries
 - Historical average GPA for every course with released grade data
 - Current-term CPP instructors and section meeting details
+- Searchable Computer Science instructor directory with current teaching assignments
+- Sourced professor profiles covering education, career background, and research interests
 - Clearly attributed Rate My Professors score summaries when an exact profile is matched
 - Saved classes persisted in the browser
 - Dark mode and responsive desktop/mobile layouts
@@ -30,7 +32,7 @@ Refresh the public schedule data with:
 npm run data:schedule
 ```
 
-The importer queries CPP's public schedule for the current default term and regenerates `src/schedule-data.js`. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+The importer queries CPP's public schedule for the current default term and regenerates `src/schedule-data.js`. Curated faculty biographies live in `src/professors-data.js`; instructors who appear in the schedule remain searchable even when a detailed official profile has not yet been matched. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
 
 Historical GPA snapshots live in `src/gpa-data.js`. The values are course-level aggregates published by [MyClassGrades](https://myclassgrades.com/school/cpp/subject/cs), which says its distributions come from official university records released under public-records law. MyClassGrades is independent of CPP. Each GPA is shown with its underlying student-record count and links to the corresponding distribution; courses with no released record are labeled unavailable.
 
