@@ -16,6 +16,7 @@ Create a production build with `npm run build`.
 - Keyword and course-code search with live suggestions
 - Area, level, and typical-term filters
 - Course detail views with prerequisite and topic summaries
+- Historical average GPA for every course with released grade data
 - Current-term CPP instructors and section meeting details
 - Clearly attributed Rate My Professors score summaries when an exact profile is matched
 - Saved classes persisted in the browser
@@ -30,5 +31,7 @@ npm run data:schedule
 ```
 
 The importer queries CPP's public schedule for the current default term and regenerates `src/schedule-data.js`. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+
+Historical GPA snapshots live in `src/gpa-data.js`. The values are course-level aggregates published by [MyClassGrades](https://myclassgrades.com/school/cpp/subject/cs), which says its distributions come from official university records released under public-records law. MyClassGrades is independent of CPP. Each GPA is shown with its underlying student-record count and links to the corresponding distribution; courses with no released record are labeled unavailable.
 
 `npm run check:data` verifies every displayed course code, title, unit count, and current-term filter against the imported CPP schedule. It runs automatically before every production build.

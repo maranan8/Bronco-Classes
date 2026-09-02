@@ -2,6 +2,9 @@ import './styles.css';
 import { courses, areas } from './data.js';
 import { scheduleData } from './schedule-data.js';
 import { professorRatings } from './ratings-data.js';
+import { gpaData, gpaSourceUrl } from './gpa-data.js';
+import { rankCourses } from './course-search.js';
+import { redditSearchUrl } from './reddit-search.js';
 
 const icons = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>',
@@ -12,8 +15,12 @@ const icons = {
   heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V5H6.5A2.5 2.5 0 0 0 4 7.5v12Z"></path><path d="M4 7.5v12M8 7h8"></path></svg>',
   filter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>',
-  external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>'
-  ,star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z"></path></svg>'
+  external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z"></path></svg>',
+  expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg>',
+  collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"></path></svg>',
+  reddit: '<svg class="action-logo reddit-logo" viewBox="0 0 24 24" aria-hidden="true"><circle class="reddit-face" cx="12" cy="13" r="7.5"></circle><circle class="reddit-eye" cx="9.25" cy="12.5" r="1"></circle><circle class="reddit-eye" cx="14.75" cy="12.5" r="1"></circle><path d="M9 16c1.7 1.1 4.3 1.1 6 0M12.5 5.5l1-3 3.25.75"></path><circle cx="18" cy="3.5" r="1.5"></circle><path d="M5.3 10.2a2.2 2.2 0 1 0-1.1 4.1M18.7 10.2a2.2 2.2 0 1 1 1.1 4.1"></path></svg>',
+  bronco: '<svg class="action-logo bronco-logo" viewBox="0 0 32 24" aria-hidden="true"><path class="bronco-shield" d="M3 3.5 16 1l13 2.5v8.7c0 5.1-5.2 8.6-13 10.8C8.2 20.8 3 17.3 3 12.2Z"></path><text x="16" y="15.2" text-anchor="middle">CPP</text></svg>'
 };
 
 let state = {
@@ -23,7 +30,8 @@ let state = {
   term: 'All terms',
   favoritesOnly: false,
   favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
-  selected: null
+  selected: null,
+  fullScreen: false
 };
 
 const app = document.querySelector('#app');
@@ -105,27 +113,39 @@ function layout() {
 }
 
 function filteredCourses() {
-  const words = state.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return courses.filter(course => {
-    const instructors = (scheduleData.courses[course.code] || []).map((section) => section.instructor).join(' ');
-    const haystack = `${course.code} ${course.title} ${course.description} ${course.tags.join(' ')} ${course.area} ${instructors}`.toLowerCase();
-    return words.every(word => haystack.includes(word)) &&
-      (state.area === 'All areas' || course.area === state.area) &&
+  const filtered = courses.filter(course =>
+    (state.area === 'All areas' || course.area === state.area) &&
       (state.level === 'All levels' || course.level === state.level) &&
       (state.term === 'All terms' || course.terms.includes(state.term)) &&
-      (!state.favoritesOnly || state.favorites.has(course.code));
-  });
+      (!state.favoritesOnly || state.favorites.has(course.code))
+  );
+  return rankCourses(filtered, state.query, course =>
+    (scheduleData.courses[course.code] || []).map((section) => section.instructor).join(' ')
+  );
 }
 
 function courseCard(course) {
   const saved = state.favorites.has(course.code);
   const instructorCount = uniqueInstructors(course.code).length;
+  const gradeRecord = gpaData.courses[course.code];
   return `<article class="course-card" data-code="${course.code}" tabindex="0">
-    <div class="card-top"><span class="course-code">${course.code}</span><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
+    <div class="card-top"><div class="course-identifiers"><span class="course-code">${course.code}</span><span class="gpa-badge ${gradeRecord ? '' : 'unavailable'}" title="${gradeRecord ? `Historical average across ${gradeRecord.records.toLocaleString()} grade records` : 'No historical grade record is available for this course'}">${gradeRecord ? `<strong>${gradeRecord.average.toFixed(2)}</strong> avg GPA` : 'GPA unavailable'}</span></div><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
     <h3>${course.title}</h3>
     <p>${course.description}</p>
     <div class="card-bottom"><div><span>${course.units} units</span><span>${course.area}</span>${instructorCount ? `<span>${instructorCount} ${instructorCount === 1 ? 'professor' : 'professors'}</span>` : ''}</div><button class="round-arrow" aria-label="View ${course.code}">${icons.arrow}</button></div>
   </article>`;
+}
+
+function gpaDetail(course) {
+  const record = gpaData.courses[course.code];
+  if (!record) {
+    return `<div class="detail-block gpa-detail"><span>Historical average GPA</span><strong>Not available for this course</strong></div>`;
+  }
+  const legacyNote = record.sourceCourse ? ` · listed as ${record.sourceCourse}` : '';
+  return `<div class="detail-block gpa-detail">
+    <span>Historical average GPA</span>
+    <strong><a href="${gpaSourceUrl(course.code)}" target="_blank" rel="noreferrer">${record.average.toFixed(2)} / 4.00 ${icons.external}</a><small>${record.records.toLocaleString()} student grade records${legacyNote}</small></strong>
+  </div>`;
 }
 
 function normalizeName(name) {
@@ -183,7 +203,7 @@ function renderCourses() {
 function showSuggestions(value) {
   const box = document.querySelector('.suggestions');
   if (!value.trim()) { box.hidden = true; return; }
-  const found = courses.filter(c => `${c.code} ${c.title} ${c.tags}`.toLowerCase().includes(value.toLowerCase())).slice(0, 5);
+  const found = rankCourses(courses, value).slice(0, 5);
   if (!found.length) { box.hidden = true; return; }
   box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${c.title}</span><small>${c.units} units</small></button>`).join('');
   box.hidden = false;
@@ -194,28 +214,48 @@ function openCourse(code) {
   if (!course) return;
   state.selected = course;
   const saved = state.favorites.has(code);
+  const redditUrl = redditSearchUrl(course.code, uniqueInstructors(course.code));
   const modal = document.querySelector('.course-modal');
   modal.innerHTML = `
-    <button class="modal-close icon-button" aria-label="Close course details">${icons.close}</button>
+    <div class="modal-controls">
+      <button class="modal-fullscreen icon-button" type="button" aria-label="Open ${course.code} in full screen" aria-pressed="${state.fullScreen}">${state.fullScreen ? icons.collapse : icons.expand}</button>
+      <button class="modal-close icon-button" type="button" aria-label="Close course details">${icons.close}</button>
+    </div>
     <div class="modal-code">${course.code}</div>
     <h2 id="modal-title">${course.title}</h2>
     <div class="modal-pills"><span>${course.units} units</span><span>${course.area}</span><span>${course.level} level</span></div>
     <p class="modal-description">${course.description}</p>
     <div class="detail-block"><span>Typically offered</span><strong>${course.terms.join(' · ')}</strong></div>
+    ${gpaDetail(course)}
     <div class="detail-block"><span>Prerequisites</span><strong>${course.prerequisite}</strong></div>
     <div class="topic-list">${course.tags.map(t => `<span>${t}</span>`).join('')}</div>
     ${professorSection(course)}
-    <div class="modal-actions"><button class="primary-button modal-save ${saved ? 'is-saved' : ''}" data-save="${course.code}">${icons.heart} ${saved ? 'Saved to my classes' : 'Save this class'}</button><a href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer">Check live schedule ${icons.external}</a></div>
-    <p class="data-note">Planning preview — confirm prerequisites and availability in the official CPP catalog.</p>`;
+    <div class="modal-actions"><button class="modal-action modal-save ${saved ? 'is-saved' : ''}" data-save="${course.code}">${icons.heart}<span>${saved ? 'Saved to my classes' : 'Save this class'}</span></button><a class="modal-action reddit-search-button" href="${redditUrl}" target="_blank" rel="noopener noreferrer" aria-label="Search r/CalPolyPomona for ${course.code}">${icons.reddit}<span>Search Reddit</span></a><a class="modal-action schedule-button" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer">${icons.bronco}<span>Check live schedule</span></a></div>
+    <p class="data-note">GPA is a historical course average from <a href="${gpaData.metadata.source}" target="_blank" rel="noreferrer">${gpaData.metadata.sourceName}</a>, which describes its data as official CPP records released under California public-records law. It is not a prediction or a CPP endorsement. Snapshot checked ${gpaData.metadata.accessed}. Planning preview — confirm prerequisites and availability in the official CPP catalog.</p>`;
   document.querySelector('.modal-backdrop').hidden = false;
+  document.querySelector('.modal-backdrop').classList.toggle('is-fullscreen', state.fullScreen);
   document.body.classList.add('modal-open');
   modal.querySelector('.modal-close').focus();
 }
 
+function toggleFullScreen() {
+  const modal = document.querySelector('.course-modal');
+  const button = modal.querySelector('.modal-fullscreen');
+  if (!button || !state.selected) return;
+  state.fullScreen = !state.fullScreen;
+  document.querySelector('.modal-backdrop').classList.toggle('is-fullscreen', state.fullScreen);
+  button.innerHTML = state.fullScreen ? icons.collapse : icons.expand;
+  button.setAttribute('aria-pressed', String(state.fullScreen));
+  button.setAttribute('aria-label', `${state.fullScreen ? 'Exit full screen for' : 'Open'} ${state.selected.code}${state.fullScreen ? '' : ' in full screen'}`);
+}
+
 function closeModal() {
-  document.querySelector('.modal-backdrop').hidden = true;
+  const backdrop = document.querySelector('.modal-backdrop');
+  backdrop.hidden = true;
+  backdrop.classList.remove('is-fullscreen');
   document.body.classList.remove('modal-open');
   state.selected = null;
+  state.fullScreen = false;
 }
 
 function toggleSave(code) {
@@ -286,6 +326,7 @@ function bindEvents() {
     if (suggestion) { openCourse(suggestion.dataset.course); document.querySelector('.suggestions').hidden = true; return; }
     const card = e.target.closest('.course-card');
     if (card) openCourse(card.dataset.code);
+    if (e.target.closest('.modal-fullscreen')) toggleFullScreen();
     if (e.target.closest('.modal-close')) closeModal();
   });
 }
