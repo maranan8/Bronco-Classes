@@ -7,6 +7,18 @@ import { rankCourses } from './course-search.js';
 import { redditSearchUrl } from './reddit-search.js';
 import { professorProfiles, professorMetadata } from './professors-data.js';
 import { filterProfessors } from './professor-search.js';
+import {
+  authConfigured,
+  currentSession,
+  importSavedCourses,
+  loadUserData,
+  saveProfile,
+  setCourseSaved,
+  signIn,
+  signOut,
+  signUp,
+  watchAuth
+} from './auth.js';
 
 const icons = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>',
@@ -23,7 +35,8 @@ const icons = {
   expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg>',
   collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"></path></svg>',
   reddit: '<svg class="action-logo reddit-logo" viewBox="0 0 24 24" aria-hidden="true"><circle class="reddit-face" cx="12" cy="13" r="7.5"></circle><circle class="reddit-eye" cx="9.25" cy="12.5" r="1"></circle><circle class="reddit-eye" cx="14.75" cy="12.5" r="1"></circle><path d="M9 16c1.7 1.1 4.3 1.1 6 0M12.5 5.5l1-3 3.25.75"></path><circle cx="18" cy="3.5" r="1.5"></circle><path d="M5.3 10.2a2.2 2.2 0 1 0-1.1 4.1M18.7 10.2a2.2 2.2 0 1 1 1.1 4.1"></path></svg>',
-  bronco: '<svg class="action-logo bronco-logo" viewBox="0 0 32 24" aria-hidden="true"><path class="bronco-shield" d="M3 3.5 16 1l13 2.5v8.7c0 5.1-5.2 8.6-13 10.8C8.2 20.8 3 17.3 3 12.2Z"></path><text x="16" y="15.2" text-anchor="middle">CPP</text></svg>'
+  bronco: '<svg class="action-logo bronco-logo" viewBox="0 0 32 24" aria-hidden="true"><path class="bronco-shield" d="M3 3.5 16 1l13 2.5v8.7c0 5.1-5.2 8.6-13 10.8C8.2 20.8 3 17.3 3 12.2Z"></path><text x="16" y="15.2" text-anchor="middle">CPP</text></svg>',
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>'
 };
 
 let state = {
@@ -36,6 +49,10 @@ let state = {
   courseDepartmentOpen: false,
   professorDepartmentOpen: false,
   favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
+  user: null,
+  profile: null,
+  completedCourses: [],
+  authReady: !authConfigured,
   selected: null,
   selectedType: null,
   fullScreen: false
@@ -58,6 +75,7 @@ function layout() {
         <button class="nav-link professors-link" type="button">${icons.people}<span>Professors</span></button>
         <button class="nav-link favorites-link" type="button">${icons.heart}<span>Saved</span><b class="saved-count">${state.favorites.size}</b></button>
         <a class="nav-link" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer"><span>CPP Schedule</span>${icons.external}</a>
+        <button class="nav-link account-link" type="button">${icons.user}<span>${accountLabel()}</span></button>
         <button class="icon-button theme-toggle" type="button" aria-label="Toggle color theme">${document.documentElement.dataset.theme === 'dark' ? icons.sun : icons.moon}</button>
       </nav>
     </header>
@@ -159,6 +177,17 @@ function layout() {
   bindEvents();
   renderCourses();
   renderProfessors();
+}
+
+function accountLabel() {
+  if (!state.authReady) return 'Loading…';
+  if (!state.user) return 'Log in';
+  return state.profile?.display_name || state.user.email?.split('@')[0] || 'Profile';
+}
+
+function updateAccountButton() {
+  const label = document.querySelector('.account-link span');
+  if (label) label.textContent = accountLabel();
 }
 
 function filteredCourses() {
@@ -400,10 +429,108 @@ function closeModal() {
   state.fullScreen = false;
 }
 
-function toggleSave(code) {
-  state.favorites.has(code) ? state.favorites.delete(code) : state.favorites.add(code);
-  localStorage.setItem('bronco-favorites', JSON.stringify([...state.favorites]));
-  showToast(state.favorites.has(code) ? `${code} saved to your classes` : `${code} removed from saved`);
+function openAuthModal(mode = 'signin') {
+  state.selected = null;
+  state.selectedType = 'auth';
+  const modal = document.querySelector('.course-modal');
+  if (!authConfigured) {
+    modal.innerHTML = `
+      <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close">${icons.close}</button></div>
+      <div class="modal-code">Setup required</div>
+      <h2 id="modal-title">Connect user accounts</h2>
+      <div class="auth-setup"><p>Saved classes are staying in this browser until Supabase is connected.</p><ol><li>Create a Supabase project.</li><li>Run <code>supabase/schema.sql</code> in its SQL editor.</li><li>Copy <code>.env.example</code> to <code>.env</code> and add the project URL and anon key.</li><li>Restart the development server.</li></ol></div>`;
+  } else {
+    const signingUp = mode === 'signup';
+    modal.innerHTML = `
+      <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close login">${icons.close}</button></div>
+      <div class="modal-code">Your Bronco Classes account</div>
+      <h2 id="modal-title">${signingUp ? 'Create your account' : 'Welcome back'}</h2>
+      <p class="auth-intro">${signingUp ? 'Keep your classes and academic profile available on any device.' : 'Log in to see your saved classes and profile.'}</p>
+      <div class="auth-tabs" role="tablist"><button class="${signingUp ? '' : 'active'}" type="button" data-auth-mode="signin">Log in</button><button class="${signingUp ? 'active' : ''}" type="button" data-auth-mode="signup">Sign up</button></div>
+      <form class="auth-form" data-mode="${signingUp ? 'signup' : 'signin'}">
+        ${signingUp ? '<label>Name<input name="displayName" autocomplete="name" required maxlength="80" placeholder="Billy Bronco"></label>' : ''}
+        <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="${signingUp ? 'new-password' : 'current-password'}" required minlength="8" placeholder="At least 8 characters"></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="primary-button auth-submit" type="submit">${signingUp ? 'Create account' : 'Log in'}</button>
+      </form>`;
+  }
+  document.querySelector('.modal-backdrop').hidden = false;
+  document.body.classList.add('modal-open');
+  modal.querySelector('input, .modal-close').focus();
+}
+
+function openProfile() {
+  if (!state.user) { openAuthModal(); return; }
+  state.selected = null;
+  state.selectedType = 'profile';
+  const profile = state.profile || {};
+  const classYears = Array.from({ length: 10 }, (_, index) => new Date().getFullYear() - 2 + index);
+  const modal = document.querySelector('.course-modal');
+  modal.innerHTML = `
+    <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close profile">${icons.close}</button></div>
+    <div class="modal-code">Academic profile</div>
+    <h2 id="modal-title">Plan what comes next</h2>
+    <p class="auth-intro">This information is private to your account and lays the groundwork for degree progress.</p>
+    <form class="profile-form">
+      <div class="form-row"><label>Name<input name="displayName" autocomplete="name" maxlength="80" value="${escapeHtml(profile.display_name || '')}"></label><label>Class year<select name="classYear"><option value="">Select year</option>${classYears.map(year => `<option value="${year}" ${Number(profile.class_year) === year ? 'selected' : ''}>${year}</option>`).join('')}</select></label></div>
+      <label>Major<input name="major" maxlength="120" value="${escapeHtml(profile.major || '')}" placeholder="Computer Science"></label>
+      <label>Courses already taken<textarea name="completedCourses" rows="4" placeholder="CS 1300, CS 1400, MAT 1140">${escapeHtml(state.completedCourses.join(', '))}</textarea><small>Enter course codes separated by commas. These will power the future degree progress tracker.</small></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="profile-actions"><button class="primary-button" type="submit">Save profile</button><button class="secondary-button sign-out-button" type="button">Log out</button></div>
+    </form>`;
+  document.querySelector('.modal-backdrop').hidden = false;
+  document.body.classList.add('modal-open');
+  modal.querySelector('input').focus();
+}
+
+async function handleSession(session) {
+  state.authReady = true;
+  state.user = session?.user || null;
+  if (!state.user) {
+    state.profile = null;
+    state.completedCourses = [];
+    if (authConfigured) state.favorites = new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]'));
+    updateAccountButton();
+    renderCourses();
+    return;
+  }
+
+  try {
+    const localFavorites = JSON.parse(localStorage.getItem('bronco-favorites') || '[]');
+    if (localFavorites.length) {
+      await importSavedCourses(state.user.id, localFavorites);
+      localStorage.removeItem('bronco-favorites');
+    }
+    const userData = await loadUserData(state.user.id);
+    state.profile = userData.profile;
+    state.favorites = new Set(userData.savedCourses);
+    state.completedCourses = userData.completedCourses;
+  } catch (error) {
+    showToast(`Could not load your account: ${error.message}`);
+  }
+  updateAccountButton();
+  renderCourses();
+}
+
+async function toggleSave(code) {
+  if (authConfigured && !state.user) {
+    openAuthModal();
+    showToast('Log in to sync saved classes');
+    return;
+  }
+  const wasSaved = state.favorites.has(code);
+  wasSaved ? state.favorites.delete(code) : state.favorites.add(code);
+  if (!state.user) localStorage.setItem('bronco-favorites', JSON.stringify([...state.favorites]));
+  try {
+    if (state.user) await setCourseSaved(state.user.id, code, !wasSaved);
+  } catch (error) {
+    wasSaved ? state.favorites.add(code) : state.favorites.delete(code);
+    showToast(`Could not update saved classes: ${error.message}`);
+    renderCourses();
+    return;
+  }
+  showToast(!wasSaved ? `${code} saved to your classes` : `${code} removed from saved`);
   renderCourses();
   if (state.selected?.code === code) openCourse(code);
 }
@@ -463,6 +590,7 @@ function bindEvents() {
   document.querySelector('#term-filter').addEventListener('change', e => { state.term = e.target.value; renderCourses(); });
   document.querySelector('.favorites-link').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; setDepartmentOpen('courses', true); renderCourses(); document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' }); });
   document.querySelector('.professors-link').addEventListener('click', () => document.querySelector('#professors').scrollIntoView({ behavior: 'smooth' }));
+  document.querySelector('.account-link').addEventListener('click', () => state.user ? openProfile() : openAuthModal());
   professorInput.addEventListener('input', (event) => { state.professorQuery = event.target.value.trim(); renderProfessors(); });
   document.querySelectorAll('[data-professor-query]').forEach((button) => button.addEventListener('click', () => {
     state.professorQuery = button.dataset.professorQuery;
@@ -486,7 +614,80 @@ function bindEvents() {
   });
   document.querySelector('.clear-filters').addEventListener('click', clearFilters);
   document.querySelector('.request-major').addEventListener('click', () => showToast('Major requests are opening soon!'));
+  document.addEventListener('submit', async (event) => {
+    const authForm = event.target.closest('.auth-form');
+    if (authForm) {
+      event.preventDefault();
+      const submit = authForm.querySelector('[type="submit"]');
+      const errorBox = authForm.querySelector('.form-error');
+      const data = new FormData(authForm);
+      submit.disabled = true;
+      submit.textContent = authForm.dataset.mode === 'signup' ? 'Creating account…' : 'Logging in…';
+      errorBox.hidden = true;
+      try {
+        if (authForm.dataset.mode === 'signup') {
+          const result = await signUp(data.get('email'), data.get('password'), data.get('displayName'));
+          if (!result.session) {
+            authForm.innerHTML = '<div class="auth-confirmation"><strong>Check your email</strong><p>Use the confirmation link we sent you, then come back to log in.</p></div>';
+            return;
+          }
+        } else {
+          await signIn(data.get('email'), data.get('password'));
+        }
+        closeModal();
+        showToast('You are logged in');
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.hidden = false;
+        submit.disabled = false;
+        submit.textContent = authForm.dataset.mode === 'signup' ? 'Create account' : 'Log in';
+      }
+      return;
+    }
+
+    const profileForm = event.target.closest('.profile-form');
+    if (profileForm) {
+      event.preventDefault();
+      const submit = profileForm.querySelector('[type="submit"]');
+      const errorBox = profileForm.querySelector('.form-error');
+      const data = new FormData(profileForm);
+      const completedCourses = [...new Set(String(data.get('completedCourses'))
+        .split(',')
+        .map(code => code.trim().toUpperCase().replace(/\s+/g, ' '))
+        .filter(Boolean))];
+      submit.disabled = true;
+      submit.textContent = 'Saving…';
+      errorBox.hidden = true;
+      try {
+        await saveProfile(state.user.id, {
+          displayName: String(data.get('displayName')),
+          major: String(data.get('major')),
+          classYear: data.get('classYear') ? Number(data.get('classYear')) : null
+        }, completedCourses);
+        state.profile = {
+          display_name: String(data.get('displayName')).trim(),
+          major: String(data.get('major')).trim(),
+          class_year: data.get('classYear') ? Number(data.get('classYear')) : null
+        };
+        state.completedCourses = completedCourses;
+        updateAccountButton();
+        closeModal();
+        showToast('Profile saved');
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.hidden = false;
+        submit.disabled = false;
+        submit.textContent = 'Save profile';
+      }
+    }
+  });
   document.addEventListener('click', e => {
+    const authMode = e.target.closest('[data-auth-mode]');
+    if (authMode) { openAuthModal(authMode.dataset.authMode); return; }
+    if (e.target.closest('.sign-out-button')) {
+      signOut().then(() => { closeModal(); showToast('You are logged out'); }).catch(error => showToast(error.message));
+      return;
+    }
     const searchClear = e.target.closest('.active-search button');
     if (searchClear) { state.query = ''; input.value = ''; renderCourses(); return; }
     const save = e.target.closest('[data-save]');
@@ -511,6 +712,14 @@ function escapeHtml(value) {
 const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = preferredTheme;
 layout();
+if (authConfigured) {
+  currentSession().then(handleSession).catch(error => {
+    state.authReady = true;
+    updateAccountButton();
+    showToast(`Could not start login: ${error.message}`);
+  });
+  watchAuth(handleSession);
+}
 const linkedCourse = new URLSearchParams(location.search).get('course');
 if (linkedCourse) openCourse(linkedCourse.toUpperCase());
 const linkedProfessor = new URLSearchParams(location.search).get('professor');

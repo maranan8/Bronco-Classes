@@ -28,7 +28,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -44,6 +44,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .nav-link b { min-width: 19px; height: 19px; padding: 0 5px; display: grid; place-items: center; border-radius: 99px; background: var(--gold); color: #17432f; font-size: 11px; }
 .icon-button { width: 40px; height: 40px; border: 0; border-radius: 12px; display: grid; place-items: center; color: inherit; background: rgba(255,255,255,.1); cursor: pointer; }
 .icon-button:hover { background: rgba(255,255,255,.2); }
+.account-link { max-width: 155px; }
+.account-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .hero { min-height: 660px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 124px clamp(24px, 9vw, 140px) 72px; color: white; background: radial-gradient(circle at 83% 38%, rgba(255,184,28,.2), transparent 18%), linear-gradient(128deg, #063f2a 0%, #0a5d3b 48%, #08724a 100%); }
 .hero:after { content: ''; width: 500px; height: 500px; border: 110px solid rgba(255,255,255,.045); border-radius: 50%; position: absolute; right: -110px; top: 70px; }
@@ -216,6 +218,33 @@ footer > div:first-child p { margin: 20px 0 0; color: #97b6a5; font-size: 13px; 
 .toast { position: fixed; z-index: 200; left: 50%; bottom: 25px; padding: 12px 18px; transform: translate(-50%, 30px); opacity: 0; border-radius: 10px; background: #14231b; color: white; box-shadow: var(--shadow); font-size: 13px; pointer-events: none; transition: .25s; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
+.auth-intro { margin: -5px 0 24px; color: var(--muted); line-height: 1.6; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 22px; padding: 4px; border-radius: 11px; background: var(--paper); }
+.auth-tabs button { padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+.auth-tabs button.active { background: var(--card); color: var(--green-2); box-shadow: 0 2px 10px rgba(14,54,37,.08); }
+.auth-form, .profile-form { display: flex; flex-direction: column; gap: 17px; }
+.auth-form label, .profile-form label { display: flex; flex-direction: column; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.auth-form input, .profile-form input, .profile-form select, .profile-form textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: var(--paper); color: var(--ink); font-weight: 500; }
+.auth-form input:focus, .profile-form input:focus, .profile-form select:focus, .profile-form textarea:focus { border-color: var(--green-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green-2) 15%, transparent); }
+.profile-form textarea { resize: vertical; line-height: 1.5; }
+.profile-form label small { color: var(--muted); font-size: 10px; font-weight: 500; line-height: 1.5; }
+.auth-submit { width: 100%; margin-top: 3px; }
+.auth-form button:disabled, .profile-form button:disabled { cursor: wait; opacity: .65; }
+.form-error { margin: 0; padding: 10px 12px; border-radius: 8px; background: #fff0ed; color: #a52d20; font-size: 12px; }
+:root[data-theme="dark"] .form-error { background: #40231e; color: #ffaaa0; }
+.form-error[hidden] { display: none; }
+.auth-confirmation { padding: 25px; border-radius: 12px; background: var(--green-3); text-align: center; }
+.auth-confirmation strong { color: var(--green-2); font: 700 19px 'Manrope'; }
+.auth-confirmation p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+.auth-setup { padding: 18px 20px; border-radius: 12px; background: var(--paper); color: var(--muted); line-height: 1.65; }
+.auth-setup p { margin-top: 0; }
+.auth-setup ol { margin-bottom: 0; padding-left: 20px; }
+.auth-setup code { color: var(--green-2); font-weight: 700; }
+.form-row { display: grid; grid-template-columns: 1fr 155px; gap: 12px; }
+.profile-actions { display: flex; gap: 10px; padding-top: 4px; }
+.secondary-button { padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+.secondary-button:hover { border-color: var(--green-2); color: var(--green-2); }
+
 .professor-directory { padding: 92px clamp(24px, 6vw, 90px) 100px; background: var(--card); }
 .professor-directory-heading { max-width: 1220px; margin: 0 auto 34px; display: flex; align-items: end; justify-content: space-between; gap: 50px; }
 .professor-directory-heading h2 { margin: 7px 0 0; font: 800 clamp(32px, 4vw, 49px) 'Manrope'; letter-spacing: -2px; }
@@ -353,6 +382,7 @@ footer > div:first-child p { margin: 20px 0 0; color: #97b6a5; font-size: 13px; 
   .professor-profile-intro { padding-right: 35px; align-items: flex-start; }
   .professor-avatar.profile { width: 58px; height: 58px; border-radius: 16px; }
   .profile-facts, .profile-course-list { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
   .profile-source { align-items: flex-start; flex-direction: column; }
   .rating-profile a { grid-template-columns: auto auto 1fr; }
   .rating-profile a > svg:last-child { display: none; }

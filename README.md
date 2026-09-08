@@ -22,7 +22,27 @@ Create a production build with `npm run build`.
 - Sourced professor profiles covering education, career background, and research interests
 - Clearly attributed Rate My Professors score summaries when an exact profile is matched
 - Saved classes persisted in the browser
+- Optional user accounts with cloud-synced saved classes
+- Private academic profiles for major, class year, and completed courses
 - Dark mode and responsive desktop/mobile layouts
+
+## User accounts
+
+Accounts use [Supabase](https://supabase.com/) for authentication and storage. Without Supabase environment variables, the app continues to work and keeps saved classes in the current browser.
+
+To enable accounts:
+
+1. Create a Supabase project.
+2. Open its SQL editor and run [`supabase/schema.sql`](supabase/schema.sql). This creates the profile, saved-course, and completed-course tables with row-level security so users can only access their own records.
+3. Copy `.env.example` to `.env` and add the project URL and publishable anon key:
+
+```bash
+cp .env.example .env
+```
+
+4. Restart `npm run dev`.
+
+Existing browser-saved classes are imported into a user's account the first time they log in. Never put the Supabase service-role key in a `VITE_` environment variable; only the public anon key belongs in the browser.
 
 The included course records are a planning preview. Course details and availability should be confirmed against the official CPP catalog and class schedule before enrollment.
 
