@@ -1,6 +1,6 @@
 import './styles.css';
 import { courses, areas } from './data.js';
-import { scheduleData } from './schedule-data.js';
+import { defaultScheduleTermId, scheduleDataByTerm, scheduleTermOptions } from './schedule-data-terms.js';
 import { professorRatings } from './ratings-data.js';
 import { gpaData, gpaSourceUrl } from './gpa-data.js';
 import { rankCourses } from './course-search.js';
@@ -15,6 +15,7 @@ import {
   saveProfile,
   setCourseSaved,
   signIn,
+  signInWithGoogle,
   signOut,
   signUp,
   watchAuth
@@ -43,7 +44,7 @@ let state = {
   query: '',
   area: 'All areas',
   level: 'All levels',
-  term: 'All terms',
+  scheduleTermId: defaultScheduleTermId,
   favoritesOnly: false,
   professorQuery: '',
   courseDepartmentOpen: false,
@@ -57,6 +58,8 @@ let state = {
   selectedType: null,
   fullScreen: false
 };
+
+let scheduleData = scheduleDataByTerm[state.scheduleTermId];
 
 const app = document.querySelector('#app');
 
@@ -122,7 +125,7 @@ function layout() {
               <div class="filter-group" aria-label="Course filters">
                 <label>Area<select id="area-filter">${areas.map(a => `<option>${a}</option>`).join('')}</select></label>
                 <label>Level<select id="level-filter"><option>All levels</option><option value="1000">1000 level</option><option value="2000">2000 level</option><option value="3000">3000 level</option><option value="4000">4000 level</option></select></label>
-                <label>Term<select id="term-filter"><option>All terms</option><option>Fall</option><option>Spring</option><option>Summer</option></select></label>
+                <label>Term<select id="schedule-term-filter">${scheduleTermOptions.map(({ id, label }) => `<option value="${id}" ${id === state.scheduleTermId ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
               </div>
               <div class="result-count"></div>
             </div>
@@ -143,7 +146,7 @@ function layout() {
           <button class="department-toggle" type="button" data-department-toggle="professors" aria-expanded="${state.professorDepartmentOpen}" aria-controls="professor-department-panel">
             <span class="department-monogram">CS</span>
             <span class="department-copy"><small>College of Science</small><strong>Computer Science</strong><span>Faculty backgrounds, research, ratings, and current classes</span></span>
-            <span class="department-stats"><b>${professors.length}</b> instructors</span>
+            <span class="department-stats"><b>${allProfessors().length}</b> instructors</span>
             <span class="department-chevron">${icons.arrow}</span>
           </button>
           <div class="department-panel" id="professor-department-panel" ${state.professorDepartmentOpen ? '' : 'hidden'}>
@@ -192,9 +195,9 @@ function updateAccountButton() {
 
 function filteredCourses() {
   const filtered = courses.filter(course =>
-    (state.area === 'All areas' || course.area === state.area) &&
+    Boolean(scheduleData.courses[course.code]) &&
+      (state.area === 'All areas' || course.area === state.area) &&
       (state.level === 'All levels' || course.level === state.level) &&
-      (state.term === 'All terms' || course.terms.includes(state.term)) &&
       (!state.favoritesOnly || state.favorites.has(course.code))
   );
   return rankCourses(filtered, state.query, course =>
@@ -265,8 +268,6 @@ function allProfessors() {
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const professors = allProfessors();
-
 function professorCard(professor) {
   const rating = ratingFor(professor.name);
   const highlights = professor.research.slice(0, 3);
@@ -284,7 +285,7 @@ function professorCard(professor) {
 }
 
 function renderProfessors() {
-  const results = filterProfessors(professors, state.professorQuery);
+  const results = filterProfessors(allProfessors(), state.professorQuery);
   document.querySelector('.professor-grid').innerHTML = results.map(professorCard).join('');
   document.querySelector('.professor-result-count').textContent = `${results.length} ${results.length === 1 ? 'instructor' : 'instructors'}`;
   document.querySelector('.professor-empty').hidden = results.length !== 0;
@@ -372,7 +373,7 @@ function openCourse(code) {
 }
 
 function openProfessor(name) {
-  const professor = professors.find((item) => normalizeName(item.name) === normalizeName(name));
+  const professor = allProfessors().find((item) => normalizeName(item.name) === normalizeName(name));
   if (!professor) return;
   state.selected = professor;
   state.selectedType = 'professor';
@@ -447,6 +448,9 @@ function openAuthModal(mode = 'signin') {
       <h2 id="modal-title">${signingUp ? 'Create your account' : 'Welcome back'}</h2>
       <p class="auth-intro">${signingUp ? 'Keep your classes and academic profile available on any device.' : 'Log in to see your saved classes and profile.'}</p>
       <div class="auth-tabs" role="tablist"><button class="${signingUp ? '' : 'active'}" type="button" data-auth-mode="signin">Log in</button><button class="${signingUp ? 'active' : ''}" type="button" data-auth-mode="signup">Sign up</button></div>
+      <button class="google-auth-button" type="button" data-google-auth><span class="google-mark" aria-hidden="true">G</span><span data-google-label>Continue with Google</span></button>
+      <p class="form-error oauth-error" role="alert" hidden></p>
+      <div class="auth-divider"><span>or continue with email</span></div>
       <form class="auth-form" data-mode="${signingUp ? 'signup' : 'signin'}">
         ${signingUp ? '<label>Name<input name="displayName" autocomplete="name" required maxlength="80" placeholder="Billy Bronco"></label>' : ''}
         <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -563,11 +567,10 @@ function runSearch(value) {
 }
 
 function clearFilters() {
-  state = { ...state, query: '', area: 'All areas', level: 'All levels', term: 'All terms', favoritesOnly: false };
+  state = { ...state, query: '', area: 'All areas', level: 'All levels', favoritesOnly: false };
   document.querySelector('#hero-search').value = '';
   document.querySelector('#area-filter').value = 'All areas';
   document.querySelector('#level-filter').value = 'All levels';
-  document.querySelector('#term-filter').value = 'All terms';
   renderCourses();
 }
 
@@ -587,7 +590,13 @@ function bindEvents() {
   }));
   document.querySelector('#area-filter').addEventListener('change', e => { state.area = e.target.value; renderCourses(); });
   document.querySelector('#level-filter').addEventListener('change', e => { state.level = e.target.value; renderCourses(); });
-  document.querySelector('#term-filter').addEventListener('change', e => { state.term = e.target.value; renderCourses(); });
+  document.querySelector('#schedule-term-filter').addEventListener('change', e => {
+    state.scheduleTermId = e.target.value;
+    scheduleData = scheduleDataByTerm[state.scheduleTermId];
+    document.querySelector('.professor-department .department-stats b').textContent = allProfessors().length;
+    renderCourses();
+    renderProfessors();
+  });
   document.querySelector('.favorites-link').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; setDepartmentOpen('courses', true); renderCourses(); document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' }); });
   document.querySelector('.professors-link').addEventListener('click', () => document.querySelector('#professors').scrollIntoView({ behavior: 'smooth' }));
   document.querySelector('.account-link').addEventListener('click', () => state.user ? openProfile() : openAuthModal());
@@ -674,18 +683,44 @@ function bindEvents() {
         closeModal();
         showToast('Profile saved');
       } catch (error) {
-        errorBox.textContent = error.message;
+        errorBox.textContent = accountDataError(error);
         errorBox.hidden = false;
         submit.disabled = false;
         submit.textContent = 'Save profile';
       }
     }
   });
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
     const authMode = e.target.closest('[data-auth-mode]');
     if (authMode) { openAuthModal(authMode.dataset.authMode); return; }
-    if (e.target.closest('.sign-out-button')) {
-      signOut().then(() => { closeModal(); showToast('You are logged out'); }).catch(error => showToast(error.message));
+    const googleAuth = e.target.closest('[data-google-auth]');
+    if (googleAuth) {
+      const errorBox = document.querySelector('.oauth-error');
+      const label = googleAuth.querySelector('[data-google-label]');
+      googleAuth.disabled = true;
+      label.textContent = 'Connecting…';
+      errorBox.hidden = true;
+      try {
+        await signInWithGoogle();
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.hidden = false;
+        googleAuth.disabled = false;
+        label.textContent = 'Continue with Google';
+      }
+      return;
+    }
+    const signOutButton = e.target.closest('.sign-out-button');
+    if (signOutButton) {
+      signOutButton.disabled = true;
+      signOutButton.textContent = 'Logging out…';
+      signOut()
+        .then(() => { closeModal(); showToast('You are logged out'); })
+        .catch(error => {
+          signOutButton.disabled = false;
+          signOutButton.textContent = 'Log out';
+          showToast(`Could not log out: ${error.message}`);
+        });
       return;
     }
     const searchClear = e.target.closest('.active-search button');
@@ -707,6 +742,17 @@ function bindEvents() {
 
 function escapeHtml(value) {
   return value.replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+}
+
+function accountDataError(error) {
+  const message = error?.message || 'Unknown account error.';
+  if (error?.code === '42P01' || /relation .* does not exist/i.test(message)) {
+    return 'Your Supabase account tables are not set up yet. Run supabase/schema.sql in the Supabase SQL Editor, then try again.';
+  }
+  if (error?.code === '42501' || /row-level security|permission denied/i.test(message)) {
+    return 'Supabase blocked this update. Re-run supabase/schema.sql to create the profile and completed-course policies, then try again.';
+  }
+  return message;
 }
 
 const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

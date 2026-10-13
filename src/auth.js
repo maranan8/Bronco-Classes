@@ -39,6 +39,16 @@ export async function signIn(email, password) {
   return data;
 }
 
+export async function signInWithGoogle() {
+  const redirectTo = `${window.location.origin}${window.location.pathname}`;
+  const { data, error } = await requireClient().auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo }
+  });
+  if (error) throw error;
+  return data;
+}
+
 export async function signUp(email, password, displayName) {
   const { data, error } = await requireClient().auth.signUp({
     email,
@@ -50,7 +60,9 @@ export async function signUp(email, password, displayName) {
 }
 
 export async function signOut() {
-  const { error } = await requireClient().auth.signOut();
+  // A local sign-out still works when the server-side refresh token has
+  // expired or has already been revoked.
+  const { error } = await requireClient().auth.signOut({ scope: 'local' });
   if (error) throw error;
 }
 
@@ -93,7 +105,7 @@ export async function saveProfile(userId, profile, completedCourses) {
     major: profile.major.trim() || null,
     class_year: profile.classYear || null,
     updated_at: new Date().toISOString()
-  });
+  }, { onConflict: 'id' });
   if (profileError) throw profileError;
 
   const { data: existingRows, error: loadError } = await client

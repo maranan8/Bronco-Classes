@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 const BASE_URL = 'https://schedule.cpp.edu/';
 const requestedTerm = process.argv.find((arg) => arg.startsWith('--term='))?.split('=')[1];
 const requestedOutput = process.argv.find((arg) => arg.startsWith('--output='))?.split('=')[1];
+const allowEmpty = process.argv.includes('--allow-empty');
 
 function request(url, options = {}, body = '') {
   return new Promise((resolve, reject) => {
@@ -142,7 +143,7 @@ const result = await request(BASE_URL, {
 if (result.status !== 200) throw new Error(`CPP schedule search returned HTTP ${result.status}.`);
 
 const sections = parseSections(result.data);
-if (!sections.length) throw new Error('CPP returned no Computer Science sections. The page structure may have changed.');
+if (!sections.length && !allowEmpty) throw new Error('CPP returned no Computer Science sections. The page structure may have changed.');
 const byCourse = Object.groupBy
   ? Object.groupBy(sections, (section) => section.code)
   : sections.reduce((grouped, section) => ({ ...grouped, [section.code]: [...(grouped[section.code] || []), section] }), {});

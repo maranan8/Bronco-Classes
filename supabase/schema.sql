@@ -26,6 +26,9 @@ alter table public.profiles enable row level security;
 alter table public.saved_courses enable row level security;
 alter table public.completed_courses enable row level security;
 
+drop policy if exists "Users can read their own profile" on public.profiles;
+drop policy if exists "Users can create their own profile" on public.profiles;
+drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can read their own profile" on public.profiles
   for select using ((select auth.uid()) = id);
 create policy "Users can create their own profile" on public.profiles
@@ -33,6 +36,10 @@ create policy "Users can create their own profile" on public.profiles
 create policy "Users can update their own profile" on public.profiles
   for update using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 
+drop policy if exists "Users can read their saved courses" on public.saved_courses;
+drop policy if exists "Users can save courses" on public.saved_courses;
+drop policy if exists "Users can update their saved courses" on public.saved_courses;
+drop policy if exists "Users can remove saved courses" on public.saved_courses;
 create policy "Users can read their saved courses" on public.saved_courses
   for select using ((select auth.uid()) = user_id);
 create policy "Users can save courses" on public.saved_courses
@@ -42,6 +49,10 @@ create policy "Users can update their saved courses" on public.saved_courses
 create policy "Users can remove saved courses" on public.saved_courses
   for delete using ((select auth.uid()) = user_id);
 
+drop policy if exists "Users can read their completed courses" on public.completed_courses;
+drop policy if exists "Users can add their completed courses" on public.completed_courses;
+drop policy if exists "Users can update their completed courses" on public.completed_courses;
+drop policy if exists "Users can remove their completed courses" on public.completed_courses;
 create policy "Users can read their completed courses" on public.completed_courses
   for select using ((select auth.uid()) = user_id);
 create policy "Users can add completed courses" on public.completed_courses
@@ -58,7 +69,12 @@ security definer set search_path = ''
 as $$
 begin
   insert into public.profiles (id, display_name)
-  values (new.id, coalesce(new.raw_user_meta_data ->> 'display_name', ''));
+  values (new.id, coalesce(
+    new.raw_user_meta_data ->> 'display_name',
+    new.raw_user_meta_data ->> 'full_name',
+    new.raw_user_meta_data ->> 'name',
+    ''
+  ));
   return new;
 end;
 $$;
