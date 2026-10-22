@@ -517,6 +517,26 @@ async function handleSession(session) {
   renderCourses();
 }
 
+// Supabase emits INITIAL_SESSION when a listener is registered. That event
+// can race with getSession(), especially when restoring a persisted session.
+// The startup code below deliberately owns INITIAL_SESSION via getSession()
+// and only lets subsequent auth events update the app.
+function startAuth() {
+  watchAuth((session, event) => {
+    if (event === 'INITIAL_SESSION') return;
+    // Let Supabase finish its auth-state transaction before making profile
+    // and saved-course requests. Calling those requests directly from this
+    // callback can contend with Supabase's internal auth lock.
+    setTimeout(() => void handleSession(session), 0);
+  });
+
+  currentSession().then(handleSession).catch(error => {
+    state.authReady = true;
+    updateAccountButton();
+    showToast(`Could not start login: ${error.message}`);
+  });
+}
+
 async function toggleSave(code) {
   if (authConfigured && !state.user) {
     openAuthModal();
@@ -759,12 +779,7 @@ const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(pre
 document.documentElement.dataset.theme = preferredTheme;
 layout();
 if (authConfigured) {
-  currentSession().then(handleSession).catch(error => {
-    state.authReady = true;
-    updateAccountButton();
-    showToast(`Could not start login: ${error.message}`);
-  });
-  watchAuth(handleSession);
+  startAuth();
 }
 const linkedCourse = new URLSearchParams(location.search).get('course');
 if (linkedCourse) openCourse(linkedCourse.toUpperCase());
