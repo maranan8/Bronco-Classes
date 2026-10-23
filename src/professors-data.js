@@ -171,3 +171,25 @@ export const professorMetadata = {
   researchSource: 'https://www.cpp.edu/sci/computer-science/faculty-and-staff/faculty-research-int.shtml',
   checked: 'September 2, 2026'
 };
+
+// ECE directory fields are sourced from CPP's official department directory.
+// Research summaries remain blank until an official faculty page is matched.
+Object.assign(professorProfiles, {
+  'Zekeriya Aliyazicioglu': { title: 'Professor', email: 'zaliyazici@cpp.edu', office: 'Building 9, Room 143', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Mohamed Aly': { title: 'Professor', email: 'mealy@cpp.edu', office: 'Building 9, Room 131', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Bryan Chou': { title: 'Assistant Professor', email: 'bryanchou@cpp.edu', office: 'Building 9, Room 519', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Valerio Formicola': { title: 'Assistant Professor', email: 'vformicola@cpp.edu', office: 'Building 9, Room 518', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'James Kang': { title: 'Professor', email: 'jskang@cpp.edu', office: 'Building 9, Room 321', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Hyoung Kim': { title: 'Professor', email: 'hyoungsookim@cpp.edu', office: 'Building 9, Room 324B', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Ha Le': { title: 'Professor', email: 'hatle@cpp.edu', office: 'Building 9, Room 417', source: 'https://www.cpp.edu/faculty/hatle/' },
+  'Tim Lin': { title: 'Professor', email: 'hlin@cpp.edu', office: 'Building 9, Room 513', source: 'https://www.cpp.edu/faculty/hlin/programming.shtml' },
+  'Phyllis Nelson': { title: 'Professor', email: 'prnelson@cpp.edu', office: 'Building 9, Room 317', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Brita Olson': { title: 'Professor', email: 'bolson@cpp.edu', office: 'Building 9, Room 415', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Tamer Omar': { title: 'Associate Professor', email: 'tromar@cpp.edu', office: 'Building 9, Room 416', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Beverly Quon': { title: 'Assistant Professor', email: 'baquon@cpp.edu', office: 'Building 9, Room 408', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Anas Salah Eddin': { title: 'Professor, Associate Chair', email: 'asalaheddin@cpp.edu', office: 'Building 9, Room 515', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Sedat Ozer': { title: 'Assistant Professor', email: 'sozer@cpp.edu', office: 'Building 9, Room 520', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Yifan Wu': { title: 'Assistant Professor', email: 'yifanwu@cpp.edu', office: 'Building 9, Room 406', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Meng-Lai Yin': { title: 'Professor', email: 'myin@cpp.edu', office: 'Building 9, Room 308', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' },
+  'Zhen Yu': { title: 'Professor, Graduate Program Coordinator', email: 'zhenyu@cpp.edu', office: 'Building 9, Room 410', source: 'https://www.cpp.edu/engineering/ece/about_us/faculty.shtml' }
+});

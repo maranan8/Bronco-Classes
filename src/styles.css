@@ -109,6 +109,55 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .active-search svg { width: 13px; height: 13px; }
 .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
 .course-card { min-height: 280px; display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); cursor: pointer; transition: transform .2s ease, border-color .2s, box-shadow .2s; outline: 0; }
+.department-options { padding: 0; }
+.department-options-heading h3, .course-browse-heading h3 { margin: 3px 0 0; font: 700 22px/1.2 'Manrope'; letter-spacing: -.5px; }
+.department-pickers { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 22px 0 0; }
+.college-group { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.college-group-label { margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+.department-picker { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: inherit; text-align: left; cursor: pointer; transition: .2s; }
+.department-picker:hover, .department-picker.active { border-color: var(--green); box-shadow: var(--shadow); }
+.department-picker > svg { width: 19px; flex: 0 0 auto; margin-left: auto; }
+.department-picker .department-monogram { flex: 0 0 auto; }
+.department-picker .department-copy { min-width: 0; }
+.department-picker .department-copy strong { font-size: 16px; }
+.department-picker .department-copy span { font-size: 11px; }
+.department-picker .department-stats { margin-left: auto; white-space: nowrap; color: var(--muted); font-size: 11px; }
+.course-browse { margin-top: 42px; }
+.course-browse-heading { margin-bottom: 18px; }
+.catalog-switcher { max-width: 1500px; margin: 0 auto; padding: 72px clamp(24px, 7vw, 108px) 78px; }
+.catalog-switcher-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.catalog-switcher-button { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: inherit; text-align: left; cursor: pointer; transition: .2s; }
+.catalog-switcher-button > svg:first-child { width: 22px; flex: 0 0 auto; color: var(--green); }
+.catalog-switcher-button > svg:last-child { width: 17px; flex: 0 0 auto; margin-left: auto; }
+.catalog-switcher-button span { display: grid; gap: 3px; min-width: 0; }
+.catalog-switcher-button strong { font-size: 15px; }
+.catalog-switcher-button small { color: var(--muted); font-size: 11px; }
+.catalog-switcher-button:hover, .catalog-switcher-button.active { border-color: var(--green); box-shadow: var(--shadow); }
+@media (max-width: 720px) { .department-picker .department-stats { display: none; } }
+@media (max-width: 720px) { .catalog-switcher-buttons { grid-template-columns: 1fr; } }
+body[data-page="department"] .hero,
+body[data-page="department"] .catalog-switcher,
+body[data-page="department"] .professor-directory,
+body[data-page="department"] .coming-soon { display: none; }
+body[data-page="department"][data-department-selected="true"] .department-options,
+body[data-page="department"][data-department-selected="false"] .course-browse,
+body[data-page="home"] .catalog { display: none; }
+body[data-page="department"] .site-header { position: relative; color: var(--ink); border-bottom-color: var(--line); background: var(--card); }
+body[data-page="department"] .icon-button { background: var(--green-3); }
+body[data-page="department"] .catalog { padding-top: 52px; }
+body[data-page="department"] .catalog-heading { margin-bottom: 24px; }
+body[data-page="department"] .course-browse { margin-top: 0; }
+body[data-page="professors"] .hero,
+body[data-page="professors"] .catalog-switcher,
+body[data-page="professors"] .catalog,
+body[data-page="professors"] .coming-soon { display: none; }
+body[data-page="professors"] .site-header { position: relative; color: var(--ink); border-bottom-color: var(--line); background: var(--card); }
+body[data-page="professors"] .icon-button { background: var(--green-3); }
+body[data-page="professors"] .professor-directory { padding-top: 52px; }
+body[data-page="professors"][data-department-selected="true"] .professor-options,
+body[data-page="professors"][data-department-selected="false"] .professor-browse { display: none; }
+.professor-options { max-width: 1220px; margin: 0 auto 42px; }
+.professor-browse { max-width: 1220px; margin: 0 auto; }
 .course-card:hover, .course-card:focus-visible { transform: translateY(-4px); border-color: #9cb9a8; box-shadow: var(--shadow); }
 .card-top { display: flex; justify-content: space-between; align-items: center; }
 .course-identifiers { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }

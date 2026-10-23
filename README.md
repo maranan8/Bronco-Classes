@@ -1,6 +1,6 @@
 # Bronco Classes
 
-A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The first release focuses on Computer Science and is intentionally self-contained so it can run without a database or backend.
+A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The current release includes Computer Science and Electrical & Computer Engineering, and is intentionally self-contained so it can run without a database or backend.
 
 ## Run locally
 
@@ -17,9 +17,9 @@ Create a production build with `npm run build`.
 - Area, level, and typical-term filters
 - Course detail views with prerequisite and topic summaries
 - Historical average GPA for every course with released grade data
-- Selectable CPP CS schedules for Spring 2027, Fall 2026, and Summer 2026
-- Current-term CPP instructors and section meeting details
-- Searchable Computer Science instructor directory with current teaching assignments
+- Selectable CPP schedules for Computer Science and Electrical & Computer Engineering for Spring 2027, Fall 2026, and Summer 2026
+- Current-term CPP instructors and section meeting details by department
+- Searchable instructor directory with current teaching assignments by department
 - Sourced professor profiles covering education, career background, and research interests
 - Clearly attributed Rate My Professors score summaries when an exact profile is matched
 - Saved classes persisted in the browser
@@ -65,7 +65,7 @@ Refresh the public schedule data with:
 npm run data:schedule
 ```
 
-The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. The app currently bundles Spring 2027, Fall 2026, and Summer 2026 CS snapshots. Curated faculty biographies live in `src/professors-data.js`; instructors who appear in the schedule remain searchable even when a detailed official profile has not yet been matched. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Pass `--subject=CS` or `--subject=ECE` to select the department; CS remains the default for backwards compatibility. The app currently bundles Spring 2027, Fall 2026, and Summer 2026 snapshots for both departments. Curated faculty biographies live in `src/professors-data.js`; instructors who appear in the schedule remain searchable even when a detailed official profile has not yet been matched. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
 
 To refresh or add a snapshot, pass CPP's term ID and an output file:
 
@@ -73,7 +73,7 @@ To refresh or add a snapshot, pass CPP's term ID and an output file:
 node scripts/scrape-cpp-schedule.mjs --term=2273 --output=src/schedule-data-spring-2027.js
 ```
 
-Use `--allow-empty` when CPP lists a term but has no CS sections yet.
+Use `--allow-empty` when CPP lists a term but has no sections for the selected subject yet.
 
 Historical GPA snapshots live in `src/gpa-data.js`. The values are course-level aggregates published by [MyClassGrades](https://myclassgrades.com/school/cpp/subject/cs), which says its distributions come from official university records released under public-records law. MyClassGrades is independent of CPP. Each GPA is shown with its underlying student-record count and links to the corresponding distribution; courses with no released record are labeled unavailable.
 

@@ -7,7 +7,7 @@ test('puts a title match before related tag and description matches', () => {
   const results = rankCourses(courses, 'Machine Learning');
 
   assert.equal(results[0].code, 'CS 4210');
-  assert.deepEqual(new Set(results.slice(1).map(({ code }) => code)), new Set(['CS 4190', 'CS 4200']));
+  assert.deepEqual(new Set(results.slice(1).map(({ code }) => code)), new Set(['CS 4190', 'CS 4200', 'CS 5215']));
 });
 
 test('prioritizes an exact course code', () => {

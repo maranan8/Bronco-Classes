@@ -1,11 +1,11 @@
 import './styles.css';
-import { courses, areas } from './data.js';
-import { defaultScheduleTermId, scheduleDataByTerm, scheduleTermOptions } from './schedule-data-terms.js';
+import { departmentDefinitions } from './data.js';
+import { defaultScheduleTermId } from './schedule-data-terms.js';
 import { professorRatings } from './ratings-data.js';
 import { gpaData, gpaSourceUrl } from './gpa-data.js';
 import { rankCourses } from './course-search.js';
 import { redditSearchUrl } from './reddit-search.js';
-import { professorProfiles, professorMetadata } from './professors-data.js';
+import { professorProfiles } from './professors-data.js';
 import { filterProfessors } from './professor-search.js';
 import {
   authConfigured,
@@ -40,15 +40,21 @@ const icons = {
   user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>'
 };
 
+const requestedParams = new URLSearchParams(location.search);
+const initialDepartmentId = departmentDefinitions[requestedParams.get('department')] ? requestedParams.get('department') : 'CS';
+const isProfessorPage = location.pathname === '/professors';
+
 let state = {
   query: '',
+  catalogView: isProfessorPage || requestedParams.get('view') === 'professors' ? 'professors' : 'courses',
+  departmentId: initialDepartmentId,
   area: 'All areas',
   level: 'All levels',
   scheduleTermId: defaultScheduleTermId,
   favoritesOnly: false,
   professorQuery: '',
-  courseDepartmentOpen: false,
-  professorDepartmentOpen: false,
+  courseDepartmentOpen: location.pathname === '/courses' || Boolean(requestedParams.get('department')),
+  professorDepartmentOpen: isProfessorPage && Boolean(requestedParams.get('department')),
   favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
   user: null,
   profile: null,
@@ -59,12 +65,17 @@ let state = {
   fullScreen: false
 };
 
-let scheduleData = scheduleDataByTerm[state.scheduleTermId];
+let scheduleData = departmentDefinitions[state.departmentId].scheduleDataByTerm[state.scheduleTermId] || Object.values(departmentDefinitions[state.departmentId].scheduleDataByTerm)[0];
+
+function department() { return departmentDefinitions[state.departmentId]; }
+function activeCourses() { return department().courses; }
+function activeAreas() { return department().areas; }
+function scheduleTermOptions() { return Object.values(department().scheduleDataByTerm).sort((left, right) => Number(right.metadata.termId) - Number(left.metadata.termId)).map(({ metadata }) => ({ id: metadata.termId, label: metadata.term })); }
 
 const app = document.querySelector('#app');
 
 function logo() {
-  return `<a class="brand" href="#" aria-label="Bronco Classes home">
+  return `<a class="brand" href="/" aria-label="Bronco Classes home">
     <span class="brand-mark"><span>B</span></span>
     <span>Bronco Classes</span>
   </a>`;
@@ -75,7 +86,6 @@ function layout() {
     <header class="site-header">
       ${logo()}
       <nav class="header-actions" aria-label="Primary navigation">
-        <button class="nav-link professors-link" type="button">${icons.people}<span>Professors</span></button>
         <button class="nav-link favorites-link" type="button">${icons.heart}<span>Saved</span><b class="saved-count">${state.favorites.size}</b></button>
         <a class="nav-link" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer"><span>CPP Schedule</span>${icons.external}</a>
         <button class="nav-link account-link" type="button">${icons.user}<span>${accountLabel()}</span></button>
@@ -105,27 +115,43 @@ function layout() {
         <div class="hero-badge" aria-hidden="true"><span class="badge-top">CAL POLY</span><strong>CPP</strong><span>POMONA</span></div>
       </section>
 
-      <section class="catalog" id="catalog">
+      <section class="catalog-switcher" aria-label="Catalog type">
+        <p class="section-kicker">Explore CPP</p>
+        <div class="catalog-switcher-buttons" role="tablist" aria-label="Choose a catalog">
+          <button type="button" class="catalog-switcher-button ${state.catalogView === 'courses' ? 'active' : ''}" data-catalog-view="courses" role="tab" aria-selected="${state.catalogView === 'courses'}">${icons.book}<span><strong>Course catalog</strong><small>Find classes, schedules, and sections</small></span>${icons.arrow}</button>
+          <button type="button" class="catalog-switcher-button ${state.catalogView === 'professors' ? 'active' : ''}" data-catalog-view="professors" role="tab" aria-selected="${state.catalogView === 'professors'}">${icons.people}<span><strong>Professor catalog</strong><small>Explore instructors and teaching assignments</small></span>${icons.arrow}</button>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalog" ${state.catalogView === 'courses' ? '' : 'hidden'}>
         <div class="catalog-heading">
           <div>
             <p class="section-kicker">Explore the catalog</p>
             <h2>Course catalog</h2>
           </div>
-          <p class="catalog-intro">Choose a department to browse its courses. Computer Science is the first department in Bronco Classes.</p>
+          <p class="catalog-intro">Choose a department to browse its courses, schedules, and instructors.</p>
         </div>
+        <section class="department-options" aria-labelledby="department-options-title">
+          <div class="department-options-heading"><p class="section-kicker">Choose a department</p><h3 id="department-options-title">Browse by department</h3></div>
+          <div class="department-pickers" aria-label="Departments">
+          ${Object.entries(Object.groupBy ? Object.groupBy(Object.values(departmentDefinitions), (item) => item.college) : Object.values(departmentDefinitions).reduce((groups, item) => ({ ...groups, [item.college]: [...(groups[item.college] || []), item] }), {})).map(([college, items]) => `<section class="college-group"><p class="college-group-label">${college}</p>${items.map((item) => `<button type="button" class="department-picker ${item.id === state.departmentId ? 'active' : ''}" data-select-department="${item.id}"><span class="department-monogram">${item.monogram}</span><span class="department-copy"><strong>${item.name}</strong><span>${item.description}</span></span><span class="department-stats"><b>${item.courses.length}</b> courses</span>${icons.arrow}</button>`).join('')}</section>`).join('')}
+          </div>
+        </section>
+        <section class="course-browse" aria-labelledby="course-browse-title">
+          <div class="course-browse-heading"><p class="section-kicker">Course catalog</p><h3 id="course-browse-title">${department().name} courses</h3></div>
         <article class="department-component course-department">
           <button class="department-toggle" type="button" data-department-toggle="courses" aria-expanded="${state.courseDepartmentOpen}" aria-controls="course-department-panel">
-            <span class="department-monogram">CS</span>
-            <span class="department-copy"><small>College of Science</small><strong>Computer Science</strong><span>Programming, systems, AI, security, software, and theory</span></span>
-            <span class="department-stats"><b>${courses.length}</b> courses</span>
+            <span class="department-monogram">${department().monogram}</span>
+            <span class="department-copy"><small>${department().college}</small><strong>${department().name}</strong><span>${department().description}</span></span>
+            <span class="department-stats"><b>${activeCourses().length}</b> courses</span>
             <span class="department-chevron">${icons.arrow}</span>
           </button>
           <div class="department-panel" id="course-department-panel" ${state.courseDepartmentOpen ? '' : 'hidden'}>
             <div class="toolbar">
               <div class="filter-group" aria-label="Course filters">
-                <label>Area<select id="area-filter">${areas.map(a => `<option>${a}</option>`).join('')}</select></label>
+                <label>Area<select id="area-filter">${activeAreas().map(a => `<option>${a}</option>`).join('')}</select></label>
                 <label>Level<select id="level-filter"><option>All levels</option><option value="1000">1000 level</option><option value="2000">2000 level</option><option value="3000">3000 level</option><option value="4000">4000 level</option></select></label>
-                <label>Term<select id="schedule-term-filter">${scheduleTermOptions.map(({ id, label }) => `<option value="${id}" ${id === state.scheduleTermId ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+                <label>Term<select id="schedule-term-filter">${scheduleTermOptions().map(({ id, label }) => `<option value="${id}" ${id === state.scheduleTermId ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
               </div>
               <div class="result-count"></div>
             </div>
@@ -136,23 +162,31 @@ function layout() {
             </div>
           </div>
         </article>
+        </section>
       </section>
-      <section class="professor-directory" id="professors">
+      <section class="professor-directory" id="professors" ${state.catalogView === 'professors' ? '' : 'hidden'}>
         <div class="professor-directory-heading">
           <div><p class="section-kicker">Know who you'll learn from</p><h2>Professor directory</h2></div>
           <p>Choose a department to explore its instructors, current teaching assignments, and verified faculty backgrounds.</p>
         </div>
+        <section class="professor-options" aria-labelledby="professor-options-title">
+          <div class="department-options-heading"><p class="section-kicker">Choose a department</p><h3 id="professor-options-title">Browse professors by department</h3></div>
+          <div class="department-pickers" aria-label="Professor departments">
+          ${Object.entries(Object.groupBy ? Object.groupBy(Object.values(departmentDefinitions), (item) => item.college) : Object.values(departmentDefinitions).reduce((groups, item) => ({ ...groups, [item.college]: [...(groups[item.college] || []), item] }), {})).map(([college, items]) => `<section class="college-group"><p class="college-group-label">${college}</p>${items.map((item) => `<button type="button" class="department-picker ${item.id === state.departmentId ? 'active' : ''}" data-select-professor-department="${item.id}"><span class="department-monogram">${item.monogram}</span><span class="department-copy"><strong>${item.name}</strong><span>${item.description}</span></span><span class="department-stats"><b>${item.courses.length}</b> courses</span>${icons.arrow}</button>`).join('')}</section>`).join('')}
+          </div>
+        </section>
+        <div class="professor-browse">
         <article class="department-component professor-department">
           <button class="department-toggle" type="button" data-department-toggle="professors" aria-expanded="${state.professorDepartmentOpen}" aria-controls="professor-department-panel">
-            <span class="department-monogram">CS</span>
-            <span class="department-copy"><small>College of Science</small><strong>Computer Science</strong><span>Faculty backgrounds, research, ratings, and current classes</span></span>
+            <span class="department-monogram">${department().monogram}</span>
+            <span class="department-copy"><small>${department().college}</small><strong>${department().name}</strong><span>Faculty backgrounds, research, ratings, and current classes</span></span>
             <span class="department-stats"><b>${allProfessors().length}</b> instructors</span>
             <span class="department-chevron">${icons.arrow}</span>
           </button>
           <div class="department-panel" id="professor-department-panel" ${state.professorDepartmentOpen ? '' : 'hidden'}>
             <div class="professor-search-shell">
               ${icons.search}
-              <input id="professor-search" type="search" autocomplete="off" placeholder="Search a name, “cybersecurity,” or “CS 4200”" aria-label="Search Computer Science professors" />
+              <input id="professor-search" type="search" autocomplete="off" placeholder="Search a name, research area, or course code" aria-label="Search ${department().name} professors" />
               <span class="professor-result-count" aria-live="polite"></span>
             </div>
             <div class="research-shortcuts" aria-label="Popular research areas">
@@ -163,9 +197,10 @@ function layout() {
             </div>
             <div class="professor-grid"></div>
             <div class="professor-empty" hidden>${icons.search}<h3>No professors found</h3><p>Try a name, course code, school, or broader research topic.</p></div>
-            <p class="professor-source-note">Teaching assignments are from the ${scheduleData.metadata.term} CPP schedule. Faculty backgrounds are curated from <a href="${professorMetadata.directorySource}" target="_blank" rel="noreferrer">official CPP faculty sources</a> and were checked ${professorMetadata.checked}.</p>
+            <p class="professor-source-note">Teaching assignments are from the ${scheduleData.metadata.term} CPP schedule. Faculty backgrounds are curated from <a href="${department().metadata.directorySource}" target="_blank" rel="noreferrer">official CPP faculty sources</a> and were checked ${department().metadata.checked}.</p>
           </div>
         </article>
+        </div>
       </section>
       <section class="coming-soon">
         <span class="big-cp">CPP</span>
@@ -194,8 +229,7 @@ function updateAccountButton() {
 }
 
 function filteredCourses() {
-  const filtered = courses.filter(course =>
-    Boolean(scheduleData.courses[course.code]) &&
+  const filtered = activeCourses().filter(course =>
       (state.area === 'All areas' || course.area === state.area) &&
       (state.level === 'All levels' || course.level === state.level) &&
       (!state.favoritesOnly || state.favorites.has(course.code))
@@ -261,7 +295,7 @@ function allProfessors() {
       education: profile?.education || [],
       career: profile?.career || '',
       research: profile?.research || [],
-      source: profile?.source || professorMetadata.directorySource,
+      source: profile?.source || department().metadata.directorySource,
       verifiedProfile: Boolean(profile),
       courses: [...courseSet].sort()
     };
@@ -336,14 +370,14 @@ function renderCourses() {
 function showSuggestions(value) {
   const box = document.querySelector('.suggestions');
   if (!value.trim()) { box.hidden = true; return; }
-  const found = rankCourses(courses, value).slice(0, 5);
+  const found = rankCourses(activeCourses(), value).slice(0, 5);
   if (!found.length) { box.hidden = true; return; }
   box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${c.title}</span><small>${c.units} units</small></button>`).join('');
   box.hidden = false;
 }
 
 function openCourse(code) {
-  const course = courses.find(c => c.code === code);
+  const course = activeCourses().find(c => c.code === code);
   if (!course) return;
   state.selected = course;
   state.selectedType = 'course';
@@ -365,7 +399,7 @@ function openCourse(code) {
     <div class="topic-list">${course.tags.map(t => `<span>${t}</span>`).join('')}</div>
     ${professorSection(course)}
     <div class="modal-actions"><button class="modal-action modal-save ${saved ? 'is-saved' : ''}" data-save="${course.code}">${icons.heart}<span>${saved ? 'Saved to my classes' : 'Save this class'}</span></button><a class="modal-action reddit-search-button" href="${redditUrl}" target="_blank" rel="noopener noreferrer" aria-label="Search r/CalPolyPomona for ${course.code}">${icons.reddit}<span>Search Reddit</span></a><a class="modal-action schedule-button" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer">${icons.bronco}<span>Check live schedule</span></a></div>
-    <p class="data-note">GPA is a historical course average from <a href="${gpaData.metadata.source}" target="_blank" rel="noreferrer">${gpaData.metadata.sourceName}</a>, which describes its data as official CPP records released under California public-records law. It is not a prediction or a CPP endorsement. Snapshot checked ${gpaData.metadata.accessed}. Planning preview — confirm prerequisites and availability in the official CPP catalog.</p>`;
+    <p class="data-note">GPA is a historical course average from <a href="${gpaData.metadata.source}" target="_blank" rel="noreferrer">${gpaData.metadata.sourceName}</a>, which describes its data as official CPP records released under California public-records law. It is not a prediction or a CPP endorsement. Snapshot checked ${gpaData.metadata.accessed}. ${course.catalogUrl ? `<a href="${course.catalogUrl}" target="_blank" rel="noreferrer">View official CPP catalog entry ${icons.external}</a>.` : 'Confirm prerequisites and availability in the official CPP catalog.'}</p>`;
   document.querySelector('.modal-backdrop').hidden = false;
   document.querySelector('.modal-backdrop').classList.toggle('is-fullscreen', state.fullScreen);
   document.body.classList.add('modal-open');
@@ -384,7 +418,7 @@ function openProfessor(name) {
     <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close professor profile">${icons.close}</button></div>
     <div class="professor-profile-intro">
       <div class="professor-avatar profile">${initials(professor.name)}</div>
-      <div><div class="modal-code">Computer Science</div><h2 id="modal-title">${escapeHtml(professor.name)}</h2><p>${escapeHtml(professor.title)} · Cal Poly Pomona</p></div>
+      <div><div class="modal-code">${department().name}</div><h2 id="modal-title">${escapeHtml(professor.name)}</h2><p>${escapeHtml(professor.title)} · Cal Poly Pomona</p></div>
     </div>
     ${professor.verifiedProfile ? `
       <div class="profile-facts">
@@ -396,7 +430,7 @@ function openProfessor(name) {
       <section class="profile-section"><span>Research & expertise</span><div class="expertise-tags profile-tags">${professor.research.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div></section>
     ` : `<div class="unverified-profile"><strong>Biography coming soon</strong><p>${escapeHtml(professor.name)} appears in the current CPP schedule, but Bronco Classes has not yet matched a detailed official faculty biography. Teaching information below is still available.</p></div>`}
     <section class="profile-section teaching-profile"><span>Current teaching</span><div class="profile-course-list">${professor.courses.map((code) => {
-      const course = courses.find((item) => item.code === code);
+      const course = activeCourses().find((item) => item.code === code);
       return `<button type="button" data-course="${code}"><b>${code}</b><span>${course ? escapeHtml(course.title) : 'View current sections'}</span>${icons.arrow}</button>`;
     }).join('')}</div></section>
     ${rating ? `<section class="profile-section rating-profile"><span>Student ratings</span><a href="${rating.url}" target="_blank" rel="noreferrer">${icons.star}<strong>${rating.rating.toFixed(1)} / 5</strong><small>${rating.count} ratings · ${rating.wouldTakeAgain}% would take again · ${rating.difficulty.toFixed(1)} difficulty</small>${icons.external}</a></section>` : ''}
@@ -604,6 +638,27 @@ function bindEvents() {
     if (e.key === 'Escape' && !document.querySelector('.modal-backdrop').hidden) closeModal();
   });
   document.querySelectorAll('.quick-links button').forEach(button => button.addEventListener('click', () => runSearch(button.dataset.query)));
+  document.querySelectorAll('[data-catalog-view]').forEach((button) => button.addEventListener('click', () => {
+    if (button.dataset.catalogView === 'courses') {
+      window.location.href = '/courses';
+      return;
+    }
+    if (button.dataset.catalogView === 'professors') {
+      window.location.href = '/professors';
+      return;
+    }
+    state.catalogView = button.dataset.catalogView;
+    layout();
+    document.querySelector(state.catalogView === 'courses' ? '#catalog' : '#professors').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  document.querySelectorAll('[data-select-department]').forEach((button) => button.addEventListener('click', () => {
+    const params = new URLSearchParams({ department: button.dataset.selectDepartment });
+    window.location.href = `/courses?${params}`;
+  }));
+  document.querySelectorAll('[data-select-professor-department]').forEach((button) => button.addEventListener('click', () => {
+    const params = new URLSearchParams({ department: button.dataset.selectProfessorDepartment });
+    window.location.href = `/professors?${params}`;
+  }));
   document.querySelectorAll('[data-department-toggle]').forEach((button) => button.addEventListener('click', () => {
     const type = button.dataset.departmentToggle;
     setDepartmentOpen(type, button.getAttribute('aria-expanded') !== 'true');
@@ -612,13 +667,12 @@ function bindEvents() {
   document.querySelector('#level-filter').addEventListener('change', e => { state.level = e.target.value; renderCourses(); });
   document.querySelector('#schedule-term-filter').addEventListener('change', e => {
     state.scheduleTermId = e.target.value;
-    scheduleData = scheduleDataByTerm[state.scheduleTermId];
+    scheduleData = department().scheduleDataByTerm[state.scheduleTermId];
     document.querySelector('.professor-department .department-stats b').textContent = allProfessors().length;
     renderCourses();
     renderProfessors();
   });
   document.querySelector('.favorites-link').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; setDepartmentOpen('courses', true); renderCourses(); document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' }); });
-  document.querySelector('.professors-link').addEventListener('click', () => document.querySelector('#professors').scrollIntoView({ behavior: 'smooth' }));
   document.querySelector('.account-link').addEventListener('click', () => state.user ? openProfile() : openAuthModal());
   professorInput.addEventListener('input', (event) => { state.professorQuery = event.target.value.trim(); renderProfessors(); });
   document.querySelectorAll('[data-professor-query]').forEach((button) => button.addEventListener('click', () => {
@@ -777,6 +831,8 @@ function accountDataError(error) {
 
 const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = preferredTheme;
+document.body.dataset.page = location.pathname === '/courses' ? 'department' : location.pathname === '/professors' ? 'professors' : 'home';
+document.body.dataset.departmentSelected = requestedParams.has('department') ? 'true' : 'false';
 layout();
 if (authConfigured) {
   startAuth();

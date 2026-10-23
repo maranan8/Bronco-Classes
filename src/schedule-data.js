@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2267",
     "term": "Fall Semester 2026",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-08-30T03:34:45.470Z"
+    "retrievedAt": "2026-10-22T23:56:43.274Z"
   },
   "courses": {
     "CS 1260": [
@@ -661,6 +661,20 @@ export const scheduleData = {
         "zeroCostMaterials": false
       }
     ],
+    "CS 4000": [
+      {
+        "code": "CS 4000",
+        "section": "01",
+        "classNumber": "81440",
+        "title": "Special Study for Upper Division Students",
+        "units": 1,
+        "instructor": "Abdelfattah Amamra",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
     "CS 4080": [
       {
         "code": "CS 4080",
@@ -1069,6 +1083,18 @@ export const scheduleData = {
         "location": "",
         "mode": "Supervision, In-Person",
         "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4610",
+        "section": "14",
+        "classNumber": "81417",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Mingyan Xiao",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
       }
     ],
     "CS 4620": [
@@ -1175,6 +1201,30 @@ export const scheduleData = {
         "title": "Senior Project",
         "units": 1,
         "instructor": "Wendy Shi",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "10",
+        "classNumber": "81421",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Ericsson Santana Marin",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "11",
+        "classNumber": "81436",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Daisy Tang",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",
@@ -1645,6 +1695,18 @@ export const scheduleData = {
         "location": "",
         "mode": "Supervision, In-Person",
         "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6910",
+        "section": "11",
+        "classNumber": "81510",
+        "title": "Directed Research",
+        "units": 1,
+        "instructor": "Abdelfattah Amamra",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
       }
     ],
     "CS 6950": [
@@ -1719,6 +1781,18 @@ export const scheduleData = {
         "location": "",
         "mode": "Supervision, In-Person",
         "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6950",
+        "section": "07",
+        "classNumber": "81481",
+        "title": "Master's Degree Project",
+        "units": 1,
+        "instructor": "Fatemeh Jamshidi",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
       }
     ],
     "CS 6960": [
@@ -1763,8 +1837,20 @@ export const scheduleData = {
         "section": "04",
         "classNumber": "81384",
         "title": "Master's Degree Thesis",
-        "units": null,
+        "units": 3,
         "instructor": "Ericsson Santana Marin",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6960",
+        "section": "06",
+        "classNumber": "81480",
+        "title": "Master's Degree Thesis",
+        "units": 3,
+        "instructor": "Fatemeh Jamshidi",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",

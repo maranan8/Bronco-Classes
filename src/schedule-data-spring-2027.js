@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2273",
     "term": "Spring Semester 2027",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-13T19:17:45.263Z"
+    "retrievedAt": "2026-10-22T23:56:44.832Z"
   },
   "courses": {
     "CS 1260": [
@@ -589,9 +589,9 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 4,
         "instructor": "Abdelfattah Amamra",
-        "time": "10:00 AM–11:50 AM TuTh",
+        "time": "10:00 AM–11:50 AM Tu",
         "location": "Bldg 3 Rm 2636",
-        "mode": "Lecture, In-Person",
+        "mode": "Lecture, Hybrid Asynchronous",
         "zeroCostMaterials": false
       },
       {
@@ -969,6 +969,32 @@ export const scheduleData = {
         "zeroCostMaterials": false
       }
     ],
+    "CS 4620": [
+      {
+        "code": "CS 4620",
+        "section": "01",
+        "classNumber": "35527",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Mingyan Xiao",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "02",
+        "classNumber": "35534",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Hao Ji",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
     "CS 4620S": [
       {
         "code": "CS 4620S",
@@ -1169,9 +1195,9 @@ export const scheduleData = {
         "title": "Prompt Engineering",
         "units": 3,
         "instructor": "Abdelfattah Amamra",
-        "time": "1:00 PM–2:15 PM TuTh",
+        "time": "1:00 PM–2:15 PM Tu",
         "location": "Bldg 8 Rm 348",
-        "mode": "Lecture, In-Person",
+        "mode": "Lecture, Hybrid Asynchronous",
         "zeroCostMaterials": false
       }
     ],
