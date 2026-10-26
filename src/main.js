@@ -42,7 +42,8 @@ const icons = {
 
 const requestedParams = new URLSearchParams(location.search);
 const initialDepartmentId = departmentDefinitions[requestedParams.get('department')] ? requestedParams.get('department') : 'CS';
-const isProfessorPage = location.pathname === '/professors';
+const routePath = location.pathname.replace(/\/+$/, '') || '/';
+const isProfessorPage = routePath === '/professors';
 
 let state = {
   query: '',
@@ -53,7 +54,7 @@ let state = {
   scheduleTermId: defaultScheduleTermId,
   favoritesOnly: false,
   professorQuery: '',
-  courseDepartmentOpen: location.pathname === '/courses' || Boolean(requestedParams.get('department')),
+  courseDepartmentOpen: routePath === '/courses' || Boolean(requestedParams.get('department')),
   professorDepartmentOpen: isProfessorPage && Boolean(requestedParams.get('department')),
   favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
   user: null,
@@ -831,7 +832,7 @@ function accountDataError(error) {
 
 const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = preferredTheme;
-document.body.dataset.page = location.pathname === '/courses' ? 'department' : location.pathname === '/professors' ? 'professors' : 'home';
+document.body.dataset.page = routePath === '/courses' ? 'department' : routePath === '/professors' ? 'professors' : 'home';
 document.body.dataset.departmentSelected = requestedParams.has('department') ? 'true' : 'false';
 layout();
 if (authConfigured) {
