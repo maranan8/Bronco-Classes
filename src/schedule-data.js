@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2267",
     "term": "Fall Semester 2026",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-22T23:56:43.274Z"
+    "retrievedAt": "2026-10-26T17:37:03.942Z"
   },
   "courses": {
     "CS 1260": [

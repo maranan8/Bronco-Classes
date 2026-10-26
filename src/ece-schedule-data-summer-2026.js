@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2265",
     "term": "Summer Semester 2026",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-23T00:47:07.799Z"
+    "retrievedAt": "2026-10-26T17:37:01.877Z"
   },
   "courses": {
     "ECE 1101": [
@@ -555,4 +555,3 @@ export const scheduleData = {
     ]
   }
 };
-

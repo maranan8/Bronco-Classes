@@ -7,6 +7,7 @@ import { rankCourses } from './course-search.js';
 import { redditSearchUrl } from './reddit-search.js';
 import { professorProfiles } from './professors-data.js';
 import { filterProfessors } from './professor-search.js';
+import { firstLastName, namesMatch, normalizeName } from './name-matching.js';
 import {
   authConfigured,
   currentSession,
@@ -264,13 +265,11 @@ function gpaDetail(course) {
   </div>`;
 }
 
-function normalizeName(name) {
-  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
-}
-
 function ratingFor(name) {
   const normalized = normalizeName(name);
-  const match = Object.entries(professorRatings).find(([ratedName]) => normalizeName(ratedName) === normalized);
+  const entries = Object.entries(professorRatings);
+  const match = entries.find(([ratedName]) => normalizeName(ratedName) === normalized)
+    || entries.find(([ratedName]) => firstLastName(ratedName) === firstLastName(normalized));
   return match?.[1];
 }
 
@@ -287,7 +286,7 @@ function allProfessors() {
   }, {});
 
   return Object.entries(taughtCourses).map(([name, courseSet]) => {
-    const profile = professorProfiles[name];
+    const profile = Object.entries(professorProfiles).find(([profileName]) => namesMatch(profileName, name))?.[1];
     return {
       name,
       title: profile?.title || 'Instructor',
@@ -408,7 +407,7 @@ function openCourse(code) {
 }
 
 function openProfessor(name) {
-  const professor = allProfessors().find((item) => normalizeName(item.name) === normalizeName(name));
+  const professor = allProfessors().find((item) => namesMatch(item.name, name));
   if (!professor) return;
   state.selected = professor;
   state.selectedType = 'professor';

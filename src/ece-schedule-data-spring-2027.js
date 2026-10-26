@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2273",
     "term": "Spring Semester 2027",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-23T00:46:18.332Z"
+    "retrievedAt": "2026-10-26T17:37:02.807Z"
   },
   "courses": {
     "ECE 1101": [
@@ -619,8 +619,8 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Tim Lin",
-        "time": "2:30 PM–3:45 PM TuTh",
-        "location": "Bldg 9 Rm 307",
+        "time": "4:00 PM–5:15 PM TuTh",
+        "location": "Bldg 9 Rm 409",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -1871,4 +1871,3 @@ export const scheduleData = {
     ]
   }
 };
-

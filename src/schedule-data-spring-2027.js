@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2273",
     "term": "Spring Semester 2027",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-22T23:56:44.832Z"
+    "retrievedAt": "2026-10-26T17:37:03.905Z"
   },
   "courses": {
     "CS 1260": [
@@ -995,20 +995,6 @@ export const scheduleData = {
         "zeroCostMaterials": false
       }
     ],
-    "CS 4620S": [
-      {
-        "code": "CS 4620S",
-        "section": "01",
-        "classNumber": "35254",
-        "title": "Senior Project Service Learning",
-        "units": 1,
-        "instructor": "Staff",
-        "time": "No time set. TBA",
-        "location": "",
-        "mode": "Supervision, In-Person",
-        "zeroCostMaterials": false
-      }
-    ],
     "CS 4630": [
       {
         "code": "CS 4630",
@@ -1040,7 +1026,7 @@ export const scheduleData = {
         "classNumber": "32652",
         "title": "Undergraduate Seminar",
         "units": 1,
-        "instructor": "Staff",
+        "instructor": "Ericsson Santana Marin",
         "time": "4:00 PM–4:50 PM M",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
