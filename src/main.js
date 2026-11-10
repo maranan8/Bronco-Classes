@@ -1,5 +1,9 @@
 import './styles.css';
+import { inject } from '@vercel/analytics';
 import { departmentDefinitions } from './data.js';
+
+// Initialize Vercel Analytics
+inject();
 import { defaultScheduleTermId } from './schedule-data-terms.js';
 import { professorRatings } from './ratings-data.js';
 import { gpaData, gpaSourceUrl } from './gpa-data.js';
