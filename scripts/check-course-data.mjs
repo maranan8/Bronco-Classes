@@ -1,17 +1,18 @@
-import { courses } from '../src/data.js';
+import { courses, departmentDefinitions } from '../src/data.js';
 import { scheduleData } from '../src/schedule-data.js';
 import { gpaData } from '../src/gpa-data.js';
 
 const errors = [];
+const displayedCourses = Object.values(departmentDefinitions).flatMap((department) => department.courses);
 
 for (const gradeRecord of Object.values(gpaData.courses)) {
-  if (gradeRecord && (!(gradeRecord.average >= 0 && gradeRecord.average <= 4) || !Number.isInteger(gradeRecord.records) || gradeRecord.records < 1)) {
+  if (gradeRecord && (!(gradeRecord.average >= 0 && gradeRecord.average <= 4) || (gradeRecord.records !== undefined && (!Number.isInteger(gradeRecord.records) || gradeRecord.records < 1)))) {
     errors.push('A GPA entry has an invalid historical GPA record.');
   }
 }
 
 for (const code of Object.keys(gpaData.courses)) {
-  if (!courses.some((course) => course.code === code)) errors.push(`${code} has GPA data but is not displayed.`);
+  if (!displayedCourses.some((course) => course.code === code)) errors.push(`${code} has GPA data but is not displayed.`);
 }
 for (const course of courses) {
   const section = scheduleData.courses[course.code]?.[0];

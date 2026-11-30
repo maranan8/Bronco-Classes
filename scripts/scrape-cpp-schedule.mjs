@@ -111,7 +111,7 @@ function buildPayload(html, termId) {
     'ctl00$ContentPlaceHolder1$CatalogNumber': '',
     'ctl00$ContentPlaceHolder1$Description': '',
     'ctl00$ContentPlaceHolder1$CourseComponentDDL': 'Any Component',
-    'ctl00$ContentPlaceHolder1$CourseAttributeDDL': 'Any Attribute',
+    'ctl00$ContentPlaceHolder1$CourseAttributeDDL': '',
     'ctl00$ContentPlaceHolder1$CourseCareerDDL': 'Any Career',
     'ctl00$ContentPlaceHolder1$InstModesDDL': 'Any Mode',
     'ctl00$ContentPlaceHolder1$SessionDDL': 'Any Session',

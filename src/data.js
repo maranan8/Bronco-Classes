@@ -3,6 +3,7 @@ import { scheduleData as springSchedule } from './schedule-data-spring-2027.js';
 import { scheduleData as eceFallSchedule } from './ece-schedule-data.js';
 import { scheduleData as eceSpringSchedule } from './ece-schedule-data-spring-2027.js';
 import { scheduleData as eceSummerSchedule } from './ece-schedule-data-summer-2026.js';
+import { cisCourses, cisScheduleDataByTerm } from './cis-data.js';
 
 const curatedCourses = [
   { code: 'CS 1300', title: 'Discrete Structures', units: 3, level: '1000', area: 'Foundations', terms: ['Fall', 'Spring'], prerequisite: 'MAT 1140 or equivalent', description: 'Logic, sets, functions, relations, induction, recursion, combinatorics, graphs, and trees with applications to computer science.', tags: ['logic', 'proofs', 'discrete math'] },
@@ -158,5 +159,14 @@ export const departmentDefinitions = {
     areas: ['All areas', 'Electrical & Computer Engineering'],
     scheduleDataByTerm: eceScheduleDataByTerm,
     metadata: { department: 'Electrical & Computer Engineering', directorySource: 'https://www.cpp.edu/engineering/departments-programs/ece/index.shtml', checked: 'October 22, 2026' }
+  },
+  CIS: {
+    id: 'CIS', college: 'College of Business Administration', name: 'Computer Information Systems', monogram: 'CIS',
+    description: 'Business applications, analytics, information systems, and cybersecurity',
+    courses: cisCourses,
+    faculty: ['Zhongming Ma', 'Deepti Agrawal', 'Ruth A. Guthrie', 'Gregory H. Carlton', 'Indira R. Guzman', 'Drew Hwang', 'Mehrdad Koohikamali', 'Daniel Macias', 'Devika K. Maini', 'Carlos J. Navarrete', 'Faheem Ahmed Shaikh', 'Hui Shi', 'Yongzhi Wang', 'Xuesong (Sonya) Zhang', 'Weijun Zheng'],
+    areas: ['All areas', ...new Set(cisCourses.map((course) => course.area))],
+    scheduleDataByTerm: cisScheduleDataByTerm,
+    metadata: { department: 'Computer Information Systems', directorySource: 'https://www.cpp.edu/cba/computer-information-systems/index.shtml', checked: 'November 29, 2026' }
   }
 };

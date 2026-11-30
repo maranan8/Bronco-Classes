@@ -23,6 +23,7 @@ import {
   signInWithGoogle,
   signOut,
   signUp,
+  submitMajorRequest,
   watchAuth
 } from './auth.js';
 
@@ -210,7 +211,7 @@ function layout() {
       </section>
       <section class="coming-soon">
         <span class="big-cp">CPP</span>
-        <div><p class="section-kicker">Growing with you</p><h2>More of Cal Poly Pomona,<br/>one department at a time.</h2><p>Computer Science is just the start. Engineering, business, science, and more are coming next.</p></div>
+        <div><p class="section-kicker">Growing with you</p><h2>More of Cal Poly Pomona,<br/>one department at a time.</h2><p>Explore computer science, engineering, business, and more in one student-friendly course guide.</p></div>
         <button class="outline-button request-major">Request a major ${icons.arrow}</button>
       </section>
     </main>
@@ -250,7 +251,7 @@ function courseCard(course) {
   const instructorCount = uniqueInstructors(course.code).length;
   const gradeRecord = gpaData.courses[course.code];
   return `<article class="course-card" data-code="${course.code}" tabindex="0">
-    <div class="card-top"><div class="course-identifiers"><span class="course-code">${course.code}</span><span class="gpa-badge ${gradeRecord ? '' : 'unavailable'}" title="${gradeRecord ? `Historical average across ${gradeRecord.records.toLocaleString()} grade records` : 'No historical grade record is available for this course'}">${gradeRecord ? `<strong>${gradeRecord.average.toFixed(2)}</strong> avg GPA` : 'GPA unavailable'}</span></div><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
+    <div class="card-top"><div class="course-identifiers"><span class="course-code">${course.code}</span><span class="gpa-badge ${gradeRecord ? '' : 'unavailable'}" title="${gradeRecord ? `Historical average${gradeRecord.records === undefined ? '' : ` across ${gradeRecord.records.toLocaleString()} grade records`}` : 'No historical grade record is available for this course'}">${gradeRecord ? `<strong>${gradeRecord.average.toFixed(2)}</strong> avg GPA` : 'GPA unavailable'}</span></div><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
     <h3>${course.title}</h3>
     <p>${course.description}</p>
     <div class="card-bottom"><div><span>${course.units} units</span><span>${course.area}</span>${instructorCount ? `<span>${instructorCount} ${instructorCount === 1 ? 'professor' : 'professors'}</span>` : ''}</div><button class="round-arrow" aria-label="View ${course.code}">${icons.arrow}</button></div>
@@ -265,7 +266,7 @@ function gpaDetail(course) {
   const legacyNote = record.sourceCourse ? ` · listed as ${record.sourceCourse}` : '';
   return `<div class="detail-block gpa-detail">
     <span>Historical average GPA</span>
-    <strong><a href="${gpaSourceUrl(course.code)}" target="_blank" rel="noreferrer">${record.average.toFixed(2)} / 4.00 ${icons.external}</a><small>${record.records.toLocaleString()} student grade records${legacyNote}</small></strong>
+    <strong><a href="${gpaSourceUrl(course.code)}" target="_blank" rel="noreferrer">${record.average.toFixed(2)} / 4.00 ${icons.external}</a><small>${record.records === undefined ? 'Student record count unavailable' : `${record.records.toLocaleString()} student grade records`}${legacyNote}</small></strong>
   </div>`;
 }
 
@@ -288,6 +289,8 @@ function allProfessors() {
     result[section.instructor].add(section.code);
     return result;
   }, {});
+
+  for (const name of department().faculty || []) taughtCourses[name] ||= new Set();
 
   return Object.entries(taughtCourses).map(([name, courseSet]) => {
     const profile = Object.entries(professorProfiles).find(([profileName]) => namesMatch(profileName, name))?.[1];
@@ -317,7 +320,7 @@ function professorCard(professor) {
     </div>
     ${professor.career ? `<p class="professor-summary">${escapeHtml(professor.career)}</p>` : '<p class="professor-summary pending">Background profile is not yet available from a matched official faculty page.</p>'}
     ${highlights.length ? `<div class="expertise-tags">${highlights.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div>` : ''}
-    <div class="teaching-row"><span>Teaching ${scheduleData.metadata.term.replace(' Semester', '')}</span><strong>${professor.courses.slice(0, 3).join(' · ')}${professor.courses.length > 3 ? ` +${professor.courses.length - 3}` : ''}</strong></div>
+    <div class="teaching-row"><span>Teaching ${scheduleData.metadata.term.replace(' Semester', '')}</span><strong>${professor.courses.length ? `${professor.courses.slice(0, 3).join(' · ')}${professor.courses.length > 3 ? ` +${professor.courses.length - 3}` : ''}` : 'No sections listed'}</strong></div>
     <button type="button" class="professor-card-action" data-open-professor="${escapeHtml(professor.name)}">View profile ${icons.arrow}</button>
   </article>`;
 }
@@ -526,6 +529,30 @@ function openProfile() {
   modal.querySelector('input').focus();
 }
 
+function openMajorRequest() {
+  state.selected = null;
+  state.selectedType = 'major-request';
+  const modal = document.querySelector('.course-modal');
+  modal.innerHTML = `
+    <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close major request">${icons.close}</button></div>
+    <div class="modal-code">Help shape Bronco Classes</div>
+    <h2 id="modal-title">Request a major</h2>
+    <p class="auth-intro">Tell us which Cal Poly Pomona major you want added next. Requests help prioritize future catalog work.</p>
+    <form class="request-form">
+      <label>Major or department<input name="majorName" required maxlength="120" placeholder="For example, Mechanical Engineering"></label>
+      <label>College <span class="optional-label">Optional</span><input name="college" maxlength="120" placeholder="For example, College of Engineering"></label>
+      <label>Anything else? <span class="optional-label">Optional</span><textarea name="comments" rows="4" maxlength="500" placeholder="What would you like to see included?"></textarea></label>
+      <label class="request-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="primary-button request-submit" type="submit">Submit request</button>
+    </form>`;
+  const backdrop = document.querySelector('.modal-backdrop');
+  backdrop.hidden = false;
+  backdrop.classList.remove('is-fullscreen');
+  document.body.classList.add('modal-open');
+  modal.querySelector('input').focus();
+}
+
 async function handleSession(session) {
   state.authReady = true;
   state.user = session?.user || null;
@@ -700,8 +727,41 @@ function bindEvents() {
     if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProfessor(card.dataset.professor); }
   });
   document.querySelector('.clear-filters').addEventListener('click', clearFilters);
-  document.querySelector('.request-major').addEventListener('click', () => showToast('Major requests are opening soon!'));
+  document.querySelector('.request-major').addEventListener('click', openMajorRequest);
   document.addEventListener('submit', async (event) => {
+    const requestForm = event.target.closest('.request-form');
+    if (requestForm) {
+      event.preventDefault();
+      const data = new FormData(requestForm);
+      const submit = requestForm.querySelector('.request-submit');
+      const errorBox = requestForm.querySelector('.form-error');
+      if (String(data.get('website') || '').trim()) return;
+      submit.disabled = true;
+      submit.textContent = 'Submitting…';
+      errorBox.hidden = true;
+      try {
+        const request = {
+          userId: state.user?.id,
+          majorName: String(data.get('majorName') || ''),
+          college: String(data.get('college') || ''),
+          comments: String(data.get('comments') || '')
+        };
+        if (authConfigured) {
+          await submitMajorRequest(request);
+        } else {
+          const localRequests = JSON.parse(localStorage.getItem('bronco-major-requests') || '[]');
+          localRequests.push({ ...request, createdAt: new Date().toISOString() });
+          localStorage.setItem('bronco-major-requests', JSON.stringify(localRequests));
+        }
+        requestForm.innerHTML = '<div class="auth-confirmation"><strong>Request received</strong><p>Thanks for helping us decide what to build next.</p></div>';
+      } catch (error) {
+        errorBox.textContent = accountDataError(error);
+        errorBox.hidden = false;
+        submit.disabled = false;
+        submit.textContent = 'Submit request';
+      }
+      return;
+    }
     const authForm = event.target.closest('.auth-form');
     if (authForm) {
       event.preventDefault();

@@ -132,3 +132,16 @@ export async function saveProfile(userId, profile, completedCourses) {
     if (deleteError) throw deleteError;
   }
 }
+
+export async function submitMajorRequest(request) {
+  const { error } = await requireClient()
+    .from('major_requests')
+    .insert({
+      user_id: request.userId || null,
+      major_name: request.majorName.trim(),
+      college: request.college?.trim() || null,
+      comments: request.comments?.trim() || null
+    });
+  if (error) throw error;
+  return true;
+}

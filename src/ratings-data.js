@@ -2,6 +2,7 @@
 // separate from CPP schedule data and always displayed with source attribution.
 export const professorRatings = {
   'Abdelfattah Amamra': { rating: 4.1, count: 43, difficulty: 2.9, wouldTakeAgain: 73, url: 'https://www.ratemyprofessors.com/professor/2517026' },
+  'Ahmed Azam': { rating: 3.2, count: 34, difficulty: 3.2, wouldTakeAgain: 55, url: 'https://www.ratemyprofessors.com/professor/2408158' },
   'Amar Raheja': { rating: 3.1, count: 19, difficulty: 4.3, wouldTakeAgain: 58, url: 'https://www.ratemyprofessors.com/professor/2647317' },
   'Anas Salah Eddin': { rating: 4.7, count: 24, difficulty: 3.3, wouldTakeAgain: 92, url: 'https://www.ratemyprofessors.com/professor/2180342' },
   'Andrew Pagnon': { rating: 4.3, count: 39, difficulty: 3.9, wouldTakeAgain: 88, url: 'https://www.ratemyprofessors.com/professor/2443981' },
@@ -12,6 +13,11 @@ export const professorRatings = {
   'Barmak Mansoorian': { rating: 3.2, count: 13, difficulty: 2.5, wouldTakeAgain: 62, url: 'https://www.ratemyprofessors.com/professor/2654209' },
   'Ben Steichen': { rating: 4.7, count: 20, difficulty: 2.5, wouldTakeAgain: 91, url: 'https://www.ratemyprofessors.com/professor/2351030' },
   'Brianna Posadas': { rating: 2.9, count: 15, difficulty: 2.9, wouldTakeAgain: 47, url: 'https://www.ratemyprofessors.com/professor/3025829' },
+  'Brandon Brown': { rating: 4, count: 4, difficulty: 2.5, wouldTakeAgain: 75, url: 'https://www.ratemyprofessors.com/professor/3017480' },
+  'Carlos J. Navarrete': { rating: 2.3, count: 25, difficulty: 3.7, wouldTakeAgain: 28, url: 'https://www.ratemyprofessors.com/professor/1902992' },
+  'Charles Bennett': { rating: 4.7, count: 26, difficulty: 1.9, wouldTakeAgain: 93, url: 'https://www.ratemyprofessors.com/professor/2384577' },
+  'Chris Crudo': { rating: 4.8, count: 4, difficulty: 2.5, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2768878' },
+  'Cindy Cheng': { rating: 4.7, count: 3, difficulty: 2.7, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2909752' },
   'Brita Olson': { rating: 4.5, count: 26, difficulty: 3, wouldTakeAgain: 90, url: 'https://www.ratemyprofessors.com/professor/705550' },
   'Bryan Chou': { rating: 5, count: 3, difficulty: 1, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3146237' },
   'Christian Ruvalcaba': { rating: 5, count: 5, difficulty: 1.4, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3106958' },
@@ -21,7 +27,10 @@ export const professorRatings = {
   'David Gershman': { rating: 1.7, count: 36, difficulty: 4.4, wouldTakeAgain: 17, url: 'https://www.ratemyprofessors.com/professor/2372423' },
   'David Johannsen': { rating: 4.6, count: 27, difficulty: 2, wouldTakeAgain: 86, url: 'https://www.ratemyprofessors.com/professor/2628237' },
   'Devika Maini': { rating: 2.6, count: 55, difficulty: 3.2, wouldTakeAgain: 39, url: 'https://www.ratemyprofessors.com/professor/2494908' },
+  'David Drivdahl': { rating: 4, count: 5, difficulty: 2.8, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2384211' },
+  'Drew Hwang': { rating: 3.3, count: 4, difficulty: 2, wouldTakeAgain: 80, url: 'https://www.ratemyprofessors.com/professor/2809412' },
   'Ericsson Santana Marin': { rating: 2.8, count: 12, difficulty: 3.3, wouldTakeAgain: 50, url: 'https://www.ratemyprofessors.com/professor/2627550' },
+  'Fadi Batarseh': { rating: 4.6, count: 12, difficulty: 2.8, wouldTakeAgain: 84, url: 'https://www.ratemyprofessors.com/professor/2599237' },
   'Erik Ebrahimi': { rating: 4.7, count: 13, difficulty: 2.4, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2994393' },
   'Fatemeh Jamshidi': { rating: 4.6, count: 18, difficulty: 2.7, wouldTakeAgain: 79, url: 'https://www.ratemyprofessors.com/professor/3025920' },
   'Gabriel Kuri': { rating: 4, count: 6, difficulty: 3.7, wouldTakeAgain: 67, url: 'https://www.ratemyprofessors.com/professor/2239502' },
@@ -29,12 +38,15 @@ export const professorRatings = {
   'Ha Le': { rating: 2.3, count: 9, difficulty: 4.3, wouldTakeAgain: 34, url: 'https://www.ratemyprofessors.com/professor/2654196' },
   'Hamhee Jeon': { rating: 4.4, count: 14, difficulty: 2.6, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2719025' },
   'Hamid Vaezi': { rating: 3, count: 1, difficulty: 2, wouldTakeAgain: 50, url: 'https://www.ratemyprofessors.com/professor/5080332' },
+  'Hatim Mouissa': { rating: 3.3, count: 21, difficulty: 2.9, wouldTakeAgain: 58, url: 'https://www.ratemyprofessors.com/professor/1972015' },
   'Huong Luu': { rating: 3, count: 22, difficulty: 3.3, wouldTakeAgain: 48, url: 'https://www.ratemyprofessors.com/professor/2714391' },
   'Hussain Zaidi': { rating: 3.8, count: 16, difficulty: 1.9, wouldTakeAgain: 75, url: 'https://www.ratemyprofessors.com/professor/1885345' },
   'Hyoung Kim': { rating: 4.1, count: 7, difficulty: 3.7, wouldTakeAgain: 88, url: 'https://www.ratemyprofessors.com/professor/2529104' },
   'Jacky Li': { rating: 5, count: 1, difficulty: 2, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/4215016' },
   'James Kang': { rating: 4.7, count: 37, difficulty: 2.5, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/371055' },
+  'Jacob Moore': { rating: 3.3, count: 30, difficulty: 3.1, wouldTakeAgain: 54, url: 'https://www.ratemyprofessors.com/professor/2248432' },
   'John Korah': { rating: 3.8, count: 18, difficulty: 2.9, wouldTakeAgain: 74, url: 'https://www.ratemyprofessors.com/professor/2542022' },
+  'Joshua Chin': { rating: 2, count: 4, difficulty: 4.5, wouldTakeAgain: 20, url: 'https://www.ratemyprofessors.com/professor/2580073' },
   'Joseph Tran': { rating: 3.2, count: 18, difficulty: 4.2, wouldTakeAgain: 45, url: 'https://www.ratemyprofessors.com/professor/2386462' },
   'Josiah Wiggins': { rating: 5, count: 1, difficulty: 1, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3162118' },
   'Kalin Zaluzec': { rating: 4.9, count: 11, difficulty: 1.7, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3025830' },
@@ -45,6 +57,7 @@ export const professorRatings = {
   'Mei Klein': { rating: 3.3, count: 37, difficulty: 3, wouldTakeAgain: 66, url: 'https://www.ratemyprofessors.com/professor/1994070' },
   'Michael Youssef': { rating: 2.1, count: 19, difficulty: 3.3, wouldTakeAgain: 25, url: 'https://www.ratemyprofessors.com/professor/2881267' },
   'Mingyan Xiao': { rating: 4.6, count: 11, difficulty: 2, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2911973' },
+  'Marjan Orang': { rating: 3.2, count: 18, difficulty: 2.6, wouldTakeAgain: 58, url: 'https://www.ratemyprofessors.com/professor/2741862' },
   'Mohammad Husain': { rating: 5, count: 1, difficulty: 3, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2599421' },
   'Mostafa Yazdy': { rating: 3.3, count: 43, difficulty: 2.1, wouldTakeAgain: 69, url: 'https://www.ratemyprofessors.com/professor/2499305' },
   'Nagy Abed': { rating: 1.5, count: 4, difficulty: 3.8, wouldTakeAgain: 20, url: 'https://www.ratemyprofessors.com/professor/3103930' },
@@ -54,6 +67,7 @@ export const professorRatings = {
   'Phyllis Nelson': { rating: 1.7, count: 5, difficulty: 3.8, wouldTakeAgain: 25, url: 'https://www.ratemyprofessors.com/professor/2030248' },
   'Qichao Dong': { rating: 2.9, count: 55, difficulty: 3.4, wouldTakeAgain: 56, url: 'https://www.ratemyprofessors.com/professor/2687117' },
   'Rick Ramirez': { rating: 5, count: 3, difficulty: 2, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3038180' },
+  'Ruben Quinonez': { rating: 2, count: 3, difficulty: 3.7, wouldTakeAgain: 34, url: 'https://www.ratemyprofessors.com/professor/3104079' },
   'Sai Chandra Kosaraju': { rating: 5, count: 1, difficulty: 1, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3111453' },
   'Salam Salloum': { rating: 2.5, count: 26, difficulty: 3.1, wouldTakeAgain: 37, url: 'https://www.ratemyprofessors.com/professor/1548624' },
   'Sasoun Torousian': { rating: 4.2, count: 14, difficulty: 2.8, wouldTakeAgain: 94, url: 'https://www.ratemyprofessors.com/professor/2724741' },
@@ -70,10 +84,19 @@ export const professorRatings = {
   'Yunsheng Wang': { rating: 4.1, count: 13, difficulty: 2.9, wouldTakeAgain: 77, url: 'https://www.ratemyprofessors.com/professor/2843849' },
   'Zekeriya Aliyazicioglu': { rating: 2.5, count: 33, difficulty: 3.5, wouldTakeAgain: 50, url: 'https://www.ratemyprofessors.com/professor/329189' },
   'Zhen Yu': { rating: 3.2, count: 9, difficulty: 2.7, wouldTakeAgain: 67, url: 'https://www.ratemyprofessors.com/professor/2656570' },
+  'Zhongming Ma': { rating: 2.7, count: 3, difficulty: 3.3, wouldTakeAgain: 67, url: 'https://www.ratemyprofessors.com/professor/2527005' },
+  'Ruth A. Guthrie': { rating: 3.6, count: 15, difficulty: 2.7, wouldTakeAgain: 74, url: 'https://www.ratemyprofessors.com/professor/2777522' },
+  'Gregory H. Carlton': { rating: 2.8, count: 36, difficulty: 3.9, wouldTakeAgain: 44, url: 'https://www.ratemyprofessors.com/professor/923186' },
+  'Indira R. Guzman': { rating: 3.1, count: 19, difficulty: 2.2, wouldTakeAgain: 53, url: 'https://www.ratemyprofessors.com/professor/1905509' },
+  'Mehrdad Koohikamali': { rating: 4.7, count: 10, difficulty: 2.7, wouldTakeAgain: 90, url: 'https://www.ratemyprofessors.com/professor/2582294' },
+  'Hui Shi': { rating: 4.3, count: 28, difficulty: 2.9, wouldTakeAgain: 93, url: 'https://www.ratemyprofessors.com/professor/2330775' },
+  'Yongzhi Wang': { rating: 3, count: 2, difficulty: 1.5, wouldTakeAgain: 50, url: 'https://www.ratemyprofessors.com/professor/3147755' },
+  'Xuesong (Sonya) Zhang': { rating: 4.4, count: 35, difficulty: 2.1, wouldTakeAgain: 83, url: 'https://www.ratemyprofessors.com/professor/1846864' },
+  'Weijun Zheng': { rating: 2.3, count: 8, difficulty: 3.4, wouldTakeAgain: 25, url: 'https://www.ratemyprofessors.com/professor/2825039' },
   'Hao Ji': { rating: 4.1, count: 33, difficulty: 2.8, wouldTakeAgain: 80, url: 'https://www.ratemyprofessors.com/professor/2171915' }
 };
 
 export const ratingsMetadata = {
   source: 'Rate My Professors',
-  retrievedAt: '2026-10-26'
+  retrievedAt: '2026-11-29'
 };

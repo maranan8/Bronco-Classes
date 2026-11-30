@@ -1,6 +1,6 @@
 # Bronco Classes
 
-A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The current release includes Computer Science and Electrical & Computer Engineering, and is intentionally self-contained so it can run without a database or backend.
+A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The current release includes Computer Science, Electrical & Computer Engineering, and Computer Information Systems from the College of Business Administration, and is intentionally self-contained so it can run without a database or backend.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Create a production build with `npm run build`.
 - Area, level, and typical-term filters
 - Course detail views with prerequisite and topic summaries
 - Historical average GPA for every course with released grade data
-- Selectable CPP schedules for Computer Science and Electrical & Computer Engineering for Spring 2027, Fall 2026, and Summer 2026
+- Selectable CPP schedules for Computer Science, Electrical & Computer Engineering, and Computer Information Systems for Spring 2027, Fall 2026, and Summer 2026
 - Current-term CPP instructors and section meeting details by department
 - Searchable instructor directory with current teaching assignments by department
 - Sourced professor profiles covering education, career background, and research interests
@@ -65,7 +65,7 @@ Refresh the public schedule data with:
 npm run data:schedule
 ```
 
-The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Pass `--subject=CS` or `--subject=ECE` to select the department; CS remains the default for backwards compatibility. The app currently bundles Spring 2027, Fall 2026, and Summer 2026 snapshots for both departments. Curated faculty biographies live in `src/professors-data.js`; instructors who appear in the schedule remain searchable even when a detailed official profile has not yet been matched. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Pass `--subject=CS`, `--subject=ECE`, or `--subject=CIS` to select the department; CS remains the default for backwards compatibility. The app currently bundles Spring 2027, Fall 2026, and Summer 2026 snapshots for all three departments. Curated faculty biographies live in `src/professors-data.js`; instructors who appear in the schedule remain searchable even when a detailed official profile has not yet been matched. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
 
 To refresh or add a snapshot, pass CPP's term ID and an output file:
 

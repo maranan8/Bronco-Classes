@@ -22,9 +22,24 @@ create table if not exists public.completed_courses (
   primary key (user_id, course_code)
 );
 
+create table if not exists public.major_requests (
+  id bigint generated always as identity primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  major_name text not null check (char_length(trim(major_name)) between 2 and 120),
+  college text,
+  comments text,
+  status text not null default 'requested' check (status in ('requested', 'planned', 'added', 'closed')),
+  created_at timestamptz not null default now()
+);
+
 alter table public.profiles enable row level security;
 alter table public.saved_courses enable row level security;
 alter table public.completed_courses enable row level security;
+alter table public.major_requests enable row level security;
+
+drop policy if exists "Anyone can submit major requests" on public.major_requests;
+create policy "Anyone can submit major requests" on public.major_requests
+  for insert with check (user_id is null or (select auth.uid()) = user_id);
 
 drop policy if exists "Users can read their own profile" on public.profiles;
 drop policy if exists "Users can create their own profile" on public.profiles;
@@ -51,8 +66,10 @@ create policy "Users can remove saved courses" on public.saved_courses
 
 drop policy if exists "Users can read their completed courses" on public.completed_courses;
 drop policy if exists "Users can add their completed courses" on public.completed_courses;
+drop policy if exists "Users can add completed courses" on public.completed_courses;
 drop policy if exists "Users can update their completed courses" on public.completed_courses;
 drop policy if exists "Users can remove their completed courses" on public.completed_courses;
+drop policy if exists "Users can remove completed courses" on public.completed_courses;
 create policy "Users can read their completed courses" on public.completed_courses
   for select using ((select auth.uid()) = user_id);
 create policy "Users can add completed courses" on public.completed_courses
