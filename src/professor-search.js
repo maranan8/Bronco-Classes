@@ -1,6 +1,7 @@
 import { professorProfiles } from './professors-data.js';
 import { firstLastName, namesMatch, normalizeName } from './name-matching.js';
 import { professorRatings } from './ratings-data.js';
+import { spaceCourseCodes } from './course-search.js';
 
 const ratingsByName = new Map();
 const ratingsByFirstLast = new Map();
@@ -67,7 +68,7 @@ function searchableText(professor) {
 }
 
 export function filterProfessors(professors, query) {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = spaceCourseCodes(query).toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (!words.length) return professors;
 
   return professors

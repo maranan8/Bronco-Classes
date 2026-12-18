@@ -18,6 +18,7 @@ test('finds professors by research area, school, or course', () => {
   assert.equal(filterProfessors(professors, 'machine learning')[0].name, 'Alex Rivera');
   assert.equal(filterProfessors(professors, 'Cal Poly')[0].name, 'Jordan Chen');
   assert.equal(filterProfessors(professors, 'CS 4200')[0].name, 'Alex Rivera');
+  assert.deepEqual(filterProfessors(professors, 'cs4200'), filterProfessors(professors, 'CS 4200'));
 });
 
 test('requires every search word to match', () => {

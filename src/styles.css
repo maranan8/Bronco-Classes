@@ -47,7 +47,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .account-link { max-width: 155px; }
 .account-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.hero { min-height: 660px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 124px clamp(24px, 9vw, 140px) 72px; color: white; background: radial-gradient(circle at 83% 38%, rgba(255,184,28,.2), transparent 18%), linear-gradient(128deg, #063f2a 0%, #0a5d3b 48%, #08724a 100%); }
+.hero { min-height: 660px; position: relative; overflow-x: clip; display: flex; align-items: center; padding: 124px clamp(24px, 9vw, 140px) 72px; color: white; background: radial-gradient(circle at 83% 38%, rgba(255,184,28,.2), transparent 18%), linear-gradient(128deg, #063f2a 0%, #0a5d3b 48%, #08724a 100%); }
 .hero:after { content: ''; width: 500px; height: 500px; border: 110px solid rgba(255,255,255,.045); border-radius: 50%; position: absolute; right: -110px; top: 70px; }
 .hero-grid { position: absolute; inset: 0; opacity: .07; background-image: linear-gradient(rgba(255,255,255,.45) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.45) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to right, black, transparent 75%); }
 .hero-content { position: relative; z-index: 2; width: min(710px, 70%); }
@@ -142,7 +142,11 @@ body[data-page="department"] .professor-directory,
 body[data-page="department"] .coming-soon { display: none; }
 body[data-page="department"][data-department-selected="true"] .department-options,
 body[data-page="department"][data-department-selected="false"] .course-browse,
-body[data-page="home"] .catalog { display: none; }
+body[data-page="home"] .catalog-heading,
+body[data-page="home"] .department-options,
+body[data-page="home"] .course-department .department-toggle,
+body[data-page="home"] .course-department .filter-group { display: none; }
+body[data-page="home"] .catalog { padding-top: 0; }
 body[data-page="department"] .site-header { position: relative; color: var(--ink); border-bottom-color: var(--line); background: var(--card); }
 body[data-page="department"] .icon-button { background: var(--green-3); }
 body[data-page="department"] .catalog { padding-top: 52px; }

@@ -7,10 +7,28 @@ function normalize(value) {
     .trim();
 }
 
-function relevanceScore(course, query, extraText = '') {
-  const normalizedQuery = normalize(query);
-  if (!normalizedQuery) return 0;
+export function spaceCourseCodes(query) {
+  return query.replace(/\b([a-z]+)(\d+[a-z]*)\b/gi, '$1 $2');
+}
 
+// Keep a single result per code, including courses only offered in an older term.
+export function buildCourseIndex(departments, defaultTermId) {
+  const index = new Map();
+  for (const department of Object.values(departments)) {
+    const schedules = Object.values(department.scheduleDataByTerm)
+      .sort((a, b) => Number(b.metadata.termId) - Number(a.metadata.termId));
+    const preferred = department.scheduleDataByTerm[defaultTermId] || schedules[0];
+    for (const course of department.courses) {
+      const schedule = preferred.courses[course.code] ? preferred
+        : schedules.find((term) => term.courses[course.code]) || preferred;
+      const termCourse = department.coursesByTerm?.[schedule.metadata.termId]?.find((item) => item.code === course.code);
+      index.set(course.code, { ...(termCourse || course), departmentId: department.id, schedule });
+    }
+  }
+  return index;
+}
+
+function relevanceScore(course, normalizedQuery, extraText = '') {
   const words = normalizedQuery.split(/\s+/);
   const code = normalize(course.code);
   const title = normalize(course.title);
@@ -47,10 +65,12 @@ function relevanceScore(course, query, extraText = '') {
 }
 
 export function rankCourses(courses, query, getExtraText = () => '') {
-  const normalizedQuery = normalize(query);
+  const normalizedQuery = normalize(spaceCourseCodes(query));
   if (!normalizedQuery) return [...courses];
 
+  const codeQuery = /^[a-z]+ \d+[a-z]*$/.test(normalizedQuery);
   return courses
+    .filter((course) => !codeQuery || normalize(course.code).startsWith(normalizedQuery))
     .map((course, index) => ({
       course,
       index,

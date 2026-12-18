@@ -6,7 +6,7 @@ import { departmentDefinitions } from './data.js';
 inject();
 import { defaultScheduleTermId } from './schedule-data-terms.js';
 import { gpaData, gpaSourceUrl } from './gpa-data.js';
-import { rankCourses } from './course-search.js';
+import { buildCourseIndex, rankCourses, spaceCourseCodes } from './course-search.js';
 import { redditSearchUrl } from './reddit-search.js';
 import { filterProfessors, professorsForSchedule, ratingFor } from './professor-search.js';
 import { namesMatch } from './name-matching.js';
@@ -48,6 +48,9 @@ const requestedParams = new URLSearchParams(location.search);
 const initialDepartmentId = departmentDefinitions[requestedParams.get('department')] ? requestedParams.get('department') : 'CS';
 const routePath = location.pathname.replace(/\/+$/, '') || '/';
 const isProfessorPage = routePath === '/professors';
+const isHome = routePath === '/';
+const courseIndex = buildCourseIndex(departmentDefinitions, defaultScheduleTermId);
+const allCourses = [...courseIndex.values()];
 
 let state = {
   query: '',
@@ -143,7 +146,7 @@ function layout() {
           </div>
         </section>
         <section class="course-browse" aria-labelledby="course-browse-title">
-          <div class="course-browse-heading"><p class="section-kicker">Course catalog</p><h3 id="course-browse-title">${department().name} courses</h3></div>
+          <div class="course-browse-heading"><p class="section-kicker">Course catalog</p><h3 id="course-browse-title">${isHome ? 'All departments' : department().name + ' courses'}</h3></div>
         <article class="department-component course-department">
           <button class="department-toggle" type="button" data-department-toggle="courses" aria-expanded="${state.courseDepartmentOpen}" aria-controls="course-department-panel">
             <span class="department-monogram">${department().monogram}</span>
@@ -232,20 +235,23 @@ function updateAccountButton() {
   if (label) label.textContent = accountLabel();
 }
 
+function instructorText(course) {
+  const sections = (course.schedule || scheduleData).courses[course.code] || [];
+  return sections.map((section) => section.instructor).join(' ');
+}
+
 function filteredCourses() {
-  const filtered = activeCourses().filter(course =>
+  const filtered = (isHome ? allCourses : activeCourses()).filter(course =>
       (state.area === 'All areas' || course.area === state.area) &&
       (state.level === 'All levels' || course.level === state.level) &&
       (!state.favoritesOnly || state.favorites.has(course.code))
   );
-  return rankCourses(filtered, state.query, course =>
-    (scheduleData.courses[course.code] || []).map((section) => section.instructor).join(' ')
-  );
+  return rankCourses(filtered, state.query, instructorText);
 }
 
 function courseCard(course) {
   const saved = state.favorites.has(course.code);
-  const instructorCount = uniqueInstructors(course.code).filter((name) => name !== 'Staff').length;
+  const instructorCount = uniqueInstructors(course.code, course.schedule).filter((name) => name !== 'Staff').length;
   const gradeRecord = gpaData.courses[course.code];
   return `<article class="course-card" data-code="${course.code}" tabindex="0">
     <div class="card-top"><div class="course-identifiers"><span class="course-code">${course.code}</span><span class="gpa-badge ${gradeRecord ? '' : 'unavailable'}" title="${gradeRecord ? `Historical average${gradeRecord.records === undefined ? '' : ` across ${gradeRecord.records.toLocaleString()} grade records`}` : 'No historical grade record is available for this course'}">${gradeRecord ? `<strong>${gradeRecord.average.toFixed(2)}</strong> avg GPA` : 'GPA unavailable'}</span></div><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
@@ -267,8 +273,8 @@ function gpaDetail(course) {
   </div>`;
 }
 
-function uniqueInstructors(code) {
-  return [...new Set((scheduleData.courses[code] || []).map((section) => section.instructor))];
+function uniqueInstructors(code, schedule = scheduleData) {
+  return [...new Set((schedule.courses[code] || []).map((section) => section.instructor))];
 }
 
 function allProfessors() {
@@ -338,14 +344,19 @@ function professorSection(course) {
 }
 
 function renderCourses() {
+  document.querySelector('.saved-count').textContent = state.favorites.size;
+  document.querySelector('.favorites-link').classList.toggle('active', state.favoritesOnly);
+  if (isHome) {
+    const catalog = document.querySelector('#catalog');
+    catalog.hidden = !state.query && !state.favoritesOnly;
+    if (catalog.hidden) return;
+  }
   const results = filteredCourses();
   const grid = document.querySelector('.course-grid');
   grid.innerHTML = results.map(courseCard).join('');
-  const sectionCount = results.reduce((total, course) => total + (scheduleData.courses[course.code]?.length || 0), 0);
+  const sectionCount = results.reduce((total, course) => total + ((course.schedule || scheduleData).courses[course.code]?.length || 0), 0);
   document.querySelector('.result-count').textContent = `${results.length} ${results.length === 1 ? 'course' : 'courses'} · ${sectionCount} ${sectionCount === 1 ? 'section' : 'sections'}`;
   document.querySelector('.empty-state').hidden = results.length !== 0;
-  document.querySelector('.saved-count').textContent = state.favorites.size;
-  document.querySelector('.favorites-link').classList.toggle('active', state.favoritesOnly);
   const active = document.querySelector('.active-search');
   active.hidden = !state.query;
   active.innerHTML = state.query ? `Showing results for <strong>“${escapeHtml(state.query)}”</strong><button aria-label="Clear search">${icons.close}</button>` : '';
@@ -354,15 +365,20 @@ function renderCourses() {
 function showSuggestions(value) {
   const box = document.querySelector('.suggestions');
   if (!value.trim()) { box.hidden = true; return; }
-  const found = rankCourses(activeCourses(), value).slice(0, 5);
+  const found = rankCourses(allCourses, value, instructorText).slice(0, 5);
   if (!found.length) { box.hidden = true; return; }
   box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${c.title}</span><small>${c.units} units</small></button>`).join('');
   box.hidden = false;
 }
 
 function openCourse(code) {
-  const course = activeCourses().find(c => c.code === code);
+  const course = isHome ? courseIndex.get(code) : activeCourses().find(c => c.code === code);
   if (!course) return;
+  if (isHome) {
+    state.departmentId = course.departmentId;
+    scheduleData = course.schedule;
+    state.scheduleTermId = scheduleData.metadata.termId;
+  }
   state.selected = course;
   state.selectedType = 'course';
   const saved = state.favorites.has(code);
@@ -621,11 +637,12 @@ function setDepartmentOpen(type, open) {
 
 function runSearch(value) {
   state.query = value.trim();
+  state.favoritesOnly = false;
   setDepartmentOpen('courses', true);
   document.querySelector('#hero-search').value = value;
   document.querySelector('.suggestions').hidden = true;
   renderCourses();
-  document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' });
+  if (state.query) document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' });
 }
 
 function clearFilters() {
@@ -880,6 +897,6 @@ if (authConfigured) {
   startAuth();
 }
 const linkedCourse = new URLSearchParams(location.search).get('course');
-if (linkedCourse) openCourse(linkedCourse.toUpperCase());
+if (linkedCourse) openCourse(spaceCourseCodes(linkedCourse.trim()).toUpperCase());
 const linkedProfessor = new URLSearchParams(location.search).get('professor');
 if (linkedProfessor) openProfessor(linkedProfessor);
