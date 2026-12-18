@@ -72,8 +72,9 @@ const topics = {
 export const meDepartment = {
   id: 'ME', college: 'College of Engineering', name: 'Mechanical Engineering', monogram: 'ME',
   description: 'Machine design, mechanics, materials, thermal systems, and robotics',
-  ...departmentCourses(schedules, 'Mechanical Engineering', topics, {
-    'ME 4990': 'Special Topics for Upper Division Students'
+  ...departmentCourses(schedules, 'Mechanical Engineering', {
+    topics,
+    specialTitles: { 'ME 4990': 'Special Topics for Upper Division Students' }
   }),
   faculty: Object.keys(meFaculty),
   researchTopics: ['Renewable energy', 'Robotics', 'Computational mechanics'],

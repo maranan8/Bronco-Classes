@@ -53,7 +53,7 @@ for (const schedule of schedules) {
 export const cheDepartment = {
   id: 'CHE', college: 'College of Engineering', name: 'Chemical Engineering', monogram: 'CHE',
   description: 'Chemical processes, reactor design, thermodynamics, transport, and automation',
-  ...departmentCourses(schedules, 'Chemical Engineering', topics),
+  ...departmentCourses(schedules, 'Chemical Engineering', { topics }),
   faculty,
   researchTopics: ['Process control', 'Energy storage', 'Coatings'],
   metadata: { department: 'Chemical Engineering', directorySource: cheDirectorySource, checked: 'December 18, 2026' }

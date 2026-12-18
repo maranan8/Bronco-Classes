@@ -61,6 +61,10 @@ Existing browser-saved classes are imported into a user's account the first time
 
 The included course records are a planning preview. Course details and availability should be confirmed against the official CPP catalog and class schedule before enrollment.
 
+## Catalog verification
+
+The [December 2026 CS, ECE and CIS audit](MAJOR-AUDIT.md) records section counts, source links, grading coverage, and instructors needing manual review. The course list uses the selected term’s titles, units, topics and dates. The professor directory includes people from every imported term. Its teaching filter only changes their assignments.
+
 ## Schedule imports
 
 Refresh the public schedule data with:
@@ -69,7 +73,7 @@ Refresh the public schedule data with:
 npm run data:schedule
 ```
 
-The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Choose a department with `--subject=CS` (default), `--subject=ECE`, `--subject=ME`, `--subject=CHE`, or `--subject=CIS`. The app bundles Spring 2027, Fall 2026, and Summer 2026 snapshots. Curated faculty biographies live in `src/professors-data.js`. The [CPP Mechanical Engineering directory](https://www.cpp.edu/engineering/me/faculty.shtml) supplies faculty and adjunct profiles in `src/me-faculty.js`. Instructors listed only in the schedule remain searchable. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Choose a department with `--subject=CS` (default), `--subject=ECE`, `--subject=ME`, `--subject=CHE`, or `--subject=CIS`. The app bundles Spring 2027, Fall 2026, and Summer 2026 snapshots. Curated faculty biographies live in `src/professors-data.js`. The [CPP Mechanical Engineering directory](https://www.cpp.edu/engineering/me/faculty.shtml) supplies faculty and adjunct profiles in `src/me-faculty.js`. Instructors listed only in the schedule remain searchable. The weekly refresh never imports schedules or edits instructor assignments.
 
 To refresh or add a snapshot, pass CPP's term ID and an output file:
 
@@ -82,6 +86,23 @@ The Spring 2027 ME snapshot contains 190 sections grouped under 48 course codes.
 
 Use `--allow-empty` when CPP lists a term but has no sections for the selected subject yet.
 
-Historical GPA snapshots live in `src/gpa-data.js`. The values are course-level aggregates published by [MyClassGrades](https://myclassgrades.com/school/cpp/subject/cs), which says its distributions come from official university records released under public-records law. MyClassGrades is independent of CPP. Each GPA is shown with its underlying student-record count and links to the corresponding distribution; courses with no released record are labeled unavailable.
+## Weekly grades and ratings
 
-`npm run check:data` validates GPA records across departments and checks CS titles, units, and term filters against the Fall 2026 schedule. It runs automatically before every production build.
+[Refresh grades and ratings](.github/workflows/refresh-data.yml) runs Sundays at 10:17 UTC on the default branch. To run it on demand, open **Actions → Refresh grades and ratings → Run workflow** and select `all`, `grades`, or `ratings`. Use the default branch. Enable GitHub Actions and allow the workflow token to push to that branch.
+
+- **Grades** run by default. The job checks the public [MyClassGrades CPP](https://myclassgrades.com/school/cpp) page for every distinct course in the catalog, including courses with no previous record. New majors are included automatically. A missing lab or writing course never inherits the base course’s GPA automatically.
+- **Ratings** require prior permission under [Rate My Professors’ terms](https://www.ratemyprofessors.com/terms-of-use). After obtaining permission, set the repository variable `RMP_AUTOMATION_APPROVED` to `true` under **Settings → Secrets and variables → Actions → Variables**. Until then, combined runs skip RMP and retain existing ratings. The job revisits the CPP professor IDs in [ratings-data.js](src/ratings-data.js), including unrated profiles. Verify new instructor matches manually before adding IDs. Set `indexed: true` on records checked through public search results so the UI distinguishes cached scores. A successful direct check clears that flag.
+
+For a local run, use Node.js and curl. Append `-- --dry-run` to any command to check the sources without saving. The same RMP permission setting applies locally as an environment variable.
+
+```bash
+npm run data:grades
+npm run data:ratings
+npm run data:refresh
+```
+
+The app reads [grade-snapshot.js](src/grade-snapshot.js) and [ratings-snapshot.js](src/ratings-snapshot.js) at build time. The date on each record is its last successful check in UTC. Historical grades are course-level aggregates from MyClassGrades, an independent publisher of university records. An updated check date does not imply that a new semester of grades was published.
+
+Requests run one at a time with a pause between pages. A missing distribution stays unavailable. A failed check keeps the previous value and date. Access denials, rate limits, or five consecutive errors stop that source. See the Actions summary for missing courses and failures. A partial run can publish verified rows and still flag the run as failed for follow-up.
+
+The workflow runs `npm test` and `npm run build` before committing changes to the two snapshot files only. Configure the hosting provider to build from the default branch on push with its production environment. The scheduled job does not publish the checked-in `dist/` folder. `npm run check:data` also runs during each production build to validate both snapshots and check each department’s course codes, section numbers, titles, topics and unit ranges against every imported term.

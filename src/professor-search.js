@@ -1,5 +1,5 @@
 import { professorProfiles } from './professors-data.js';
-import { firstLastName, namesMatch, normalizeName } from './name-matching.js';
+import { firstLastName, normalizeName } from './name-matching.js';
 import { professorRatings } from './ratings-data.js';
 import { spaceCourseCodes } from './course-search.js';
 import { sectionInstructors } from './department-courses.js';
@@ -28,20 +28,22 @@ export function professorsForSchedule(department, scheduleData) {
     if (alias) directoryNames.set(firstLastName(alias), name);
   }
 
-  const taughtCourses = Object.values(scheduleData.courses).flat().reduce((result, section) => {
-    for (const instructor of sectionInstructors(section)) {
-      if (instructor === 'Staff') continue;
-      const name = directoryNames.get(firstLastName(instructor)) || instructor;
-      result[name] ||= new Set();
-      result[name].add(section.code);
+  // Keep instructors discoverable across terms, but only list classes in the selected term.
+  const taughtCourses = new Map(faculty.map(name => [name, new Set()]));
+  for (const schedule of Object.values(department.scheduleDataByTerm)) {
+    for (const section of Object.values(schedule.courses).flat()) {
+      for (const instructor of sectionInstructors(section)) {
+        if (instructor === 'Staff') continue;
+        const name = directoryNames.get(firstLastName(instructor)) || instructor;
+        if (!taughtCourses.has(name)) taughtCourses.set(name, new Set());
+        if (schedule.metadata.termId === scheduleData.metadata.termId) taughtCourses.get(name).add(section.code);
+      }
     }
-    return result;
-  }, {});
+  }
 
-  for (const name of faculty) taughtCourses[name] ||= new Set();
-
-  return Object.entries(taughtCourses).map(([name, courseSet]) => {
-    const profile = professorProfiles[name] || Object.entries(professorProfiles).find(([profileName]) => namesMatch(profileName, name))?.[1];
+  return [...taughtCourses].map(([name, courseSet]) => {
+    // A matching name in another department does not establish a directory affiliation.
+    const profile = faculty.includes(name) ? professorProfiles[name] : undefined;
     return {
       name,
       scheduleName: profile?.scheduleName,
@@ -67,11 +69,11 @@ function searchableText(professor) {
     ...(professor.research || []),
     ...(professor.education || []),
     ...(professor.courses || [])
-  ].join(' ').toLowerCase();
+  ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 export function filterProfessors(professors, query) {
-  const words = spaceCourseCodes(query).toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const words = spaceCourseCodes(query).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (!words.length) return professors;
 
   return professors

@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2273",
     "term": "Spring Semester 2027",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-26T17:37:02.807Z"
+    "retrievedAt": "2026-12-18T09:52:34.723Z"
   },
   "courses": {
     "ECE 1101": [
@@ -15,6 +15,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Zekeriya Aliyazicioglu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM MW",
         "location": "Bldg 17 Rm 1635",
         "mode": "Lecture, In-Person",
@@ -27,6 +28,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Ali Ghaneh",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "Bldg 9 Rm 255",
         "mode": "Lecture, In-Person",
@@ -39,6 +41,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Josiah Wiggins",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 307",
         "mode": "Lecture, In-Person",
@@ -51,6 +54,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Hamhee Jeon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:45 PM F",
         "location": "Bldg 17 Rm 1623",
         "mode": "Lecture, In-Person",
@@ -63,6 +67,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Erik Ebrahimi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–8:15 PM W",
         "location": "Bldg 9 Rm 313",
         "mode": "Lecture, In-Person",
@@ -75,6 +80,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I",
         "units": 3,
         "instructor": "Anas Salah Eddin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 249",
         "mode": "Lecture, In-Person",
@@ -89,10 +95,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Ali Ghaneh",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Tu",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 1101L",
@@ -101,10 +108,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Ali Ghaneh",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Th",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 1101L",
@@ -113,10 +121,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Erik Ebrahimi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM F",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 1101L",
@@ -125,10 +134,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Carson Quesada",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–11:50 AM Tu",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 1101L",
@@ -137,10 +147,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Carson Quesada",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–11:50 AM Th",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 1101L",
@@ -149,10 +160,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis I Laboratory",
         "units": 1,
         "instructor": "Erik Ebrahimi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM F",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 1310": [
@@ -163,6 +175,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Meng-Lai Yin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -175,6 +188,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Tim Rogstad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:45 PM Tu",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -187,6 +201,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Michael Youssef",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–8:15 PM F",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -199,6 +214,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Mei Klein",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -211,6 +227,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Yutao He",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:45 PM M",
         "location": "Bldg 9 Rm 425",
         "mode": "Lecture, In-Person",
@@ -223,6 +240,7 @@ export const scheduleData = {
         "title": "C For Engineers",
         "units": 3,
         "instructor": "Mei Klein",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -237,6 +255,7 @@ export const scheduleData = {
         "title": "Discrete Structures",
         "units": 3,
         "instructor": "Mei Klein",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 409",
         "mode": "Lecture, In-Person",
@@ -249,6 +268,7 @@ export const scheduleData = {
         "title": "Discrete Structures",
         "units": 3,
         "instructor": "Liviu Oniciuc",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 243",
         "mode": "Lecture, In-Person",
@@ -263,6 +283,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "James Kang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 401",
         "mode": "Lecture, In-Person",
@@ -275,6 +296,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "Nagy Abed",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM MW",
         "location": "Bldg 9 Rm 219",
         "mode": "Lecture, In-Person",
@@ -287,6 +309,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "Max Shirazi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 255",
         "mode": "Lecture, In-Person",
@@ -299,6 +322,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 255",
         "mode": "Lecture, In-Person",
@@ -311,6 +335,7 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 429",
         "mode": "Lecture, In-Person",
@@ -323,8 +348,22 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II",
         "units": 3,
         "instructor": "Arabo Gharibian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:45 PM F",
         "location": "Bldg 17 Rm 1635",
+        "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 2101",
+        "section": "09",
+        "classNumber": "35713",
+        "title": "Electrical Circuit Analysis II",
+        "units": 3,
+        "instructor": "Stanley Baran",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "7:00 PM–8:15 PM TuTh",
+        "location": "Bldg 9 Rm 305",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -337,10 +376,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Hamhee Jeon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "12:00 PM–2:50 PM F",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2101L",
@@ -349,10 +389,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Josiah Wiggins",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "3:00 PM–5:50 PM W",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2101L",
@@ -361,10 +402,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Josiah Wiggins",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM F",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2101L",
@@ -373,10 +415,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM M",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2101L",
@@ -385,10 +428,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM W",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2101L",
@@ -397,10 +441,11 @@ export const scheduleData = {
         "title": "Electrical Circuit Analysis II Laboratory",
         "units": 1,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM W",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 2200": [
@@ -411,6 +456,7 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 311",
         "mode": "Lecture, In-Person",
@@ -423,6 +469,7 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 435",
         "mode": "Lecture, In-Person",
@@ -435,6 +482,7 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Aspet Gharakhanian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 219",
         "mode": "Lecture, In-Person",
@@ -447,6 +495,7 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Arabo Gharibian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:45 PM F",
         "location": "Bldg 17 Rm 1623",
         "mode": "Lecture, In-Person",
@@ -459,6 +508,7 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Hamhee Jeon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:45 PM W",
         "location": "Bldg 17 Rm 1635",
         "mode": "Lecture, In-Person",
@@ -471,8 +521,22 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits",
         "units": 3,
         "instructor": "Anthony Mittskus",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 405",
+        "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 2200",
+        "section": "07",
+        "classNumber": "35721",
+        "title": "Introduction to Microelectronics Circuits",
+        "units": 3,
+        "instructor": "Taslima Rahman",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "10:00 AM–11:15 AM TuTh",
+        "location": "Bldg 9 Rm 503",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -485,10 +549,11 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Anthony Mittskus",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM M",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2200L",
@@ -497,10 +562,11 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Tu",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2200L",
@@ -509,10 +575,11 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Aspet Gharakhanian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM W",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2200L",
@@ -521,10 +588,11 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Th",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2200L",
@@ -533,10 +601,11 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM F",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2200L",
@@ -545,7 +614,21 @@ export const scheduleData = {
         "title": "Introduction to Microelectronics Circuits Laboratory",
         "units": 1,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM M",
+        "location": "Bldg 9 Rm 435",
+        "mode": "Laboratory, In-Person",
+        "zeroCostMaterials": true
+      },
+      {
+        "code": "ECE 2200L",
+        "section": "07",
+        "classNumber": "35722",
+        "title": "Introduction to Microelectronics Circuits Laboratory",
+        "units": 1,
+        "instructor": "Taslima Rahman",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "1:00 PM–3:50 PM Tu",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
         "zeroCostMaterials": false
@@ -559,6 +642,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Beverly Quon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM TuTh",
         "location": "Bldg 9 Rm 255",
         "mode": "Lecture, In-Person",
@@ -571,6 +655,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Joseph Tran",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 409",
         "mode": "Lecture, In-Person",
@@ -583,6 +668,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Joseph Tran",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 9 Rm 151",
         "mode": "Lecture, In-Person",
@@ -595,6 +681,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 1 Rm 309",
         "mode": "Lecture, In-Person",
@@ -607,6 +694,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Bryan Chou",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 303",
         "mode": "Lecture, In-Person",
@@ -619,6 +707,7 @@ export const scheduleData = {
         "title": "Digital Logic Design",
         "units": 3,
         "instructor": "Tim Lin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 409",
         "mode": "Lecture, In-Person",
@@ -633,10 +722,11 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Th",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2300L",
@@ -645,10 +735,11 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Gerson Ramos-Giron",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Tu",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2300L",
@@ -657,10 +748,11 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Joseph Tran",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–10:50 AM F",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2300L",
@@ -669,10 +761,11 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Bryan Chou",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Th",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2300L",
@@ -681,10 +774,11 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "3:00 PM–5:50 PM W",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 2300L",
@@ -693,8 +787,22 @@ export const scheduleData = {
         "title": "Digital Logic Design Laboratory",
         "units": 1,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM M",
         "location": "Bldg 9 Rm 147",
+        "mode": "Laboratory, In-Person",
+        "zeroCostMaterials": true
+      },
+      {
+        "code": "ECE 2300L",
+        "section": "07",
+        "classNumber": "35715",
+        "title": "Digital Logic Design Laboratory",
+        "units": 1,
+        "instructor": "Husam Kanan",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "7:00 PM–9:50 PM Th",
+        "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
         "zeroCostMaterials": false
       }
@@ -707,6 +815,7 @@ export const scheduleData = {
         "title": "Object Oriented Programming",
         "units": 3,
         "instructor": "Beverly Quon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM MW",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -719,6 +828,7 @@ export const scheduleData = {
         "title": "Object Oriented Programming",
         "units": 3,
         "instructor": "Mei Klein",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM MW",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -733,6 +843,7 @@ export const scheduleData = {
         "title": "Signals and Systems",
         "units": 3,
         "instructor": "James Kang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 401",
         "mode": "Lecture, In-Person",
@@ -745,6 +856,7 @@ export const scheduleData = {
         "title": "Signals and Systems",
         "units": 3,
         "instructor": "Zekeriya Aliyazicioglu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 17 Rm 1635",
         "mode": "Lecture, In-Person",
@@ -757,6 +869,7 @@ export const scheduleData = {
         "title": "Signals and Systems",
         "units": 3,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 303",
         "mode": "Lecture, In-Person",
@@ -769,8 +882,22 @@ export const scheduleData = {
         "title": "Signals and Systems",
         "units": 3,
         "instructor": "James Kang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 401",
+        "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 3101",
+        "section": "05",
+        "classNumber": "35714",
+        "title": "Signals and Systems",
+        "units": 3,
+        "instructor": "Stanley Baran",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "8:30 PM–9:45 PM TuTh",
+        "location": "Bldg 9 Rm 305",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -783,10 +910,11 @@ export const scheduleData = {
         "title": "Signals and Systems Laboratory",
         "units": 1,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM M",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3101L",
@@ -795,10 +923,11 @@ export const scheduleData = {
         "title": "Signals and Systems Laboratory",
         "units": 1,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Tu",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3101L",
@@ -807,10 +936,11 @@ export const scheduleData = {
         "title": "Signals and Systems Laboratory",
         "units": 1,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM Th",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3101L",
@@ -819,10 +949,11 @@ export const scheduleData = {
         "title": "Signals and Systems Laboratory",
         "units": 1,
         "instructor": "Hamid Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM W",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 3200": [
@@ -833,6 +964,7 @@ export const scheduleData = {
         "title": "Microelectronic Devices and Circuits",
         "units": 3,
         "instructor": "Brita Olson",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 403",
         "mode": "Lecture, In-Person",
@@ -845,6 +977,7 @@ export const scheduleData = {
         "title": "Microelectronic Devices and Circuits",
         "units": 3,
         "instructor": "Hyoung Kim",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 283",
         "mode": "Lecture, In-Person",
@@ -857,6 +990,7 @@ export const scheduleData = {
         "title": "Microelectronic Devices and Circuits",
         "units": 3,
         "instructor": "Aspet Gharakhanian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 307",
         "mode": "Lecture, In-Person",
@@ -869,6 +1003,7 @@ export const scheduleData = {
         "title": "Microelectronic Devices and Circuits",
         "units": 3,
         "instructor": "Anthony Mittskus",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 423",
         "mode": "Lecture, In-Person",
@@ -883,10 +1018,11 @@ export const scheduleData = {
         "title": "Analog Microelectronics Laboratory",
         "units": 1,
         "instructor": "Aspet Gharakhanian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM M",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3200L",
@@ -895,10 +1031,11 @@ export const scheduleData = {
         "title": "Analog Microelectronics Laboratory",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM W",
         "location": "Bldg 9 Rm 431",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3200L",
@@ -907,10 +1044,11 @@ export const scheduleData = {
         "title": "Analog Microelectronics Laboratory",
         "units": 1,
         "instructor": "Andrew Pagnon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Th",
         "location": "Bldg 9 Rm 147",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3200L",
@@ -919,10 +1057,11 @@ export const scheduleData = {
         "title": "Analog Microelectronics Laboratory",
         "units": 1,
         "instructor": "Anthony Mittskus",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM W",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 3250": [
@@ -933,6 +1072,7 @@ export const scheduleData = {
         "title": "Electromagnetic Fields",
         "units": 3,
         "instructor": "Hyoung Kim",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM MW",
         "location": "Bldg 9 Rm 303",
         "mode": "Lecture, In-Person",
@@ -945,6 +1085,7 @@ export const scheduleData = {
         "title": "Electromagnetic Fields",
         "units": 3,
         "instructor": "Barmak Mansoorian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–5:15 PM M",
         "location": "Bldg 17 Rm 1635",
         "mode": "Lecture, In-Person",
@@ -959,6 +1100,7 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog",
         "units": 3,
         "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 503",
         "mode": "Lecture, In-Person",
@@ -971,6 +1113,7 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog",
         "units": 3,
         "instructor": "Meng-Lai Yin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 409",
         "mode": "Lecture, In-Person",
@@ -983,6 +1126,7 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog",
         "units": 3,
         "instructor": "Daniel Van Blerkom",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:45 PM M",
         "location": "Bldg 9 Rm 435",
         "mode": "Lecture, In-Person",
@@ -997,10 +1141,11 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog Laboratory",
         "units": 1,
         "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3300L",
@@ -1009,10 +1154,11 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog Laboratory",
         "units": 1,
         "instructor": "Gerson Ramos-Giron",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Tu",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3300L",
@@ -1021,10 +1167,11 @@ export const scheduleData = {
         "title": "Digital Circuit Design Using Verilog Laboratory",
         "units": 1,
         "instructor": "Daniel Van Blerkom",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM M",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 3301": [
@@ -1035,6 +1182,7 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers",
         "units": 3,
         "instructor": "Tamer Omar",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM MW",
         "location": "Bldg 17 Rm 1623",
         "mode": "Lecture, In-Person",
@@ -1047,6 +1195,7 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers",
         "units": 3,
         "instructor": "Tim Lin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 333",
         "mode": "Lecture, In-Person",
@@ -1059,6 +1208,7 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers",
         "units": 3,
         "instructor": "Jacky Li",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:45 PM Tu",
         "location": "Bldg 9 Rm 405",
         "mode": "Lecture, In-Person",
@@ -1071,6 +1221,7 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers",
         "units": 3,
         "instructor": "Sasoun Torousian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:45 PM F",
         "location": "Bldg 9 Rm 423",
         "mode": "Lecture, In-Person",
@@ -1085,10 +1236,11 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers Laboratory",
         "units": 1,
         "instructor": "Josiah Wiggins",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "3:00 PM–5:50 PM M",
         "location": "Bldg 9 Rm 111",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3301L",
@@ -1097,10 +1249,11 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers Laboratory",
         "units": 1,
         "instructor": "Jacky Li",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM Th",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3301L",
@@ -1109,10 +1262,11 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers Laboratory",
         "units": 1,
         "instructor": "Josiah Wiggins",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "6:00 PM–8:50 PM Th",
         "location": "Bldg 9 Rm 111",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3301L",
@@ -1121,10 +1275,11 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers Laboratory",
         "units": 1,
         "instructor": "Jacky Li",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Th",
         "location": "Bldg 9 Rm 435",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3301L",
@@ -1133,10 +1288,11 @@ export const scheduleData = {
         "title": "Introduction to Microcontrollers Laboratory",
         "units": 1,
         "instructor": "Sasoun Torousian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM F",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 3310": [
@@ -1147,6 +1303,7 @@ export const scheduleData = {
         "title": "Data Structures and Algorithms",
         "units": 3,
         "instructor": "Valerio Formicola",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 9 Rm 523",
         "mode": "Lecture, In-Person",
@@ -1159,6 +1316,7 @@ export const scheduleData = {
         "title": "Data Structures and Algorithms",
         "units": 3,
         "instructor": "Valerio Formicola",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 523",
         "mode": "Lecture, In-Person",
@@ -1173,6 +1331,7 @@ export const scheduleData = {
         "title": "Control Systems Engineering",
         "units": 3,
         "instructor": "Zhen Yu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 503",
         "mode": "Lecture, In-Person",
@@ -1185,6 +1344,7 @@ export const scheduleData = {
         "title": "Control Systems Engineering",
         "units": 3,
         "instructor": "Sedat Ozer",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 303",
         "mode": "Lecture, In-Person",
@@ -1197,6 +1357,7 @@ export const scheduleData = {
         "title": "Control Systems Engineering",
         "units": 3,
         "instructor": "Arianna Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1211,10 +1372,11 @@ export const scheduleData = {
         "title": "Control Systems Engineering Laboratory",
         "units": 1,
         "instructor": "Arabo Gharibian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–11:50 AM F",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3709L",
@@ -1223,10 +1385,11 @@ export const scheduleData = {
         "title": "Control Systems Engineering Laboratory",
         "units": 1,
         "instructor": "Arabo Gharibian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "12:00 PM–2:50 PM F",
         "location": "Bldg 9 Rm 503",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3709L",
@@ -1235,10 +1398,11 @@ export const scheduleData = {
         "title": "Control Systems Engineering Laboratory",
         "units": 1,
         "instructor": "Sasoun Torousian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–11:50 AM Sa",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3709L",
@@ -1247,10 +1411,11 @@ export const scheduleData = {
         "title": "Control Systems Engineering Laboratory",
         "units": 1,
         "instructor": "Benny Cheng",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM Th",
         "location": "Bldg 9 Rm 507",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 3715": [
@@ -1261,6 +1426,7 @@ export const scheduleData = {
         "title": "Probability, Statistics, and Random Processes for Electrical and Computer Engineers",
         "units": 3,
         "instructor": "Brita Olson",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1273,6 +1439,7 @@ export const scheduleData = {
         "title": "Probability, Statistics, and Random Processes for Electrical and Computer Engineers",
         "units": 3,
         "instructor": "Max Shirazi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 429",
         "mode": "Lecture, In-Person",
@@ -1285,6 +1452,7 @@ export const scheduleData = {
         "title": "Probability, Statistics, and Random Processes for Electrical and Computer Engineers",
         "units": 3,
         "instructor": "Arianna Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1297,6 +1465,7 @@ export const scheduleData = {
         "title": "Probability, Statistics, and Random Processes for Electrical and Computer Engineers",
         "units": 3,
         "instructor": "Nir Regev",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–8:15 PM W",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1309,7 +1478,8 @@ export const scheduleData = {
         "title": "Probability, Statistics, and Random Processes for Electrical and Computer Engineers",
         "units": 3,
         "instructor": "Benny Cheng",
-        "time": "10:00 AM–11:15 PM TuTh",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 17 Rm 1623",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
@@ -1323,6 +1493,7 @@ export const scheduleData = {
         "title": "Introduction to Power Engineering",
         "units": 3,
         "instructor": "Ha Le",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 9 Rm 335",
         "mode": "Lecture, In-Person",
@@ -1335,6 +1506,7 @@ export const scheduleData = {
         "title": "Introduction to Power Engineering",
         "units": 3,
         "instructor": "Sal Kahrobaee",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:45 PM Th",
         "location": "Bldg 9 Rm 219",
         "mode": "Lecture, In-Person",
@@ -1347,6 +1519,7 @@ export const scheduleData = {
         "title": "Introduction to Power Engineering",
         "units": 3,
         "instructor": "Sal Kahrobaee",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:45 PM Th",
         "location": "Bldg 9 Rm 133",
         "mode": "Lecture, In-Person",
@@ -1361,10 +1534,11 @@ export const scheduleData = {
         "title": "Power Engineering Laboratory",
         "units": 1,
         "instructor": "Ha Le",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM Tu",
         "location": "Bldg 9 Rm 119",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3810L",
@@ -1373,10 +1547,11 @@ export const scheduleData = {
         "title": "Power Engineering Laboratory",
         "units": 1,
         "instructor": "Christian Ruvalcaba",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Tu",
         "location": "Bldg 9 Rm 119",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3810L",
@@ -1385,10 +1560,11 @@ export const scheduleData = {
         "title": "Power Engineering Laboratory",
         "units": 1,
         "instructor": "Christian Ruvalcaba",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM W",
         "location": "Bldg 9 Rm 119",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 3810L",
@@ -1397,10 +1573,11 @@ export const scheduleData = {
         "title": "Power Engineering Laboratory",
         "units": 1,
         "instructor": "Christian Ruvalcaba",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Th",
         "location": "Bldg 9 Rm 119",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4000": [
@@ -1411,10 +1588,11 @@ export const scheduleData = {
         "title": "Special Study for Upper Division Students",
         "units": 1,
         "instructor": "Zhen Yu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4064": [
@@ -1425,10 +1603,11 @@ export const scheduleData = {
         "title": "Professional Engineering Practice",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–1:50 PM Th",
         "location": "Bldg 9 Rm 151",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4064",
@@ -1437,10 +1616,11 @@ export const scheduleData = {
         "title": "Professional Engineering Practice",
         "units": 1,
         "instructor": "Mostafa Yazdy",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:00 PM–2:50 PM Th",
         "location": "Bldg 9 Rm 335",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4064",
@@ -1449,10 +1629,11 @@ export const scheduleData = {
         "title": "Professional Engineering Practice",
         "units": 1,
         "instructor": "Sasoun Torousian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–8:50 AM Sa",
         "location": "Bldg 9 Rm 423",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4064",
@@ -1461,10 +1642,11 @@ export const scheduleData = {
         "title": "Professional Engineering Practice",
         "units": 1,
         "instructor": "Sasoun Torousian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "12:00 PM–12:50 PM Sa",
         "location": "Bldg 9 Rm 423",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4200": [
@@ -1475,6 +1657,7 @@ export const scheduleData = {
         "title": "CMOS Analog Circuits",
         "units": 3,
         "instructor": "Brita Olson",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM MW",
         "location": "Bldg 17 Rm 2664",
         "mode": "Lecture, In-Person",
@@ -1489,6 +1672,7 @@ export const scheduleData = {
         "title": "Advanced Analog Circuit Design",
         "units": 3,
         "instructor": "Phyllis Nelson",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 9 Rm 117",
         "mode": "Lecture, In-Person",
@@ -1503,10 +1687,11 @@ export const scheduleData = {
         "title": "Advanced Analog Circuit Design Laboratory",
         "units": 1,
         "instructor": "Phyllis Nelson",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–11:50 AM F",
         "location": "Bldg 9 Rm 523",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4203": [
@@ -1517,6 +1702,7 @@ export const scheduleData = {
         "title": "VLSI (Very Large Scale Integrated) Circuit Design",
         "units": 3,
         "instructor": "Barmak Mansoorian",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–8:15 PM M",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1529,6 +1715,7 @@ export const scheduleData = {
         "title": "VLSI (Very Large Scale Integrated) Circuit Design",
         "units": 3,
         "instructor": "Daniel Van Blerkom",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:45 PM M",
         "location": "Bldg 9 Rm 335",
         "mode": "Lecture, In-Person",
@@ -1543,6 +1730,7 @@ export const scheduleData = {
         "title": "Fields and Waves in RF Electronics",
         "units": 3,
         "instructor": "Hyoung Kim",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 117",
         "mode": "Lecture, In-Person",
@@ -1557,6 +1745,7 @@ export const scheduleData = {
         "title": "Introduction to Photonics",
         "units": 3,
         "instructor": "Zhen Yu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 423",
         "mode": "Lecture, In-Person",
@@ -1571,6 +1760,7 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 3,
         "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 1 Rm 309",
         "mode": "Lecture, In-Person",
@@ -1583,8 +1773,24 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 3,
         "instructor": "Beverly Quon",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 9 Rm 521",
+        "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "ECE 4301": [
+      {
+        "code": "ECE 4301",
+        "section": "01",
+        "classNumber": "35838",
+        "title": "Cryptographic Algorithms on Reconfigurable Hardware",
+        "units": 3,
+        "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "5:30 PM–6:45 PM MW",
+        "location": "Bldg 9 Rm 523",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -1597,6 +1803,7 @@ export const scheduleData = {
         "title": "Fundamentals of Cybersecurity",
         "units": 3,
         "instructor": "Tamer Omar",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 303",
         "mode": "Lecture, In-Person",
@@ -1611,6 +1818,7 @@ export const scheduleData = {
         "title": "Operating Systems for Embedded Applications",
         "units": 3,
         "instructor": "Gabriel Kuri",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM TuTh",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1623,6 +1831,7 @@ export const scheduleData = {
         "title": "Operating Systems for Embedded Applications",
         "units": 3,
         "instructor": "Liviu Oniciuc",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–8:15 PM MW",
         "location": "Bldg 9 Rm 335",
         "mode": "Lecture, In-Person",
@@ -1637,6 +1846,7 @@ export const scheduleData = {
         "title": "Software Engineering",
         "units": 3,
         "instructor": "Valerio Formicola",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 429",
         "mode": "Lecture, In-Person",
@@ -1651,6 +1861,7 @@ export const scheduleData = {
         "title": "Application Development Using JAVA",
         "units": 3,
         "instructor": "Bryan Chou",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 205",
         "mode": "Lecture, In-Person",
@@ -1665,6 +1876,7 @@ export const scheduleData = {
         "title": "Communication Systems",
         "units": 3,
         "instructor": "James Kang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 401",
         "mode": "Lecture, In-Person",
@@ -1677,6 +1889,7 @@ export const scheduleData = {
         "title": "Communication Systems",
         "units": 3,
         "instructor": "Zekeriya Aliyazicioglu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 133",
         "mode": "Lecture, In-Person",
@@ -1689,6 +1902,7 @@ export const scheduleData = {
         "title": "Communication Systems",
         "units": 3,
         "instructor": "Matt Vaezi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "12:00 PM–2:45 PM F",
         "location": "Bldg 17 Rm 1623",
         "mode": "Lecture, In-Person",
@@ -1703,10 +1917,11 @@ export const scheduleData = {
         "title": "Communication Systems Laboratory",
         "units": 1,
         "instructor": "Tim Rogstad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Tu",
         "location": "Bldg 9 Rm 523",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4705L",
@@ -1715,10 +1930,11 @@ export const scheduleData = {
         "title": "Communication Systems Laboratory",
         "units": 1,
         "instructor": "Tim Rogstad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–6:50 PM Th",
         "location": "Bldg 9 Rm 523",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4705L",
@@ -1727,10 +1943,11 @@ export const scheduleData = {
         "title": "Communication Systems Laboratory",
         "units": 1,
         "instructor": "Tim Rogstad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–9:50 PM Th",
         "location": "Bldg 9 Rm 523",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "ECE 4705L",
@@ -1739,10 +1956,11 @@ export const scheduleData = {
         "title": "Communication Systems Laboratory",
         "units": 1,
         "instructor": "Tim Rogstad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM Tu",
         "location": "Bldg 9 Rm 523",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4715": [
@@ -1753,6 +1971,7 @@ export const scheduleData = {
         "title": "Machine Learning",
         "units": 3,
         "instructor": "Anas Salah Eddin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 9 Rm 151",
         "mode": "Lecture, In-Person",
@@ -1767,6 +1986,7 @@ export const scheduleData = {
         "title": "Power System Analysis",
         "units": 3,
         "instructor": "Sean Monemi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 151",
         "mode": "Lecture, In-Person",
@@ -1781,10 +2001,11 @@ export const scheduleData = {
         "title": "Power System Analysis Laboratory",
         "units": 1,
         "instructor": "Sean Monemi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–3:50 PM M",
         "location": "Bldg 9 Rm 119",
         "mode": "Laboratory, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "ECE 4990": [
@@ -1795,6 +2016,7 @@ export const scheduleData = {
         "title": "Special Topics for Upper Division Students Introduction to Deep Learning",
         "units": 3,
         "instructor": "Sedat Ozer",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1807,9 +2029,25 @@ export const scheduleData = {
         "title": "Special Topics for Upper Division Students Computer Vision",
         "units": 3,
         "instructor": "Sedat Ozer",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 9 Rm 219",
         "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "ECE 4990L": [
+      {
+        "code": "ECE 4990L",
+        "section": "03",
+        "classNumber": "35794",
+        "title": "Special Topics for Upper Division Students Laboratory Foundations of Cybersecurity",
+        "units": 1,
+        "instructor": "Valerio Formicola",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "6:00 PM–8:50 PM M",
+        "location": "Bldg 9 Rm 507",
+        "mode": "Laboratory, In-Person",
         "zeroCostMaterials": false
       }
     ],
@@ -1821,6 +2059,7 @@ export const scheduleData = {
         "title": "Numerical Modeling",
         "units": 3,
         "instructor": "Liviu Oniciuc",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM MW",
         "location": "Bldg 9 Rm 133",
         "mode": "Lecture, In-Person",
@@ -1835,6 +2074,7 @@ export const scheduleData = {
         "title": "Nanoelectronics",
         "units": 3,
         "instructor": "Zhen Yu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 243",
         "mode": "Lecture, In-Person",
@@ -1849,6 +2089,7 @@ export const scheduleData = {
         "title": "Random Processes",
         "units": 3,
         "instructor": "Benny Cheng",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 9 Rm 251",
         "mode": "Lecture, In-Person",
@@ -1863,9 +2104,159 @@ export const scheduleData = {
         "title": "Special Topics for Graduate Students",
         "units": 3,
         "instructor": "Max Shirazi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "Bldg 9 Rm 429",
         "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "ECE 6910": [
+      {
+        "code": "ECE 6910",
+        "section": "01",
+        "classNumber": "35707",
+        "title": "Directed Research",
+        "units": 1,
+        "instructor": "Anas Salah Eddin",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      }
+    ],
+    "ECE 6950": [
+      {
+        "code": "ECE 6950",
+        "section": "01",
+        "classNumber": "35866",
+        "title": "Master's Degree Project",
+        "units": 2,
+        "instructor": "Ha Le",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6950",
+        "section": "02",
+        "classNumber": "35917",
+        "title": "Master's Degree Project",
+        "units": 2,
+        "instructor": "Sean Monemi",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6950",
+        "section": "03",
+        "classNumber": "35918",
+        "title": "Master's Degree Project",
+        "units": 2,
+        "instructor": "Sedat Ozer",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6950",
+        "section": "04",
+        "classNumber": "35919",
+        "title": "Master's Degree Project",
+        "units": 2,
+        "instructor": "Tamer Omar",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6950",
+        "section": "05",
+        "classNumber": "35920",
+        "title": "Master's Degree Project",
+        "units": 2,
+        "instructor": "Yifan Wu",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      }
+    ],
+    "ECE 6960": [
+      {
+        "code": "ECE 6960",
+        "section": "01",
+        "classNumber": "35677",
+        "title": "Master's Degree Thesis",
+        "units": 3,
+        "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6960",
+        "section": "02",
+        "classNumber": "35706",
+        "title": "Master's Degree Thesis",
+        "units": 2,
+        "instructor": "Mohamed Aly",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6960",
+        "section": "03",
+        "classNumber": "35858",
+        "title": "Master's Degree Thesis",
+        "units": 3,
+        "instructor": "Zekeriya Aliyazicioglu",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6960",
+        "section": "04",
+        "classNumber": "35915",
+        "title": "Master's Degree Thesis",
+        "units": 3,
+        "instructor": "Yifan Wu",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "ECE 6960",
+        "section": "05",
+        "classNumber": "35916",
+        "title": "Master's Degree Thesis",
+        "units": 3,
+        "instructor": "Sean Monemi",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, Fully Asynchronous",
         "zeroCostMaterials": false
       }
     ]

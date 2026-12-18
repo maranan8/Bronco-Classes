@@ -101,6 +101,7 @@ function parseSections(html) {
       units: Number(tableValue(block, 'Units')),
       instructor,
       ...(coInstructors.length ? { coInstructors } : {}),
+      dates: tableValue(block, 'Date'),
       time: tableValue(block, 'Time'),
       location: tableValue(block, 'Building/Room'),
       mode: tableValue(block, 'Compnt./Mode'),

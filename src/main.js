@@ -81,6 +81,12 @@ function activeCourses() { return department().coursesByTerm?.[state.scheduleTer
 function activeAreas() { return department().areas; }
 function scheduleTermOptions() { return Object.values(department().scheduleDataByTerm).sort((left, right) => Number(right.metadata.termId) - Number(left.metadata.termId)).map(({ metadata }) => ({ id: metadata.termId, label: metadata.term })); }
 
+function termOptionsHtml() {
+  return scheduleTermOptions().map(({ id, label }) =>
+    `<option value="${id}" ${id === state.scheduleTermId ? 'selected' : ''}>${label}</option>`
+  ).join('');
+}
+
 const app = document.querySelector('#app');
 
 function logo() {
@@ -160,7 +166,7 @@ function layout() {
               <div class="filter-group" aria-label="Course filters">
                 <label>Area<select id="area-filter">${activeAreas().map(a => `<option>${a}</option>`).join('')}</select></label>
                 <label>Level<select id="level-filter"><option>All levels</option>${[...new Set(department().courses.map((course) => course.level))].sort().map((level) => `<option value="${level}">${level} level</option>`).join('')}</select></label>
-                <label>Term<select id="schedule-term-filter">${scheduleTermOptions().map(({ id, label }) => `<option value="${id}" ${id === state.scheduleTermId ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+                <label>Term<select id="schedule-term-filter">${termOptionsHtml()}</select></label>
               </div>
               <div class="result-count"></div>
             </div>
@@ -198,6 +204,9 @@ function layout() {
               <input id="professor-search" type="search" autocomplete="off" placeholder="Search a name, research area, or course code" aria-label="Search ${department().name} professors" />
               <span class="professor-result-count" aria-live="polite"></span>
             </div>
+            <div class="filter-group professor-term">
+              <label>Teaching term<select id="professor-term-filter">${termOptionsHtml()}</select></label>
+            </div>
             <div class="research-shortcuts" aria-label="Popular research areas">
               <span>Explore:</span>
               ${(department().researchTopics || ['Artificial intelligence', 'Cybersecurity', 'Human-computer interaction'])
@@ -205,7 +214,7 @@ function layout() {
             </div>
             <div class="professor-grid"></div>
             <div class="professor-empty" hidden>${icons.search}<h3>No professors found</h3><p>Try a name, course code, school, or broader research topic.</p></div>
-            <p class="professor-source-note">Teaching assignments are from the ${scheduleData.metadata.term} CPP schedule. Faculty backgrounds are curated from <a href="${department().metadata.directorySource}" target="_blank" rel="noreferrer">official CPP faculty sources</a> and were checked ${department().metadata.checked}.</p>
+            <p class="professor-source-note">Teaching assignments are from the <span class="teaching-term">${scheduleData.metadata.term}</span> CPP schedule. Faculty backgrounds are curated from <a href="${department().metadata.directorySource}" target="_blank" rel="noreferrer">official CPP faculty sources</a> and were checked ${department().metadata.checked}.</p>
           </div>
         </article>
         </div>
@@ -256,9 +265,9 @@ function courseCard(course) {
   const gradeRecord = gpaData.courses[course.code];
   return `<article class="course-card" data-code="${course.code}" tabindex="0">
     <div class="card-top"><div class="course-identifiers"><span class="course-code">${course.code}</span><span class="gpa-badge ${gradeRecord ? '' : 'unavailable'}" title="${gradeRecord ? `Historical average${gradeRecord.records === undefined ? '' : ` across ${gradeRecord.records.toLocaleString()} grade records`}` : 'No historical grade record is available for this course'}">${gradeRecord ? `<strong>${gradeRecord.average.toFixed(2)}</strong> avg GPA` : 'GPA unavailable'}</span></div><button class="save-button ${saved ? 'saved' : ''}" type="button" data-save="${course.code}" aria-label="${saved ? 'Remove from' : 'Add to'} saved courses">${icons.heart}</button></div>
-    <h3>${course.title}</h3>
-    <p>${course.description}</p>
-    <div class="card-bottom"><div><span>${course.units} units</span><span>${course.area}</span>${instructorCount ? `<span>${instructorCount} ${instructorCount === 1 ? 'professor' : 'professors'}</span>` : ''}</div><button class="round-arrow" aria-label="View ${course.code}">${icons.arrow}</button></div>
+    <h3>${escapeHtml(course.title)}</h3>
+    <p>${escapeHtml(course.description)}</p>
+    <div class="card-bottom"><div><span>${course.units} ${course.units === 1 ? 'unit' : 'units'}</span><span>${course.area}</span>${instructorCount ? `<span>${instructorCount} ${instructorCount === 1 ? 'professor' : 'professors'}</span>` : ''}</div><button class="round-arrow" aria-label="View ${course.code}">${icons.arrow}</button></div>
   </article>`;
 }
 
@@ -267,10 +276,9 @@ function gpaDetail(course) {
   if (!record) {
     return `<div class="detail-block gpa-detail"><span>Historical average GPA</span><strong>Not available for this course</strong></div>`;
   }
-  const legacyNote = record.sourceCourse ? ` · listed as ${record.sourceCourse}` : '';
   return `<div class="detail-block gpa-detail">
     <span>Historical average GPA</span>
-    <strong><a href="${gpaSourceUrl(course.code)}" target="_blank" rel="noreferrer">${record.average.toFixed(2)} / 4.00 ${icons.external}</a><small>${record.records === undefined ? 'Student record count unavailable' : `${record.records.toLocaleString()} student grade records`}${legacyNote}</small></strong>
+    <strong><a href="${gpaSourceUrl(course.code)}" target="_blank" rel="noreferrer">${record.average.toFixed(2)} / 4.00 ${icons.external}</a><small>${record.records === undefined ? 'Student record count unavailable' : `${record.records.toLocaleString()} student grade records`} · Last checked ${record.checkedAt}</small></strong>
   </div>`;
 }
 
@@ -291,15 +299,17 @@ function ratingBadge(name, rating, directory = false) {
 
 function ratingSummary(rating) {
   if (!rating) return 'No verified Rate My Professors profile was matched.';
-  if (!rating.count) return 'No student ratings yet.';
-  return `${rating.count} student ${rating.count === 1 ? 'rating' : 'ratings'} · ${rating.wouldTakeAgain}% would take again · ${rating.difficulty.toFixed(1)} difficulty`;
+  const checked = (rating.indexed ? 'Search index checked ' : 'Last checked ') + rating.checkedAt;
+  if (!rating.count) return `No student ratings yet. ${checked}`;
+  const repeat = rating.wouldTakeAgain == null ? '' : ` · ${rating.wouldTakeAgain}% would take again`;
+  return `${rating.count} student ${rating.count === 1 ? 'rating' : 'ratings'}${repeat} · ${rating.difficulty.toFixed(1)} difficulty · ${checked}`;
 }
 
 function professorCard(professor) {
   const rating = ratingFor(professor.name);
   const highlights = professor.research.slice(0, 3);
   const summary = professor.career || professor.office || professor.email;
-  const teaching = professor.courses.map((code) => scheduleData.courses[code][0].title);
+  const teaching = professor.courses.map(code => activeCourses().find(course => course.code === code).title);
   return `<article class="directory-professor-card" data-professor="${escapeHtml(professor.name)}" tabindex="0">
     <div class="directory-card-top">
       <div class="professor-avatar large">${initials(professor.name)}</div>
@@ -332,7 +342,7 @@ function sectionRow(course, section) {
   const topic = course.sectionTopics?.[section.classNumber];
   return `<div>
     <b>Section ${section.section}<br>#${section.classNumber}</b>
-    <span>${topic ? `${escapeHtml(topic)} · ${section.units} units<br>` : ''}${section.coInstructors?.length ? `With ${section.coInstructors.map(instructorLink).join(', ')}<br>` : ''}${escapeHtml(section.time || 'Time TBA')}${section.location ? `<br>${escapeHtml(section.location)}` : ''}</span>
+    <span>${topic ? `${escapeHtml(topic)} · ` : ''}${topic || typeof course.units === 'string' ? `${section.units} ${section.units === 1 ? 'unit' : 'units'}<br>` : ''}${section.dates ? `${escapeHtml(section.dates)}<br>` : ''}${section.coInstructors?.length ? `With ${section.coInstructors.map(instructorLink).join(', ')}<br>` : ''}${escapeHtml(section.time || 'Time TBA')}${section.location ? `<br>${escapeHtml(section.location)}` : ''}</span>
     <span>${escapeHtml(section.mode.replace('Lecture, ', '') || 'Mode TBA')}</span>
   </div>`;
 }
@@ -358,7 +368,7 @@ function professorSection(course) {
   return `<section class="professors-section">
     <div class="professors-title"><div><span>Current instructors</span><h3>Who's teaching ${course.code}?</h3></div><a href="${scheduleData.metadata.source}" target="_blank" rel="noreferrer">${scheduleData.metadata.term} schedule ${icons.external}</a></div>
     ${professorCards || `<div class="no-professors"><p>No sections for ${course.code} are currently listed in the ${scheduleData.metadata.term} public schedule.</p><a href="${scheduleData.metadata.source}" target="_blank" rel="noreferrer">Check CPP schedule ${icons.external}</a></div>`}
-    <p class="ratings-disclaimer">Instructor assignments come from CPP's public schedule, which updates nightly. Ratings are third-party student opinions from Rate My Professors and may not reflect your experience.</p>
+    <p class="ratings-disclaimer">Instructor assignments reflect CPP’s public schedule as of ${scheduleData.metadata.retrievedAt.slice(0, 10)}. Ratings are third-party student opinions from Rate My Professors and may not reflect your experience.</p>
   </section>`;
 }
 
@@ -386,7 +396,7 @@ function showSuggestions(value) {
   if (!value.trim()) { box.hidden = true; return; }
   const found = rankCourses(allCourses, value, instructorText).slice(0, 5);
   if (!found.length) { box.hidden = true; return; }
-  box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${c.title}</span><small>${c.units} units</small></button>`).join('');
+  box.innerHTML = found.map(c => `<button data-course="${c.code}"><span><b>${c.code}</b>${escapeHtml(c.title)}</span><small>${c.units} ${c.units === 1 ? 'unit' : 'units'}</small></button>`).join('');
   box.hidden = false;
 }
 
@@ -409,16 +419,16 @@ function openCourse(code) {
       <button class="modal-close icon-button" type="button" aria-label="Close course details">${icons.close}</button>
     </div>
     <div class="modal-code">${course.code}</div>
-    <h2 id="modal-title">${course.title}</h2>
-    <div class="modal-pills"><span>${course.units} units</span><span>${course.area}</span><span>${course.level} level</span></div>
-    <p class="modal-description">${course.description}</p>
-    <div class="detail-block"><span>Typically offered</span><strong>${course.terms.join(' · ')}</strong></div>
+    <h2 id="modal-title">${escapeHtml(course.title)}</h2>
+    <div class="modal-pills"><span>${course.units} ${course.units === 1 ? 'unit' : 'units'}</span><span>${course.area}</span><span>${course.level} level</span></div>
+    <p class="modal-description">${escapeHtml(course.description)}</p>
+    <div class="detail-block"><span>Listed terms</span><strong>${course.terms.join(' · ')}</strong></div>
     ${gpaDetail(course)}
-    <div class="detail-block"><span>Prerequisites</span><strong>${course.prerequisite}</strong></div>
+    <div class="detail-block"><span>${course.advisingUrl ? 'Prerequisites in CPP advising guide' : 'Prerequisites'}</span><strong>${escapeHtml(course.prerequisite)}${course.advisingUrl ? ` · <a href="${course.advisingUrl}" target="_blank" rel="noreferrer">2026–27 guide ${icons.external}</a>` : ''}</strong></div>
     <div class="topic-list">${course.tags.map(t => `<span>${t}</span>`).join('')}</div>
     ${professorSection(course)}
     <div class="modal-actions"><button class="modal-action modal-save ${saved ? 'is-saved' : ''}" data-save="${course.code}">${icons.heart}<span>${saved ? 'Saved to my classes' : 'Save this class'}</span></button><a class="modal-action reddit-search-button" href="${redditUrl}" target="_blank" rel="noopener noreferrer" aria-label="Search r/CalPolyPomona for ${course.code}">${icons.reddit}<span>Search Reddit</span></a><a class="modal-action schedule-button" href="https://schedule.cpp.edu/" target="_blank" rel="noreferrer">${icons.bronco}<span>Check live schedule</span></a></div>
-    <p class="data-note">GPA is a historical course average from <a href="${gpaData.metadata.source}" target="_blank" rel="noreferrer">${gpaData.metadata.sourceName}</a>, which describes its data as official CPP records released under California public-records law. It is not a prediction or a CPP endorsement. Snapshot checked ${gpaData.metadata.accessedBySubject[state.departmentId] || gpaData.metadata.accessed}. ${course.catalogUrl ? `<a href="${course.catalogUrl}" target="_blank" rel="noreferrer">View official CPP catalog entry ${icons.external}</a>.` : 'Confirm prerequisites and availability in the official CPP catalog.'}</p>`;
+    <p class="data-note">GPA is a historical course average from <a href="${gpaData.metadata.source}" target="_blank" rel="noreferrer">${gpaData.metadata.sourceName}</a>, which describes its data as official CPP records released under California public-records law. It is not a prediction or a CPP endorsement. Confirm enrollment requirements in the <a href="https://catalog.cpp.edu/" target="_blank" rel="noreferrer">official CPP catalog</a>.</p>`;
   document.querySelector('.modal-backdrop').hidden = false;
   document.querySelector('.modal-backdrop').classList.toggle('is-fullscreen', state.fullScreen);
   document.body.classList.add('modal-open');
@@ -448,12 +458,12 @@ function openProfessor(name) {
       ${professor.education.length ? `<section class="profile-section"><span>Education</span><ul>${professor.education.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>` : ''}
       ${professor.research.length ? `<section class="profile-section"><span>Research & expertise</span><div class="expertise-tags profile-tags">${professor.research.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div></section>` : ''}
     ` : `<div class="unverified-profile"><strong>Biography unavailable</strong><p>We haven’t found an official faculty biography for ${escapeHtml(professor.name)}.</p></div>`}
-    <section class="profile-section teaching-profile"><span>Current teaching</span>${professor.courses.length ? '' : `<p>No sections listed for ${scheduleData.metadata.term}.</p>`}<div class="profile-course-list">${professor.courses.map((code) => {
+    <section class="profile-section teaching-profile"><span>Teaching in ${scheduleData.metadata.term}</span>${professor.courses.length ? '' : `<p>No sections listed for ${scheduleData.metadata.term}.</p>`}<div class="profile-course-list">${professor.courses.map((code) => {
       const course = activeCourses().find((item) => item.code === code);
       return `<button type="button" data-course="${code}"><b>${code}</b><span>${course ? escapeHtml(course.title) : 'View current sections'}</span>${icons.arrow}</button>`;
     }).join('')}</div></section>
     ${rating ? `<section class="profile-section rating-profile"><span>Student ratings</span><a href="${rating.url}" target="_blank" rel="noreferrer">${icons.star}<strong>${rating.count ? rating.rating.toFixed(1) + ' / 5' : 'RMP'}</strong><small>${ratingSummary(rating)}</small>${icons.external}</a></section>` : ''}
-    <div class="profile-source"><p>${professor.verifiedProfile ? 'Background summarized from this official CPP faculty source.' : 'Check the department directory for additional faculty information.'}</p><a href="${professor.source}" target="_blank" rel="noreferrer">View official CPP source ${icons.external}</a></div>
+    <div class="profile-source"><p>${professor.verifiedProfile ? 'Profile details come from CPP.' : 'Check the department directory for additional faculty information.'}</p><a href="${professor.source}" target="_blank" rel="noreferrer">View source ${icons.external}</a></div>
     <p class="data-note">Course assignments reflect the ${scheduleData.metadata.term} public schedule and may change. Third-party ratings are student opinions and are shown separately from university-provided information.</p>`;
   const backdrop = document.querySelector('.modal-backdrop');
   backdrop.hidden = false;
@@ -709,14 +719,19 @@ function bindEvents() {
   }));
   document.querySelector('#area-filter').addEventListener('change', e => { state.area = e.target.value; renderCourses(); });
   document.querySelector('#level-filter').addEventListener('change', e => { state.level = e.target.value; renderCourses(); });
-  document.querySelector('#schedule-term-filter').addEventListener('change', e => {
+  function changeTerm(e) {
     state.scheduleTermId = e.target.value;
+    document.querySelector('#schedule-term-filter').value = state.scheduleTermId;
+    document.querySelector('#professor-term-filter').value = state.scheduleTermId;
     scheduleData = department().scheduleDataByTerm[state.scheduleTermId];
     document.querySelector('.course-department .department-stats b').textContent = activeCourses().length;
     document.querySelector('.professor-department .department-stats b').textContent = allProfessors().length;
     renderCourses();
     renderProfessors();
-  });
+    document.querySelector('.teaching-term').textContent = scheduleData.metadata.term;
+  }
+  document.querySelector('#schedule-term-filter').addEventListener('change', changeTerm);
+  document.querySelector('#professor-term-filter').addEventListener('change', changeTerm);
   document.querySelector('.favorites-link').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; setDepartmentOpen('courses', true); renderCourses(); document.querySelector('#catalog').scrollIntoView({ behavior: 'smooth' }); });
   document.querySelector('.account-link').addEventListener('click', () => state.user ? openProfile() : openAuthModal());
   professorInput.addEventListener('input', (event) => { state.professorQuery = event.target.value.trim(); renderProfessors(); });

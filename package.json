@@ -8,6 +8,9 @@
     "build": "npm run check:data && vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "data:grades": "node scripts/refresh-data.mjs grades",
+    "data:ratings": "node scripts/refresh-data.mjs ratings",
+    "data:refresh": "node scripts/refresh-data.mjs all",
     "data:schedule": "node scripts/scrape-cpp-schedule.mjs",
     "check:data": "node scripts/check-course-data.mjs"
   },

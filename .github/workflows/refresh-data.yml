@@ -1,0 +1,53 @@
+name: Refresh grades and ratings
+
+on:
+  schedule:
+    - cron: '17 10 * * 0'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Data to refresh
+        type: choice
+        options: [all, grades, ratings]
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Refresh selected sources
+        id: refresh
+        continue-on-error: true
+        env:
+          RMP_AUTOMATION_APPROVED: ${{ vars.RMP_AUTOMATION_APPROVED }}
+          SOURCE: ${{ inputs.source || 'all' }}
+        run: |
+          set -o pipefail
+          node scripts/refresh-data.mjs "$SOURCE" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npm test
+      - run: npm run build
+      - name: Publish verified snapshots
+        run: |
+          git add -- src/grade-snapshot.js src/ratings-snapshot.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh course grades and instructor ratings'
+          git push
+      - name: Flag incomplete refresh
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

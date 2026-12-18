@@ -4,7 +4,7 @@ export const scheduleData = {
     "termId": "2273",
     "term": "Spring Semester 2027",
     "source": "https://schedule.cpp.edu/",
-    "retrievedAt": "2026-10-26T17:37:03.905Z"
+    "retrievedAt": "2026-12-18T09:52:30.496Z"
   },
   "courses": {
     "CS 1260": [
@@ -15,10 +15,11 @@ export const scheduleData = {
         "title": "Python for Beginners",
         "units": 3,
         "instructor": "Ericsson Santana Marin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 1300": [
@@ -29,6 +30,7 @@ export const scheduleData = {
         "title": "Discrete Structures",
         "units": 3,
         "instructor": "Edwin Rodríguez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM TuTh",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
@@ -41,6 +43,7 @@ export const scheduleData = {
         "title": "Discrete Structures",
         "units": 3,
         "instructor": "Antoine Si",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 403",
         "mode": "Lecture, In-Person",
@@ -53,6 +56,7 @@ export const scheduleData = {
         "title": "Discrete Structures",
         "units": 3,
         "instructor": "Antoine Si",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
@@ -67,6 +71,7 @@ export const scheduleData = {
         "title": "Introduction to Programming and Problem Solving",
         "units": 4,
         "instructor": "Ben Steichen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:30 AM–10:35 AM MW",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -79,20 +84,9 @@ export const scheduleData = {
         "title": "Introduction to Programming and Problem Solving",
         "units": 4,
         "instructor": "Fatemeh Jamshidi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:50 PM TuTh",
         "location": "Bldg 3 Rm 2636",
-        "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
-      },
-      {
-        "code": "CS 1400",
-        "section": "03",
-        "classNumber": "32653",
-        "title": "Introduction to Programming and Problem Solving",
-        "units": 4,
-        "instructor": "Huong Luu",
-        "time": "5:00 PM–6:50 PM TuTh",
-        "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       }
@@ -105,10 +99,11 @@ export const scheduleData = {
         "title": "Introduction to Web Science and Technology",
         "units": 3,
         "instructor": "David Johannsen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 2400": [
@@ -119,6 +114,7 @@ export const scheduleData = {
         "title": "Data Structures and Advanced Programming",
         "units": 4,
         "instructor": "Daisy Tang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:50 AM Tu",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -131,6 +127,7 @@ export const scheduleData = {
         "title": "Data Structures and Advanced Programming",
         "units": 4,
         "instructor": "Qichao Dong",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:50 PM MW",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, In-Person",
@@ -145,6 +142,7 @@ export const scheduleData = {
         "title": "Fundamentals of Data Science",
         "units": 3,
         "instructor": "Hussain Zaidi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, In-Person",
@@ -156,11 +154,12 @@ export const scheduleData = {
         "classNumber": "34936",
         "title": "Fundamentals of Data Science",
         "units": 3,
-        "instructor": "Brianna Posadas",
+        "instructor": "Tannaz Rezaei Damavandi",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 2450": [
@@ -171,6 +170,7 @@ export const scheduleData = {
         "title": "User Interface Design and Programming",
         "units": 3,
         "instructor": "Wendy Shi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
@@ -183,6 +183,7 @@ export const scheduleData = {
         "title": "User Interface Design and Programming",
         "units": 3,
         "instructor": "Thanh Nguyen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM MWF",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -197,6 +198,7 @@ export const scheduleData = {
         "title": "Python for Programmers",
         "units": 3,
         "instructor": "Rafael Trinidad",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
@@ -209,10 +211,11 @@ export const scheduleData = {
         "title": "Python for Programmers",
         "units": 3,
         "instructor": "Devika Maini",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM TuTh",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 2520",
@@ -221,6 +224,7 @@ export const scheduleData = {
         "title": "Python for Programmers",
         "units": 3,
         "instructor": "Sai Chandra Kosaraju",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -235,6 +239,7 @@ export const scheduleData = {
         "title": "C++ Programming",
         "units": 3,
         "instructor": "Devika Maini",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
@@ -249,6 +254,7 @@ export const scheduleData = {
         "title": "Systems Programming",
         "units": 3,
         "instructor": "Danica Cariaga",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–8:50 AM MWF",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, In-Person",
@@ -261,10 +267,11 @@ export const scheduleData = {
         "title": "Systems Programming",
         "units": 3,
         "instructor": "David Gershman",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM MW",
         "location": "",
         "mode": "Lecture, Fully Synchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 2600",
@@ -273,10 +280,11 @@ export const scheduleData = {
         "title": "Systems Programming",
         "units": 3,
         "instructor": "David Gershman",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "",
         "mode": "Lecture, Fully Synchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 2600",
@@ -284,7 +292,8 @@ export const scheduleData = {
         "classNumber": "35088",
         "title": "Systems Programming",
         "units": 3,
-        "instructor": "Amar Raheja",
+        "instructor": "Brianna Posadas",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -299,10 +308,11 @@ export const scheduleData = {
         "title": "Introduction to Cyber Security and Network Communications",
         "units": 3,
         "instructor": "Danica Cariaga",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM MWF",
         "location": "Bldg 24C Rm 1228",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 2610",
@@ -311,10 +321,11 @@ export const scheduleData = {
         "title": "Introduction to Cyber Security and Network Communications",
         "units": 3,
         "instructor": "Danica Cariaga",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–10:50 AM MWF",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 2610",
@@ -323,10 +334,11 @@ export const scheduleData = {
         "title": "Introduction to Cyber Security and Network Communications",
         "units": 3,
         "instructor": "Huong Luu",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 2640": [
@@ -337,20 +349,9 @@ export const scheduleData = {
         "title": "Computer Organization and Assembly Programming",
         "units": 3,
         "instructor": "Kalin Zaluzec",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 8 Rm 4",
-        "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
-      },
-      {
-        "code": "CS 2640",
-        "section": "02",
-        "classNumber": "32593",
-        "title": "Computer Organization and Assembly Programming",
-        "units": 3,
-        "instructor": "Thanh Nguyen",
-        "time": "10:00 AM–10:50 AM MWF",
-        "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
         "zeroCostMaterials": false
       },
@@ -361,6 +362,7 @@ export const scheduleData = {
         "title": "Computer Organization and Assembly Programming",
         "units": 3,
         "instructor": "Thanh Nguyen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:00 AM–11:50 AM MWF",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
@@ -373,6 +375,7 @@ export const scheduleData = {
         "title": "Computer Organization and Assembly Programming",
         "units": 3,
         "instructor": "Abdelfattah Amamra",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -384,13 +387,14 @@ export const scheduleData = {
         "code": "CS 2990",
         "section": "01",
         "classNumber": "32625",
-        "title": "Special Topics for Lower Division Students",
+        "title": "Special Topics for Lower Division Students AI Vibe Coding: Idea to Prodct",
         "units": 3,
         "instructor": "Yu Sun",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM MW",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, Hybrid Asynchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 3010": [
@@ -401,6 +405,7 @@ export const scheduleData = {
         "title": "Numerical Methods and Computing",
         "units": 3,
         "instructor": "Qichao Dong",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM MW",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
@@ -413,6 +418,7 @@ export const scheduleData = {
         "title": "Numerical Methods and Computing",
         "units": 3,
         "instructor": "Edwin Rodríguez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–10:50 AM MWF",
         "location": "Bldg 9 Rm 405",
         "mode": "Lecture, In-Person",
@@ -425,6 +431,7 @@ export const scheduleData = {
         "title": "Numerical Methods and Computing",
         "units": 3,
         "instructor": "Qichao Dong",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:30 AM–12:45 PM MW",
         "location": "Bldg 15 Rm 1823",
         "mode": "Lecture, In-Person",
@@ -437,6 +444,7 @@ export const scheduleData = {
         "title": "Numerical Methods and Computing",
         "units": 3,
         "instructor": "Hao Ji",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -451,6 +459,7 @@ export const scheduleData = {
         "title": "Formal Languages and Automata",
         "units": 3,
         "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM W",
         "location": "Bldg 162 Rm 1002",
         "mode": "Lecture, Hybrid Synchronous",
@@ -463,6 +472,7 @@ export const scheduleData = {
         "title": "Formal Languages and Automata",
         "units": 3,
         "instructor": "Tony Diaz",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 79A Rm 1263",
         "mode": "Lecture, In-Person",
@@ -475,6 +485,7 @@ export const scheduleData = {
         "title": "Formal Languages and Automata",
         "units": 3,
         "instructor": "Tingting Chen",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -489,6 +500,7 @@ export const scheduleData = {
         "title": "Design and Analysis of Algorithms",
         "units": 3,
         "instructor": "Salam Salloum",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM W",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, Hybrid Synchronous",
@@ -501,6 +513,7 @@ export const scheduleData = {
         "title": "Design and Analysis of Algorithms",
         "units": 3,
         "instructor": "Yunsheng Wang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM Th",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, Hybrid Synchronous",
@@ -513,6 +526,7 @@ export const scheduleData = {
         "title": "Design and Analysis of Algorithms",
         "units": 3,
         "instructor": "Gilbert Young",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–8:15 PM TuTh",
         "location": "Bldg 9 Rm 249",
         "mode": "Lecture, In-Person",
@@ -525,6 +539,7 @@ export const scheduleData = {
         "title": "Design and Analysis of Algorithms",
         "units": 3,
         "instructor": "Yunsheng Wang",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -539,10 +554,11 @@ export const scheduleData = {
         "title": "Object-Oriented Design and Programming",
         "units": 3,
         "instructor": "Tannaz Rezaei Damavandi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–8:50 AM MW",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, Hybrid Synchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3560",
@@ -551,10 +567,11 @@ export const scheduleData = {
         "title": "Object-Oriented Design and Programming",
         "units": 3,
         "instructor": "Tannaz Rezaei Damavandi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM MW",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, Hybrid Synchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3560",
@@ -563,10 +580,11 @@ export const scheduleData = {
         "title": "Object-Oriented Design and Programming",
         "units": 3,
         "instructor": "Rick Ramirez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3560",
@@ -575,6 +593,7 @@ export const scheduleData = {
         "title": "Object-Oriented Design and Programming",
         "units": 3,
         "instructor": "Fatemeh Jamshidi",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -589,6 +608,7 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 4,
         "instructor": "Abdelfattah Amamra",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:50 AM Tu",
         "location": "Bldg 3 Rm 2636",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -601,6 +621,7 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 4,
         "instructor": "Mingyan Xiao",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "3:00 PM–4:50 PM MW",
         "location": "Bldg 3 Rm 2636",
         "mode": "Lecture, In-Person",
@@ -613,6 +634,7 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 4,
         "instructor": "Salam Salloum",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:45 AM–11:50 AM W",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, Hybrid Synchronous",
@@ -625,6 +647,7 @@ export const scheduleData = {
         "title": "Computer Architecture",
         "units": 4,
         "instructor": "Nima Davarpanah",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:00 PM–6:50 PM TuTh",
         "location": "Bldg 3 Rm 2636",
         "mode": "Lecture, In-Person",
@@ -639,6 +662,7 @@ export const scheduleData = {
         "title": "Parallel Processing",
         "units": 3,
         "instructor": "Tony Diaz",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:00 AM–11:50 AM MWF",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
@@ -653,10 +677,11 @@ export const scheduleData = {
         "title": "Computers and Society",
         "units": 3,
         "instructor": "Brianna Posadas",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3750W",
@@ -665,22 +690,11 @@ export const scheduleData = {
         "title": "Computers and Society",
         "units": 3,
         "instructor": "Ahmad Saleh",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
-        "zeroCostMaterials": false
-      },
-      {
-        "code": "CS 3750W",
-        "section": "03",
-        "classNumber": "32650",
-        "title": "Computers and Society",
-        "units": 3,
-        "instructor": "Devika Maini",
-        "time": "1:00 PM–2:15 PM TuTh",
-        "location": "Bldg 98C Rm 5-008",
-        "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3750W",
@@ -689,10 +703,11 @@ export const scheduleData = {
         "title": "Computers and Society",
         "units": 3,
         "instructor": "Kalin Zaluzec",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 3750W",
@@ -701,10 +716,11 @@ export const scheduleData = {
         "title": "Computers and Society",
         "units": 3,
         "instructor": "Kalin Zaluzec",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM MW",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 3800": [
@@ -715,6 +731,7 @@ export const scheduleData = {
         "title": "Computer Networks",
         "units": 3,
         "instructor": "Yunsheng Wang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM Th",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, Hybrid Synchronous",
@@ -727,6 +744,7 @@ export const scheduleData = {
         "title": "Computer Networks",
         "units": 3,
         "instructor": "Tony Diaz",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–10:50 AM MWF",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
@@ -741,6 +759,7 @@ export const scheduleData = {
         "title": "Concepts of Programming Languages",
         "units": 3,
         "instructor": "Edwin Rodríguez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM MWF",
         "location": "Bldg 9 Rm 405",
         "mode": "Lecture, In-Person",
@@ -753,6 +772,7 @@ export const scheduleData = {
         "title": "Concepts of Programming Languages",
         "units": 3,
         "instructor": "Edwin Rodríguez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:00 AM–11:50 AM MWF",
         "location": "Bldg 9 Rm 405",
         "mode": "Lecture, In-Person",
@@ -765,9 +785,23 @@ export const scheduleData = {
         "title": "Concepts of Programming Languages",
         "units": 3,
         "instructor": "Rick Ramirez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4080",
+        "section": "E01",
+        "classNumber": "35551",
+        "title": "Concepts of Programming Languages",
+        "units": 3,
+        "instructor": "Amar Raheja",
+        "dates": "2026-12-28 to 2027-01-20",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Lecture, Fully Asynchronous",
         "zeroCostMaterials": false
       }
     ],
@@ -779,6 +813,7 @@ export const scheduleData = {
         "title": "Natural Language Processing",
         "units": 3,
         "instructor": "Ericsson Santana Marin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 8 Rm 302",
         "mode": "Lecture, In-Person",
@@ -793,6 +828,7 @@ export const scheduleData = {
         "title": "Artificial Intelligence",
         "units": 3,
         "instructor": "Daisy Tang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM Tu",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -805,6 +841,7 @@ export const scheduleData = {
         "title": "Artificial Intelligence",
         "units": 3,
         "instructor": "Keivan Navi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–6:45 PM TuTh",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
@@ -817,6 +854,7 @@ export const scheduleData = {
         "title": "Artificial Intelligence",
         "units": 3,
         "instructor": "Daisy Tang",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -831,6 +869,7 @@ export const scheduleData = {
         "title": "Machine Learning and Its Applications",
         "units": 3,
         "instructor": "Hao Ji",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:30 AM–9:45 AM TuTh",
         "location": "Bldg 24C Rm 1228",
         "mode": "Lecture, In-Person",
@@ -843,6 +882,7 @@ export const scheduleData = {
         "title": "Machine Learning and Its Applications",
         "units": 3,
         "instructor": "Mingyan Xiao",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 3 Rm 2636",
         "mode": "Lecture, In-Person",
@@ -857,6 +897,7 @@ export const scheduleData = {
         "title": "Graphics Processing Unit Computing",
         "units": 3,
         "instructor": "Hao Ji",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, In-Person",
@@ -871,10 +912,11 @@ export const scheduleData = {
         "title": "Social Computing",
         "units": 3,
         "instructor": "Brianna Posadas",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 8 Rm 4",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 4310": [
@@ -885,6 +927,7 @@ export const scheduleData = {
         "title": "Operating Systems",
         "units": 3,
         "instructor": "Gilbert Young",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 1 Rm 109",
         "mode": "Lecture, In-Person",
@@ -897,6 +940,7 @@ export const scheduleData = {
         "title": "Operating Systems",
         "units": 3,
         "instructor": "Keivan Navi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 162 Rm 1002",
         "mode": "Lecture, In-Person",
@@ -909,6 +953,7 @@ export const scheduleData = {
         "title": "Operating Systems",
         "units": 3,
         "instructor": "Gilbert Young",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -923,6 +968,7 @@ export const scheduleData = {
         "title": "Database Systems",
         "units": 3,
         "instructor": "Salam Salloum",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM W",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, Hybrid Synchronous",
@@ -935,6 +981,7 @@ export const scheduleData = {
         "title": "Database Systems",
         "units": 3,
         "instructor": "Salam Salloum",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
@@ -949,6 +996,20 @@ export const scheduleData = {
         "title": "Internship in Computer Science",
         "units": 1,
         "instructor": "Amar Raheja",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4410",
+        "section": "02",
+        "classNumber": "35814",
+        "title": "Internship in Computer Science",
+        "units": 2,
+        "instructor": "Amar Raheja",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",
@@ -963,10 +1024,11 @@ export const scheduleData = {
         "title": "Cryptography and Information Security",
         "units": 3,
         "instructor": "Tingting Chen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM MW",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 4620": [
@@ -977,6 +1039,7 @@ export const scheduleData = {
         "title": "Senior Project",
         "units": 1,
         "instructor": "Mingyan Xiao",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",
@@ -989,6 +1052,87 @@ export const scheduleData = {
         "title": "Senior Project",
         "units": 1,
         "instructor": "Hao Ji",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "03",
+        "classNumber": "35591",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Ben Steichen",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "04",
+        "classNumber": "35632",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Daisy Tang",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "05",
+        "classNumber": "35654",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Yu Sun",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "06",
+        "classNumber": "35705",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Brianna Posadas",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4620",
+        "section": "07",
+        "classNumber": "35750",
+        "title": "Senior Project",
+        "units": 1,
+        "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "CS 4620S": [
+      {
+        "code": "CS 4620S",
+        "section": "01",
+        "classNumber": "35254",
+        "title": "Senior Project Service Learning",
+        "units": 1,
+        "instructor": "Daisy Tang",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Supervision, In-Person",
@@ -1003,10 +1147,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Ben Steichen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:00 AM–11:50 AM M",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1015,10 +1160,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Ben Steichen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "11:00 AM–11:50 AM W",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1026,11 +1172,12 @@ export const scheduleData = {
         "classNumber": "32652",
         "title": "Undergraduate Seminar",
         "units": 1,
-        "instructor": "Ericsson Santana Marin",
+        "instructor": "Yu Sun",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–4:50 PM M",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1039,10 +1186,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Tannaz Rezaei Damavandi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–10:50 AM M",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1051,10 +1199,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Qichao Dong",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–4:50 PM W",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1063,10 +1212,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Thanh Nguyen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–1:50 PM Tu",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1075,10 +1225,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Thanh Nguyen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:00 PM–2:50 PM Tu",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1087,10 +1238,11 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Hao Ji",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "9:00 AM–9:50 AM W",
         "location": "",
         "mode": "Seminar, Fully Synchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       },
       {
         "code": "CS 4630",
@@ -1099,7 +1251,21 @@ export const scheduleData = {
         "title": "Undergraduate Seminar",
         "units": 1,
         "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–4:50 PM Tu",
+        "location": "Bldg 8 Rm 48",
+        "mode": "Seminar, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 4630",
+        "section": "10",
+        "classNumber": "35865",
+        "title": "Undergraduate Seminar",
+        "units": 1,
+        "instructor": "Yu Sun",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "1:00 PM–1:50 PM M",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
         "zeroCostMaterials": false
@@ -1113,10 +1279,11 @@ export const scheduleData = {
         "title": "Network and Web Security",
         "units": 3,
         "instructor": "Antoine Si",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM TuTh",
         "location": "Bldg 9 Rm 521",
         "mode": "Lecture, In-Person",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 4650": [
@@ -1127,6 +1294,7 @@ export const scheduleData = {
         "title": "Big Data Analytics and Cloud Computing",
         "units": 3,
         "instructor": "David Johannsen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, In-Person",
@@ -1139,10 +1307,11 @@ export const scheduleData = {
         "title": "Big Data Analytics and Cloud Computing",
         "units": 3,
         "instructor": "Mohammad Husain",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 4660": [
@@ -1153,6 +1322,7 @@ export const scheduleData = {
         "title": "Wireless and Mobile Security",
         "units": 3,
         "instructor": "Keivan Navi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -1167,6 +1337,7 @@ export const scheduleData = {
         "title": "Software Security and Reverse Engineering",
         "units": 3,
         "instructor": "Omer Odabas",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "",
         "mode": "Lecture, Fully Synchronous",
@@ -1181,6 +1352,7 @@ export const scheduleData = {
         "title": "Prompt Engineering",
         "units": 3,
         "instructor": "Abdelfattah Amamra",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "1:00 PM–2:15 PM Tu",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -1195,6 +1367,7 @@ export const scheduleData = {
         "title": "Game Development",
         "units": 3,
         "instructor": "Tony Diaz",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "12:00 PM–12:50 PM MWF",
         "location": "Bldg 98C Rm 5-008",
         "mode": "Lecture, In-Person",
@@ -1209,6 +1382,7 @@ export const scheduleData = {
         "title": "Mobile Application Development",
         "units": 3,
         "instructor": "David Johannsen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 6 Rm 227",
         "mode": "Lecture, In-Person",
@@ -1223,6 +1397,7 @@ export const scheduleData = {
         "title": "Software Engineering",
         "units": 3,
         "instructor": "Yu Sun",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "8:00 AM–8:50 AM MW",
         "location": "Bldg 6 Rm 113",
         "mode": "Lecture, Hybrid Asynchronous",
@@ -1235,6 +1410,7 @@ export const scheduleData = {
         "title": "Software Engineering",
         "units": 3,
         "instructor": "Hussain Zaidi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–8:15 PM TuTh",
         "location": "Bldg 8 Rm 345",
         "mode": "Lecture, In-Person",
@@ -1247,6 +1423,7 @@ export const scheduleData = {
         "title": "Software Engineering",
         "units": 3,
         "instructor": "Rick Ramirez",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "2:30 PM–3:45 PM TuTh",
         "location": "Bldg 9 Rm 283",
         "mode": "Lecture, In-Person",
@@ -1259,10 +1436,11 @@ export const scheduleData = {
         "title": "Software Engineering",
         "units": 3,
         "instructor": "Yu Sun",
+        "dates": "2026-12-28 to 2027-01-20",
         "time": "No time set. TBA",
         "location": "",
         "mode": "Lecture, Fully Asynchronous",
-        "zeroCostMaterials": false
+        "zeroCostMaterials": true
       }
     ],
     "CS 5170": [
@@ -1273,6 +1451,7 @@ export const scheduleData = {
         "title": "Advanced Natural Language Processing",
         "units": 3,
         "instructor": "Fatemeh Jamshidi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–11:15 AM TuTh",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -1287,6 +1466,7 @@ export const scheduleData = {
         "title": "Advanced Machine Learning and AI",
         "units": 3,
         "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "5:30 PM–8:15 PM W",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -1301,6 +1481,7 @@ export const scheduleData = {
         "title": "Advanced Computer Architecture",
         "units": 3,
         "instructor": "Nima Davarpanah",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "7:00 PM–8:15 PM TuTh",
         "location": "Bldg 3 Rm 2636",
         "mode": "Lecture, In-Person",
@@ -1315,6 +1496,7 @@ export const scheduleData = {
         "title": "Advanced Data Mining",
         "units": 3,
         "instructor": "Ericsson Santana Marin",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM MW",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -1329,6 +1511,7 @@ export const scheduleData = {
         "title": "Human Computer Interaction",
         "units": 3,
         "instructor": "Wendy Shi",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "4:00 PM–5:15 PM TuTh",
         "location": "Bldg 8 Rm 348",
         "mode": "Lecture, In-Person",
@@ -1343,9 +1526,120 @@ export const scheduleData = {
         "title": "Graduate Seminar",
         "units": 1,
         "instructor": "Tingting Chen",
+        "dates": "2027-01-23 to 2027-05-14",
         "time": "10:00 AM–10:50 AM W",
         "location": "Bldg 8 Rm 48",
         "mode": "Seminar, In-Person",
+        "zeroCostMaterials": true
+      }
+    ],
+    "CS 6910": [
+      {
+        "code": "CS 6910",
+        "section": "01",
+        "classNumber": "35787",
+        "title": "Directed Research",
+        "units": 2,
+        "instructor": "Amar Raheja",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6910",
+        "section": "02",
+        "classNumber": "35843",
+        "title": "Directed Research",
+        "units": 2,
+        "instructor": "Abdelfattah Amamra",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6910",
+        "section": "03",
+        "classNumber": "35982",
+        "title": "Directed Research",
+        "units": 2,
+        "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "CS 6950": [
+      {
+        "code": "CS 6950",
+        "section": "01",
+        "classNumber": "35981",
+        "title": "Master's Degree Project",
+        "units": 1,
+        "instructor": "Yunsheng Wang",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      }
+    ],
+    "CS 6990": [
+      {
+        "code": "CS 6990",
+        "section": "01",
+        "classNumber": "35592",
+        "title": "Master's Degree Continuation",
+        "units": 0,
+        "instructor": "Ben Steichen",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6990",
+        "section": "02",
+        "classNumber": "35744",
+        "title": "Master's Degree Continuation",
+        "units": 0,
+        "instructor": "Gilbert Young",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6990",
+        "section": "03",
+        "classNumber": "35859",
+        "title": "Master's Degree Continuation",
+        "units": 0,
+        "instructor": "Abdelfattah Amamra",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
+        "zeroCostMaterials": false
+      },
+      {
+        "code": "CS 6990",
+        "section": "04",
+        "classNumber": "35861",
+        "title": "Master's Degree Continuation",
+        "units": 0,
+        "instructor": "Sai Chandra Kosaraju",
+        "dates": "2027-01-23 to 2027-05-14",
+        "time": "No time set. TBA",
+        "location": "",
+        "mode": "Supervision, In-Person",
         "zeroCostMaterials": false
       }
     ]

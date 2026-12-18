@@ -36,24 +36,19 @@ test('prefers first and last names while ignoring accents', () => {
 });
 
 test('includes Rick Ramirez Rate My Professors data', () => {
-  assert.deepEqual(professorRatings['Rick Ramirez'], {
-    rating: 5.0,
-    count: 3,
-    difficulty: 2.0,
-    wouldTakeAgain: 100,
-    url: 'https://www.ratemyprofessors.com/professor/3038180'
-  });
+  assert.equal(professorRatings['Rick Ramirez'].url, 'https://www.ratemyprofessors.com/professor/3038180');
+  assert.ok(professorRatings['Rick Ramirez'].count > 0);
 });
 
 test('includes CPP Rate My Professors profiles found through school-scoped search', () => {
-  assert.equal(professorRatings['Thanh Nguyen'].count, 68);
-  assert.equal(professorRatings['Hao Ji'].count, 33);
+  assert.equal(professorRatings['Thanh Nguyen'].url, 'https://www.ratemyprofessors.com/professor/1030761');
+  assert.equal(professorRatings['Hao Ji'].url, 'https://www.ratemyprofessors.com/professor/2171915');
 });
 
-test('keeps the known Spring 2027 CS 4630 section 03 instructor', () => {
-  assert.equal(springSchedule.courses['CS 4630'].find(section => section.section === '03').instructor, 'Ericsson Santana Marin');
+test('matches the current Spring 2027 CS 4630 section 03 instructor', () => {
+  assert.equal(springSchedule.courses['CS 4630'].find(section => section.section === '03').instructor, 'Yu Sun');
 });
 
-test('does not expose the undocumented CS 4620S schedule row', () => {
-  assert.equal(springSchedule.courses['CS 4620S'], undefined);
+test('includes the CPP service learning section under its own code', () => {
+  assert.equal(springSchedule.courses['CS 4620S'][0].classNumber, '35254');
 });
