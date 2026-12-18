@@ -2,6 +2,7 @@ import { professorProfiles } from './professors-data.js';
 import { firstLastName, namesMatch, normalizeName } from './name-matching.js';
 import { professorRatings } from './ratings-data.js';
 import { spaceCourseCodes } from './course-search.js';
+import { sectionInstructors } from './department-courses.js';
 
 const ratingsByName = new Map();
 const ratingsByFirstLast = new Map();
@@ -28,10 +29,12 @@ export function professorsForSchedule(department, scheduleData) {
   }
 
   const taughtCourses = Object.values(scheduleData.courses).flat().reduce((result, section) => {
-    if (section.instructor === 'Staff') return result;
-    const name = directoryNames.get(firstLastName(section.instructor)) || section.instructor;
-    result[name] ||= new Set();
-    result[name].add(section.code);
+    for (const instructor of sectionInstructors(section)) {
+      if (instructor === 'Staff') continue;
+      const name = directoryNames.get(firstLastName(instructor)) || instructor;
+      result[name] ||= new Set();
+      result[name].add(section.code);
+    }
     return result;
   }, {});
 

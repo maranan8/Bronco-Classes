@@ -1,3 +1,4 @@
+import { departmentCourses } from './department-courses.js';
 import { scheduleData as fall } from './me-schedule-data.js';
 import { scheduleData as spring } from './me-schedule-data-spring-2027.js';
 import { scheduleData as summer } from './me-schedule-data-summer-2026.js';
@@ -68,43 +69,12 @@ const topics = {
   }
 };
 
-function courseForSections(sections) {
-  const { code, title, units } = sections[0];
-  const number = code.match(/\d+/)[0];
-  const area = Object.keys(topics).find((key) => topics[key][number]);
-  const course = {
-    code, title, units, level: number[0] + '000', area: area || 'Mechanical Engineering',
-    terms: schedules.filter((term) => term.courses[code]).map((term) => term.metadata.term.split(' ')[0]),
-    prerequisite: 'Verify in the official CPP catalog',
-    description: topics[area]?.[number] || 'See the CPP catalog for course details.',
-    tags: ['mechanical engineering', sections[0].mode.split(',')[0].toLowerCase()]
-  };
-
-  // CPP lists several different topics and unit counts under one course code.
-  if (code === 'ME 4990' && new Set(sections.map((section) => section.title)).size > 1) {
-    course.title = 'Special Topics for Upper Division Students';
-    course.sectionTopics = Object.fromEntries(sections.map((section) =>
-      [section.classNumber, section.title.replace(course.title, '').trim()]
-    ));
-    course.description = [...new Set(Object.values(course.sectionTopics))].join(' · ');
-    const credits = sections.map((section) => section.units);
-    if (Math.min(...credits) !== Math.max(...credits)) course.units = `${Math.min(...credits)}–${Math.max(...credits)}`;
-  }
-  return course;
-}
-
-const coursesByTerm = Object.fromEntries(schedules.map(({ metadata, courses }) =>
-  [metadata.termId, Object.values(courses).map(courseForSections)]
-));
-const courses = [...new Map(Object.values(coursesByTerm).flat().map((course) => [course.code, course])).values()]
-  .sort((a, b) => a.code.localeCompare(b.code));
-
 export const meDepartment = {
   id: 'ME', college: 'College of Engineering', name: 'Mechanical Engineering', monogram: 'ME',
   description: 'Machine design, mechanics, materials, thermal systems, and robotics',
-  courses, coursesByTerm,
-  areas: ['All areas', ...new Set(courses.map((course) => course.area))],
-  scheduleDataByTerm: Object.fromEntries(schedules.map((schedule) => [schedule.metadata.termId, schedule])),
+  ...departmentCourses(schedules, 'Mechanical Engineering', topics, {
+    'ME 4990': 'Special Topics for Upper Division Students'
+  }),
   faculty: Object.keys(meFaculty),
   researchTopics: ['Renewable energy', 'Robotics', 'Computational mechanics'],
   metadata: { department: 'Mechanical Engineering', directorySource: meDirectorySource, checked: 'December 18, 2026' }

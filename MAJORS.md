@@ -7,7 +7,19 @@ Ask Codex to **“Implement the next unchecked major in MAJORS.md.”** To do se
 ## Queue
 
 <!-- Paste new lines here. Only unchecked items in this section are pending. -->
+- [x] Computer Science (CS) | College of Science | [Faculty](https://www.cpp.edu/sci/computer-science/faculty-and-staff/permanent-faculty.shtml) | Spring 2027, 118 sections
+
+- [x] Electrical & Computer Engineering (ECE) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/ece/about_us/faculty.shtml) | Spring 2027, 165 sections
+
+- [x] Computer Information Systems (CIS) | College of Business Administration | [Faculty](https://www.cpp.edu/cba/computer-information-systems/faculty/faculty-staff-directory.shtml) | Spring 2027, 73 sections
+
 - [x] Mechanical Engineering (ME) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/me/faculty.shtml) | Spring 2027, 190 sections
+
+- [x] Chemical Engineering (CHE) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/cme/about-us/faculty.shtml) | Spring 2027, 57 sections
+
+- [ ] Aerospace Engineering (ARO) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/aro/about/faculty.shtml) | Spring 2027, 96 sections
+
+- [ ] Mathematics (MAT) | College of Science | [Faculty](https://www.cpp.edu/sci/mathematics-statistics/faculty-and-staff/research-areas.shtml) | Spring 2027, 250 sections
 
 ## Examples to copy
 

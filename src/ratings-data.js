@@ -151,11 +151,27 @@ export const professorRatings = {
   'Wayne McIntire': { rating: 1, count: 5, difficulty: 4, wouldTakeAgain: 0, url: 'https://www.ratemyprofessors.com/professor/1541698' },
   'Yizhe Chang': { rating: 4.2, count: 10, difficulty: 2.4, wouldTakeAgain: 91, url: 'https://www.ratemyprofessors.com/professor/2726893' },
   'Yong Xue Gan': { rating: 3.2, count: 27, difficulty: 2.3, wouldTakeAgain: 56, url: 'https://www.ratemyprofessors.com/professor/2659484' },
-  'Yun Chen': { rating: 4.9, count: 7, difficulty: 2, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3063366' }
+  'Yun Chen': { rating: 4.9, count: 7, difficulty: 2, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/3063366' },
+
+  // CHE profiles with no reviews have a link but no score.
+  'Alan Fuchs': { rating: 3.7, count: 10, difficulty: 1.6, wouldTakeAgain: 80, url: 'https://www.ratemyprofessors.com/professor/3109685' },
+  'Christianto Wibowo': { count: 0, url: 'https://www.ratemyprofessors.com/professor/3165453' },
+  'Huseyin Ucar': { rating: 5, count: 2, difficulty: 3, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2545437' },
+  'Jia Li': { rating: 3.8, count: 4, difficulty: 2.8, wouldTakeAgain: 75, url: 'https://www.ratemyprofessors.com/professor/2494942' },
+  'Jonathan Puthoff': { rating: 4.3, count: 11, difficulty: 2.6, wouldTakeAgain: 82, url: 'https://www.ratemyprofessors.com/professor/2277621' },
+  'Keith M. Forward': { rating: 4.5, count: 4, difficulty: 3.5, wouldTakeAgain: 100, url: 'https://www.ratemyprofessors.com/professor/2002902' },
+  'Kumar Jata': { rating: 3.6, count: 31, difficulty: 2.1, wouldTakeAgain: 71, url: 'https://www.ratemyprofessors.com/professor/2356094' },
+  'Laila J. Jallo': { rating: 2.6, count: 10, difficulty: 2.8, wouldTakeAgain: 37, url: 'https://www.ratemyprofessors.com/professor/2628631' },
+  'Marta Amirsadeghi': { rating: 4.3, count: 13, difficulty: 3.7, wouldTakeAgain: 85, url: 'https://www.ratemyprofessors.com/professor/2463837' },
+  'Michael Donahue': { rating: 2.7, count: 3, difficulty: 4.7, wouldTakeAgain: 34, url: 'https://www.ratemyprofessors.com/professor/2942339' },
+  'Mingheng Li': { rating: 2.8, count: 13, difficulty: 3.6, wouldTakeAgain: 62, url: 'https://www.ratemyprofessors.com/professor/1470848' },
+  'Musa Najimu': { count: 0, url: 'https://www.ratemyprofessors.com/professor/5209444' },
+  'Thanga Dasamoni': { rating: 1.6, count: 40, difficulty: 4, wouldTakeAgain: 10, url: 'https://www.ratemyprofessors.com/professor/2464159' },
+  'Vilupanur Ravi': { rating: 1, count: 3, difficulty: 3.3, wouldTakeAgain: 34, url: 'https://www.ratemyprofessors.com/professor/1470851' }
 };
 
 export const ratingsMetadata = {
   source: 'Rate My Professors',
   retrievedAt: '2026-11-29',
-  retrievedBySubject: { ME: '2026-12-18' }
+  retrievedBySubject: { CHE: '2026-12-18', ME: '2026-12-18' }
 };

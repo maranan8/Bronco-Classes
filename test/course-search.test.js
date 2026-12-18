@@ -27,7 +27,7 @@ test('still requires every query word to match', () => {
 });
 
 test('global search ranks compact and spaced codes identically across departments', () => {
-  for (const code of ['CS 3010', 'ECE 1101', 'ECE 1101L', 'CIS 1010', 'ME 1001L', 'CS 3750WH']) {
+  for (const code of ['CS 3010', 'ECE 1101', 'ECE 1101L', 'CIS 1010', 'CHE 3221LW', 'CHE 4801A', 'ME 1001L', 'CS 3750WH']) {
     const spaced = rankCourses(allCourses, code);
     const compact = rankCourses(allCourses, code.toLowerCase().replace(' ', ''));
     assert.equal(spaced[0].code, code);

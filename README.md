@@ -1,6 +1,6 @@
 # Bronco Classes
 
-A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The catalog covers Computer Science, Electrical & Computer Engineering, Mechanical Engineering, and Computer Information Systems. It can run without a database or backend.
+A fast, student-friendly Cal Poly Pomona course explorer inspired by BoilerClasses. The catalog covers Computer Science, Electrical & Computer Engineering, Mechanical Engineering, Chemical Engineering, and Computer Information Systems. It can run without a database or backend.
 
 Use the [major queue](MAJORS.md) to prioritize new departments and request schedule, faculty, GPA, and rating imports together.
 
@@ -69,15 +69,16 @@ Refresh the public schedule data with:
 npm run data:schedule
 ```
 
-The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Choose a department with `--subject=CS` (default), `--subject=ECE`, `--subject=ME`, or `--subject=CIS`. The app bundles Spring 2027, Fall 2026, and Summer 2026 snapshots. Curated faculty biographies live in `src/professors-data.js`. The [CPP Mechanical Engineering directory](https://www.cpp.edu/engineering/me/faculty.shtml) supplies faculty and adjunct profiles in `src/me-faculty.js`. Instructors listed only in the schedule remain searchable. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
+The importer queries CPP's public schedule for a selected term and regenerates a schedule snapshot. Choose a department with `--subject=CS` (default), `--subject=ECE`, `--subject=ME`, `--subject=CHE`, or `--subject=CIS`. The app bundles Spring 2027, Fall 2026, and Summer 2026 snapshots. Curated faculty biographies live in `src/professors-data.js`. The [CPP Mechanical Engineering directory](https://www.cpp.edu/engineering/me/faculty.shtml) supplies faculty and adjunct profiles in `src/me-faculty.js`. Instructors listed only in the schedule remain searchable. Rate My Professors data lives separately in `src/ratings-data.js` so third-party student opinions are never confused with university data.
 
 To refresh or add a snapshot, pass CPP's term ID and an output file:
 
 ```bash
 node scripts/scrape-cpp-schedule.mjs --subject=ME --term=2273 --output=src/me-schedule-data-spring-2027.js
+node scripts/scrape-cpp-schedule.mjs --subject=CHE --term=2273 --output=src/che-schedule-data-spring-2027.js
 ```
 
-The Spring 2027 ME snapshot contains 190 sections grouped under 48 course codes. Run `npm test` after refreshing to check the counts, special topics, and instructor matches.
+The Spring 2027 ME snapshot contains 190 sections grouped under 48 course codes. The CHE snapshot contains 57 sections across 26 course codes. The [Chemical & Materials Engineering directory](https://www.cpp.edu/engineering/cme/about-us/faculty.shtml) and linked CPP research and teaching sources supply profiles in `src/che-faculty.js`. CHE and ME use `src/department-courses.js` to build term-specific listings. Run `npm test` after refreshing to check the counts, special topics, and instructor matches.
 
 Use `--allow-empty` when CPP lists a term but has no sections for the selected subject yet.
 

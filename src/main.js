@@ -1,6 +1,7 @@
 import './styles.css';
 import { inject } from '@vercel/analytics';
 import { departmentDefinitions } from './data.js';
+import { sectionInstructors } from './department-courses.js';
 
 // Initialize Vercel Analytics
 inject();
@@ -237,7 +238,7 @@ function updateAccountButton() {
 
 function instructorText(course) {
   const sections = (course.schedule || scheduleData).courses[course.code] || [];
-  return sections.map((section) => section.instructor).join(' ');
+  return sections.flatMap(sectionInstructors).join(' ');
 }
 
 function filteredCourses() {
@@ -274,24 +275,38 @@ function gpaDetail(course) {
 }
 
 function uniqueInstructors(code, schedule = scheduleData) {
-  return [...new Set((schedule.courses[code] || []).map((section) => section.instructor))];
+  return [...new Set((schedule.courses[code] || []).flatMap(sectionInstructors))];
 }
 
 function allProfessors() {
   return professorsForSchedule(department(), scheduleData);
 }
 
+function ratingBadge(name, rating, directory = false) {
+  if (!rating) return directory ? '' : '<span class="rating-missing">No rating matched</span>';
+  const label = rating.count ? `${rating.rating.toFixed(1)} out of 5 from ${rating.count} ratings` : 'No ratings yet';
+  const score = rating.count ? `${icons.star}<strong>${rating.rating.toFixed(1)}</strong><span>${directory ? 'RMP' : '/ 5'}</span>` : 'RMP · Unrated';
+  return `<a class="${directory ? 'directory-rating' : 'rating-badge'}" href="${rating.url}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(name)} on Rate My Professors, ${label}">${score}</a>`;
+}
+
+function ratingSummary(rating) {
+  if (!rating) return 'No verified Rate My Professors profile was matched.';
+  if (!rating.count) return 'No student ratings yet.';
+  return `${rating.count} student ${rating.count === 1 ? 'rating' : 'ratings'} · ${rating.wouldTakeAgain}% would take again · ${rating.difficulty.toFixed(1)} difficulty`;
+}
+
 function professorCard(professor) {
   const rating = ratingFor(professor.name);
   const highlights = professor.research.slice(0, 3);
   const summary = professor.career || professor.office || professor.email;
+  const teaching = professor.courses.map((code) => scheduleData.courses[code][0].title);
   return `<article class="directory-professor-card" data-professor="${escapeHtml(professor.name)}" tabindex="0">
     <div class="directory-card-top">
       <div class="professor-avatar large">${initials(professor.name)}</div>
       <div><h3>${escapeHtml(professor.name)}</h3><p>${escapeHtml(professor.title)}</p></div>
-      ${rating ? `<a class="directory-rating" href="${rating.url}" target="_blank" rel="noreferrer" aria-label="${rating.rating.toFixed(1)} out of 5 from ${rating.count} Rate My Professors ratings for ${escapeHtml(professor.name)}">${icons.star}<strong>${rating.rating.toFixed(1)}</strong><span>RMP</span></a>` : ''}
+      ${ratingBadge(professor.name, rating, true)}
     </div>
-    ${summary ? `<p class="professor-summary">${escapeHtml(summary)}</p>` : '<p class="professor-summary pending">Background profile is not yet available from a matched official faculty page.</p>'}
+    ${summary ? `<p class="professor-summary">${escapeHtml(summary)}</p>` : `<p class="professor-summary pending">${teaching.length ? 'Teaching ' + escapeHtml(teaching.join(' · ')) : 'No faculty biography available.'}</p>`}
     ${highlights.length ? `<div class="expertise-tags">${highlights.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div>` : ''}
     <div class="teaching-row"><span>Teaching ${scheduleData.metadata.term.replace(' Semester', '')}</span><strong>${professor.courses.length ? `${professor.courses.slice(0, 3).join(' · ')}${professor.courses.length > 3 ? ` +${professor.courses.length - 3}` : ''}` : 'No sections listed'}</strong></div>
     <button type="button" class="professor-card-action" data-open-professor="${escapeHtml(professor.name)}">View profile ${icons.arrow}</button>
@@ -309,11 +324,15 @@ function initials(name) {
   return name.split(' ').map((part) => part[0]).slice(0, 2).join('');
 }
 
+function instructorLink(name) {
+  return name === 'Staff' ? 'Staff' : `<button class="inline-professor-link" type="button" data-open-professor="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+}
+
 function sectionRow(course, section) {
   const topic = course.sectionTopics?.[section.classNumber];
   return `<div>
     <b>Section ${section.section}<br>#${section.classNumber}</b>
-    <span>${topic ? `${escapeHtml(topic)} · ${section.units} units<br>` : ''}${escapeHtml(section.time || 'Time TBA')}${section.location ? `<br>${escapeHtml(section.location)}` : ''}</span>
+    <span>${topic ? `${escapeHtml(topic)} · ${section.units} units<br>` : ''}${section.coInstructors?.length ? `With ${section.coInstructors.map(instructorLink).join(', ')}<br>` : ''}${escapeHtml(section.time || 'Time TBA')}${section.location ? `<br>${escapeHtml(section.location)}` : ''}</span>
     <span>${escapeHtml(section.mode.replace('Lecture, ', '') || 'Mode TBA')}</span>
   </div>`;
 }
@@ -330,8 +349,8 @@ function professorSection(course) {
     return `<article class="professor-card">
       <div class="professor-avatar">${name === 'Staff' ? '?' : name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div>
       <div class="professor-info">
-        <div class="professor-heading"><h4>${name === 'Staff' ? 'Staff' : `<button class="inline-professor-link" type="button" data-open-professor="${escapeHtml(name)}">${escapeHtml(name)}</button>`}</h4>${rating ? `<a class="rating-badge" href="${rating.url}" target="_blank" rel="noreferrer" aria-label="View ${name} on Rate My Professors">${icons.star}<strong>${rating.rating.toFixed(1)}</strong><span>/ 5</span></a>` : '<span class="rating-missing">No rating matched</span>'}</div>
-        ${rating ? `<p class="rating-detail">${rating.count} student ${rating.count === 1 ? 'rating' : 'ratings'} · ${rating.wouldTakeAgain}% would take again · ${rating.difficulty.toFixed(1)} difficulty</p>` : '<p class="rating-detail">Schedule listing found, but no verified Rate My Professors profile was matched.</p>'}
+        <div class="professor-heading"><h4>${instructorLink(name)}</h4>${ratingBadge(name, rating)}</div>
+        <p class="rating-detail">${ratingSummary(rating)}</p>
         <div class="section-list">${taughtSections.map((section) => sectionRow(course, section)).join('')}</div>
       </div>
     </article>`;
@@ -428,12 +447,12 @@ function openProfessor(name) {
       ${professor.career ? `<section class="profile-section"><span>Career & work</span><p>${escapeHtml(professor.career)}</p></section>` : ''}
       ${professor.education.length ? `<section class="profile-section"><span>Education</span><ul>${professor.education.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>` : ''}
       ${professor.research.length ? `<section class="profile-section"><span>Research & expertise</span><div class="expertise-tags profile-tags">${professor.research.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div></section>` : ''}
-    ` : `<div class="unverified-profile"><strong>Biography coming soon</strong><p>${escapeHtml(professor.name)} appears in the current CPP schedule, but Bronco Classes has not yet matched a detailed official faculty biography. Teaching information below is still available.</p></div>`}
+    ` : `<div class="unverified-profile"><strong>Biography unavailable</strong><p>We haven’t found an official faculty biography for ${escapeHtml(professor.name)}.</p></div>`}
     <section class="profile-section teaching-profile"><span>Current teaching</span>${professor.courses.length ? '' : `<p>No sections listed for ${scheduleData.metadata.term}.</p>`}<div class="profile-course-list">${professor.courses.map((code) => {
       const course = activeCourses().find((item) => item.code === code);
       return `<button type="button" data-course="${code}"><b>${code}</b><span>${course ? escapeHtml(course.title) : 'View current sections'}</span>${icons.arrow}</button>`;
     }).join('')}</div></section>
-    ${rating ? `<section class="profile-section rating-profile"><span>Student ratings</span><a href="${rating.url}" target="_blank" rel="noreferrer">${icons.star}<strong>${rating.rating.toFixed(1)} / 5</strong><small>${rating.count} ${rating.count === 1 ? 'rating' : 'ratings'} · ${rating.wouldTakeAgain}% would take again · ${rating.difficulty.toFixed(1)} difficulty</small>${icons.external}</a></section>` : ''}
+    ${rating ? `<section class="profile-section rating-profile"><span>Student ratings</span><a href="${rating.url}" target="_blank" rel="noreferrer">${icons.star}<strong>${rating.count ? rating.rating.toFixed(1) + ' / 5' : 'RMP'}</strong><small>${ratingSummary(rating)}</small>${icons.external}</a></section>` : ''}
     <div class="profile-source"><p>${professor.verifiedProfile ? 'Background summarized from this official CPP faculty source.' : 'Check the department directory for additional faculty information.'}</p><a href="${professor.source}" target="_blank" rel="noreferrer">View official CPP source ${icons.external}</a></div>
     <p class="data-note">Course assignments reflect the ${scheduleData.metadata.term} public schedule and may change. Third-party ratings are student opinions and are shown separately from university-provided information.</p>`;
   const backdrop = document.querySelector('.modal-backdrop');

@@ -3,7 +3,7 @@ export const gpaData = {
     source: 'https://myclassgrades.com/school/cpp',
     sourceName: 'MyClassGrades',
     accessed: '2026-11-29',
-    accessedBySubject: { ME: '2026-12-18' },
+    accessedBySubject: { CHE: '2026-12-18', ME: '2026-12-18' },
     note: 'MyClassGrades describes these as historical CPP grade records released under the California Public Records Act and aggregated by course. Coverage currently runs from Fall 2018 through Summer 2026. MyClassGrades is independent of Cal Poly Pomona.'
   },
   courses: {
@@ -172,7 +172,36 @@ export const gpaData = {
     'ME 6940': null,
     'ME 6950': null,
     'ME 6960': null,
-    'ME 6990': null
+    'ME 6990': null,
+
+    // MyClassGrades CPP Chemical Engineering, matched by exact course code.
+    'CHE 1311': { average: 2.95, records: 900 },
+    'CHE 1321': { average: 3.03, records: 728 },
+    'CHE 1411L': { average: 2.94, records: 963 },
+    'CHE 1421L': { average: 3.09, records: 759 },
+    'CHE 2011': { average: 2.50, records: 919 },
+    'CHE 2021': { average: 2.91, records: 612 },
+    'CHE 2301': { average: 2.90, records: 1459 },
+    'CHE 2301L': { average: 3.43, records: 1486 },
+    'CHE 2851': { average: 2.44, records: 622 },
+    'CHE 3021': { average: 3.03, records: 542 },
+    'CHE 3031': { average: 3.06, records: 569 },
+    'CHE 3040': { average: 2.66, records: 709 },
+    'CHE 3111W': { average: 2.50, records: 62 },
+    'CHE 3121': { average: 2.68, records: 568 },
+    'CHE 3221LW': { average: 3.81, records: 76 },
+    'CHE 3331L': { average: 3.61, records: 592 },
+    'CHE 4000': null,
+    'CHE 4251': { average: 2.44, records: 626 },
+    'CHE 4260': { average: 2.79, records: 604 },
+    'CHE 4321': null,
+    'CHE 4361L': { average: 3.60, records: 596 },
+    'CHE 4450': { average: 2.60, records: 720 },
+    'CHE 4450L': { average: 3.16, records: 660 },
+    'CHE 4451': { average: 3.40, records: 652 },
+    'CHE 4451L': { average: 3.49, records: 671 },
+    'CHE 4631': { average: 3.82, records: 384 },
+    'CHE 4801A': { average: 3.50, records: 594 }
   }
 };
 

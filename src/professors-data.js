@@ -1,9 +1,11 @@
+import { cheFaculty } from './che-faculty.js';
 import { meFaculty } from './me-faculty.js';
 
 // Biographical fields are curated from the linked official CPP sources.
 // Instructors without an entry here are still discoverable through schedule data.
 export const professorProfiles = {
   ...meFaculty,
+  ...cheFaculty,
   'Abdelfattah Amamra': {
     title: 'Associate Professor',
     email: 'aamamra@cpp.edu',
