@@ -1,6 +1,63 @@
+import { professorProfiles } from './professors-data.js';
+import { firstLastName, namesMatch, normalizeName } from './name-matching.js';
+import { professorRatings } from './ratings-data.js';
+
+const ratingsByName = new Map();
+const ratingsByFirstLast = new Map();
+for (const [name, rating] of Object.entries(professorRatings)) {
+  ratingsByName.set(normalizeName(name), rating);
+  const alias = professorProfiles[name]?.scheduleName;
+  if (alias) ratingsByName.set(normalizeName(alias), rating);
+  // An abbreviated name is only useful if it identifies a single profile.
+  const key = firstLastName(name);
+  ratingsByFirstLast.set(key, ratingsByFirstLast.has(key) ? undefined : rating);
+}
+
+export function ratingFor(name) {
+  return ratingsByName.get(normalizeName(name)) || ratingsByFirstLast.get(firstLastName(name));
+}
+
+export function professorsForSchedule(department, scheduleData) {
+  const faculty = department.faculty || [];
+  const directoryNames = new Map();
+  for (const name of faculty) {
+    directoryNames.set(firstLastName(name), name);
+    const alias = professorProfiles[name]?.scheduleName;
+    if (alias) directoryNames.set(firstLastName(alias), name);
+  }
+
+  const taughtCourses = Object.values(scheduleData.courses).flat().reduce((result, section) => {
+    if (section.instructor === 'Staff') return result;
+    const name = directoryNames.get(firstLastName(section.instructor)) || section.instructor;
+    result[name] ||= new Set();
+    result[name].add(section.code);
+    return result;
+  }, {});
+
+  for (const name of faculty) taughtCourses[name] ||= new Set();
+
+  return Object.entries(taughtCourses).map(([name, courseSet]) => {
+    const profile = professorProfiles[name] || Object.entries(professorProfiles).find(([profileName]) => namesMatch(profileName, name))?.[1];
+    return {
+      name,
+      scheduleName: profile?.scheduleName,
+      title: profile?.title || 'Instructor',
+      email: profile?.email || '',
+      office: profile?.office || '',
+      education: profile?.education || [],
+      career: profile?.career || '',
+      research: profile?.research || [],
+      source: profile?.source || department.metadata.directorySource,
+      verifiedProfile: Boolean(profile),
+      courses: [...courseSet].sort()
+    };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
 function searchableText(professor) {
   return [
     professor.name,
+    professor.scheduleName,
     professor.title,
     professor.career,
     ...(professor.research || []),

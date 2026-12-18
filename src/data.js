@@ -1,3 +1,4 @@
+import { meDepartment } from './me-data.js';
 import { scheduleData as fallSchedule } from './schedule-data.js';
 import { scheduleData as springSchedule } from './schedule-data-spring-2027.js';
 import { scheduleData as eceFallSchedule } from './ece-schedule-data.js';
@@ -160,6 +161,7 @@ export const departmentDefinitions = {
     scheduleDataByTerm: eceScheduleDataByTerm,
     metadata: { department: 'Electrical & Computer Engineering', directorySource: 'https://www.cpp.edu/engineering/departments-programs/ece/index.shtml', checked: 'October 22, 2026' }
   },
+  ME: meDepartment,
   CIS: {
     id: 'CIS', college: 'College of Business Administration', name: 'Computer Information Systems', monogram: 'CIS',
     description: 'Business applications, analytics, information systems, and cybersecurity',

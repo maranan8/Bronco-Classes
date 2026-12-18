@@ -1,0 +1,29 @@
+# Major queue
+
+Add one unchecked line per major, highest priority first. The major name is enough. Include the CPP subject code, college, faculty link, or expected section count for a specific term if you know them.
+
+Ask Codex to **“Implement the next unchecked major in MAJORS.md.”** To do several at once, specify a number. To add one directly, say **“Add [major] to MAJORS.md and implement it now.”**
+
+## Queue
+
+<!-- Paste new lines here. Only unchecked items in this section are pending. -->
+- [x] Mechanical Engineering (ME) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/me/faculty.shtml) | Spring 2027, 190 sections
+
+## Examples to copy
+
+Use either format. These examples are outside the queue.
+
+```md
+- [ ] Civil Engineering
+- [ ] Major name (CODE) | College name | [Faculty](URL) | Spring 2027, N sections
+```
+
+## Implementation instructions
+
+1. Pick the first unchecked item in **Queue** unless the request names a major. If the queue is empty, ask which major to add. Check existing departments first to avoid duplicating a shared subject. Verify missing details with CPP.
+2. Import each term in [the app’s term list](src/schedule-data-terms.js) from the [CPP Schedule](https://schedule.cpp.edu/). Use the [README import example](README.md#schedule-imports) with the correct subject, term ID, and a separate output path for each snapshot. Omitting the output path can overwrite the CS snapshot. Count unique class numbers per term separately from course codes. Investigate and report discrepancies with any expected count. Keep the actual CPP results.
+3. Follow [Mechanical Engineering](src/me-data.js) for course and professor navigation under the correct college. Preserve lab and activity suffixes, special topics, units, meeting details, and term filters. Include faculty and adjuncts from the official directory and named instructors from all imported terms. Match verified name variants without duplicating people. Exclude unassigned “Staff” from the directory.
+4. Look up every distinct course code on [MyClassGrades](https://myclassgrades.com/school/cpp). Save the historical GPA, record count, source link, and date checked. Keep missing records unavailable.
+5. Search [Rate My Professors at CPP](https://www.ratemyprofessors.com/school/13914) for every instructor. Check alternate names, campus, and teaching history. Save each verified profile URL, rating, rating count, difficulty, and would-take-again percentage when published. Leave uncertain matches unlinked.
+6. Add regression tests and run `npm test` and `npm run build`. Check both catalogs in the browser, including term counts, filters, and source links. Update the README and tracked build output as appropriate.
+7. Check off the item after implementation and verification. Report sections and course codes by term, GPA and rating coverage, and any missing or ambiguous courses and instructors. Include course codes beside unmatched instructors for manual lookup. Missing public records alone can stay unresolved. If a source was inaccessible, distinguish that from a confirmed missing listing.
