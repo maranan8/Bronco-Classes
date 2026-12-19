@@ -124,6 +124,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .department-picker .department-stats { margin-left: 0; justify-self: end; white-space: nowrap; color: var(--muted); font-size: 11px; }
 .course-browse { margin-top: 42px; }
 .course-browse-heading { margin-bottom: 18px; }
+.shared-courses { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.shared-courses a { color: var(--green-2); font-weight: 700; }
 .catalog-switcher { max-width: 1500px; margin: 0 auto; padding: 72px clamp(24px, 7vw, 108px) 78px; }
 .catalog-switcher-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
 .catalog-switcher-button { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: inherit; text-align: left; cursor: pointer; transition: .2s; }
@@ -300,7 +302,7 @@ footer > div:first-child p { margin: 20px 0 0; color: #97b6a5; font-size: 13px; 
 .auth-form button:disabled, .profile-form button:disabled { cursor: wait; opacity: .65; }
 .form-error { margin: 0; padding: 10px 12px; border-radius: 8px; background: #fff0ed; color: #a52d20; font-size: 12px; }
 :root[data-theme="dark"] .form-error { background: #40231e; color: #ffaaa0; }
-.form-error[hidden] { display: none; }
+.profile-form label[hidden], .form-error[hidden] { display: none; }
 .auth-confirmation { padding: 25px; border-radius: 12px; background: var(--green-3); text-align: center; }
 .auth-confirmation strong { color: var(--green-2); font: 700 19px 'Manrope'; }
 .auth-confirmation p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }

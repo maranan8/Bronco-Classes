@@ -69,7 +69,8 @@ export async function signOut() {
 export async function loadUserData(userId) {
   const client = requireClient();
   const [profileResult, savedResult, completedResult] = await Promise.all([
-    client.from('profiles').select('display_name, major, class_year').eq('id', userId).maybeSingle(),
+    // Reading the user's row also works before the optional catalog_year migration.
+    client.from('profiles').select('*').eq('id', userId).maybeSingle(),
     client.from('saved_courses').select('course_code').eq('user_id', userId),
     client.from('completed_courses').select('course_code').eq('user_id', userId).order('course_code')
   ]);
@@ -101,9 +102,10 @@ export async function saveProfile(userId, profile, completedCourses) {
   const client = requireClient();
   const { error: profileError } = await client.from('profiles').upsert({
     id: userId,
-    display_name: profile.displayName.trim(),
-    major: profile.major.trim() || null,
-    class_year: profile.classYear || null,
+    display_name: profile.display_name,
+    major: profile.major,
+    class_year: profile.class_year,
+    ...(Object.hasOwn(profile, 'catalog_year') ? { catalog_year: profile.catalog_year } : {}),
     updated_at: new Date().toISOString()
   }, { onConflict: 'id' });
   if (profileError) throw profileError;

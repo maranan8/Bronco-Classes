@@ -180,7 +180,32 @@ export const profileIds = {
   "Stefan Bund": 2398844,
   "Curtis Carpenter": 2833643,
   "Santos Galvez": 2840801,
-  "Jill Miller": 2525460
+  "Jill Miller": 2525460,
+  "Ali Kowsari": 2792391,
+  "Anthony Kim": 2579575,
+  "Ava-Kathryn Capossela": 3102714,
+  "Belarmina Richards": 2404427,
+  "Chie Ishihara": 2231578,
+  "Elif Ozkaya": 2552590,
+  "Frank Bryant": 1703116,
+  "H. Erkan Ozkaya": 1691239,
+  "Jae Jung": 1539452,
+  "James Oakley": 1956107,
+  "Jenny Feng": 2689011,
+  "Jing Hu": 1448319,
+  "L. Lin Ong": 2262346,
+  "Megan Good": 2679210,
+  "Michael Assumma": 2702130,
+  "Michael Becker": 2881008,
+  "Olga Di Franco": 2292591,
+  "Randy Stein": 2054356,
+  "Tarique Hossain": 2237121,
+  "Xin Liu": 1549709,
+  "Yufan Lin": 2831493,
+  "Michael Topper": 3137721,
+  "Shih-Tang Hwu": 2983151,
+  "Michelle Yoo": 2652416,
+  "Yi Xie": 2910534
 };
 
 export function profileUrl(id) {

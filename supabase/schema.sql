@@ -8,6 +8,10 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- The starting year of the student's catalog. Existing students choose their own year.
+alter table public.profiles add column if not exists catalog_year smallint
+  check (catalog_year between 2000 and 2200);
+
 create table if not exists public.saved_courses (
   user_id uuid not null references auth.users(id) on delete cascade,
   course_code text not null,

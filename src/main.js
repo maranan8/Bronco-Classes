@@ -1,6 +1,7 @@
 import './styles.css';
 import { inject } from '@vercel/analytics';
 import { departmentDefinitions } from './data.js';
+import { majors, findMajor, catalogSelection, profileFields } from './majors.js';
 import { sectionInstructors } from './department-courses.js';
 
 // Initialize Vercel Analytics
@@ -46,7 +47,8 @@ const icons = {
 };
 
 const requestedParams = new URLSearchParams(location.search);
-const initialDepartmentId = departmentDefinitions[requestedParams.get('department')] ? requestedParams.get('department') : 'CS';
+const selection = catalogSelection(requestedParams);
+const courseSelection = selection.major || selection.department || departmentDefinitions.CS;
 const routePath = location.pathname.replace(/\/+$/, '') || '/';
 const isProfessorPage = routePath === '/professors';
 const isHome = routePath === '/';
@@ -56,14 +58,14 @@ const allCourses = [...courseIndex.values()];
 let state = {
   query: '',
   catalogView: isProfessorPage || requestedParams.get('view') === 'professors' ? 'professors' : 'courses',
-  departmentId: initialDepartmentId,
+  departmentId: selection.department?.id || 'CS',
   area: 'All areas',
   level: 'All levels',
   scheduleTermId: defaultScheduleTermId,
   favoritesOnly: false,
   professorQuery: '',
-  courseDepartmentOpen: routePath === '/courses' || Boolean(requestedParams.get('department')),
-  professorDepartmentOpen: isProfessorPage && Boolean(requestedParams.get('department')),
+  courseDepartmentOpen: routePath === '/courses' || Boolean(selection.department),
+  professorDepartmentOpen: isProfessorPage && Boolean(selection.department),
   favorites: new Set(JSON.parse(localStorage.getItem('bronco-favorites') || '[]')),
   user: null,
   profile: null,
@@ -94,6 +96,29 @@ function logo() {
     <span class="brand-mark"><span>B</span></span>
     <span>Bronco Classes</span>
   </a>`;
+}
+
+function catalogCards(professors = false) {
+  const choices = professors ? Object.values(departmentDefinitions) : majors;
+  const colleges = new Map();
+  for (const item of choices) {
+    const department = professors ? item : item.department;
+    const { college } = department;
+    if (!colleges.has(college)) colleges.set(college, []);
+    const attribute = professors ? 'data-select-professor-department' : 'data-select-major';
+    const count = professors
+      ? professorsForSchedule(department, department.scheduleDataByTerm[defaultScheduleTermId]).length + ' instructors'
+      : department.courses.length + ' courses';
+    colleges.get(college).push(`
+      <button type="button" class="department-picker" ${attribute}="${item.id}">
+        <span class="department-monogram">${item.monogram || item.id}</span>
+        <span class="department-copy"><strong>${item.name}</strong><span>${item.description}</span></span>
+        <span class="department-stats">${count}</span>${icons.arrow}
+      </button>`);
+  }
+  return [...colleges].map(([college, cards]) =>
+    `<section class="college-group"><p class="college-group-label">${college}</p>${cards.join('')}</section>`
+  ).join('');
 }
 
 function layout() {
@@ -144,20 +169,21 @@ function layout() {
             <p class="section-kicker">Explore the catalog</p>
             <h2>Course catalog</h2>
           </div>
-          <p class="catalog-intro">Choose a department to browse its courses, schedules, and instructors.</p>
+          <p class="catalog-intro">Choose a major to browse courses, schedules, and instructors.</p>
         </div>
         <section class="department-options" aria-labelledby="department-options-title">
-          <div class="department-options-heading"><p class="section-kicker">Choose a department</p><h3 id="department-options-title">Browse by department</h3></div>
-          <div class="department-pickers" aria-label="Departments">
-          ${Object.entries(Object.groupBy ? Object.groupBy(Object.values(departmentDefinitions), (item) => item.college) : Object.values(departmentDefinitions).reduce((groups, item) => ({ ...groups, [item.college]: [...(groups[item.college] || []), item] }), {})).map(([college, items]) => `<section class="college-group"><p class="college-group-label">${college}</p>${items.map((item) => `<button type="button" class="department-picker ${item.id === state.departmentId ? 'active' : ''}" data-select-department="${item.id}"><span class="department-monogram">${item.monogram}</span><span class="department-copy"><strong>${item.name}</strong><span>${item.description}</span></span><span class="department-stats"><b>${item.courses.length}</b> courses</span>${icons.arrow}</button>`).join('')}</section>`).join('')}
+          <div class="department-options-heading"><p class="section-kicker">Choose a major</p><h3 id="department-options-title">Browse by major</h3></div>
+          <div class="department-pickers" aria-label="Majors">
+            ${catalogCards()}
           </div>
         </section>
         <section class="course-browse" aria-labelledby="course-browse-title">
-          <div class="course-browse-heading"><p class="section-kicker">Course catalog</p><h3 id="course-browse-title">${isHome ? 'All departments' : department().name + ' courses'}</h3></div>
+          <div class="course-browse-heading"><p class="section-kicker">Course catalog</p><h3 id="course-browse-title">${isHome ? 'All departments' : courseSelection.name + ' courses'}</h3></div>
+          ${!isHome && selection.major && selection.major.id !== department().id ? `<p class="shared-courses">Showing all ${department().id} courses. Degree requirements vary by major and catalog year. <a href="/professors?department=${department().id}">Browse ${department().id} professors</a></p>` : ''}
         <article class="department-component course-department">
           <button class="department-toggle" type="button" data-department-toggle="courses" aria-expanded="${state.courseDepartmentOpen}" aria-controls="course-department-panel">
-            <span class="department-monogram">${department().monogram}</span>
-            <span class="department-copy"><small>${department().college}</small><strong>${department().name}</strong><span>${department().description}</span></span>
+            <span class="department-monogram">${courseSelection.monogram || courseSelection.id}</span>
+            <span class="department-copy"><small>${department().college}</small><strong>${courseSelection.name}</strong><span>${courseSelection.description}</span></span>
             <span class="department-stats"><b>${activeCourses().length}</b> courses</span>
             <span class="department-chevron">${icons.arrow}</span>
           </button>
@@ -187,7 +213,7 @@ function layout() {
         <section class="professor-options" aria-labelledby="professor-options-title">
           <div class="department-options-heading"><p class="section-kicker">Choose a department</p><h3 id="professor-options-title">Browse professors by department</h3></div>
           <div class="department-pickers" aria-label="Professor departments">
-          ${Object.entries(Object.groupBy ? Object.groupBy(Object.values(departmentDefinitions), (item) => item.college) : Object.values(departmentDefinitions).reduce((groups, item) => ({ ...groups, [item.college]: [...(groups[item.college] || []), item] }), {})).map(([college, items]) => `<section class="college-group"><p class="college-group-label">${college}</p>${items.map((item) => `<button type="button" class="department-picker ${item.id === state.departmentId ? 'active' : ''}" data-select-professor-department="${item.id}"><span class="department-monogram">${item.monogram}</span><span class="department-copy"><strong>${item.name}</strong><span>${item.description}</span></span><span class="department-stats"><b>${item.courses.length}</b> courses</span>${icons.arrow}</button>`).join('')}</section>`).join('')}
+            ${catalogCards(true)}
           </div>
         </section>
         <div class="professor-browse">
@@ -532,7 +558,13 @@ function openProfile() {
   state.selected = null;
   state.selectedType = 'profile';
   const profile = state.profile || {};
-  const classYears = Array.from({ length: 10 }, (_, index) => new Date().getFullYear() - 2 + index);
+  const year = new Date().getFullYear();
+  const classYears = Array.from({ length: 10 }, (_, index) => year - 2 + index);
+  if (profile.class_year && !classYears.includes(profile.class_year)) classYears.push(profile.class_year);
+  const selected = findMajor(profile.major);
+  const customMajor = !selected && profile.major;
+  const catalogYears = Array.from({ length: year + 2 - 2000 }, (_, index) => year + 1 - index);
+  if (profile.catalog_year && !catalogYears.includes(profile.catalog_year)) catalogYears.unshift(profile.catalog_year);
   const modal = document.querySelector('.course-modal');
   modal.innerHTML = `
     <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close profile">${icons.close}</button></div>
@@ -541,13 +573,29 @@ function openProfile() {
     <p class="auth-intro">This information is private to your account and lays the groundwork for degree progress.</p>
     <form class="profile-form">
       <div class="form-row"><label>Name<input name="displayName" autocomplete="name" maxlength="80" value="${escapeHtml(profile.display_name || '')}"></label><label>Class year<select name="classYear"><option value="">Select year</option>${classYears.map(year => `<option value="${year}" ${Number(profile.class_year) === year ? 'selected' : ''}>${year}</option>`).join('')}</select></label></div>
-      <label>Major<input name="major" maxlength="120" value="${escapeHtml(profile.major || '')}" placeholder="Computer Science"></label>
+      <label>Major<select name="major">
+        <option value="">Select major</option>
+        ${majors.map(major => `<option value="${major.id}" ${selected === major ? 'selected' : ''}>${major.name} (${major.id})</option>`).join('')}
+        <option value="other" ${customMajor ? 'selected' : ''}>Other major</option>
+      </select></label>
+      <label class="other-major" ${customMajor ? '' : 'hidden'}>Major name<input name="otherMajor" maxlength="120" value="${escapeHtml(customMajor || '')}" ${customMajor ? 'required' : 'disabled'}></label>
+      ${Object.hasOwn(profile, 'catalog_year') ? `<label>Catalog year (optional)<select name="catalogYear">
+        <option value="">Not sure yet</option>
+        ${catalogYears.map(start => `<option value="${start}" ${profile.catalog_year === start ? 'selected' : ''}>${start}–${start + 1}</option>`).join('')}
+      </select><small>Choose the catalog that applies to your major’s requirements. This can differ from your class year.</small></label>` : ''}
       <label>Courses already taken<textarea name="completedCourses" rows="4" placeholder="CS 1300, CS 1400, MAT 1140">${escapeHtml(state.completedCourses.join(', '))}</textarea><small>Enter course codes separated by commas. These will power the future degree progress tracker.</small></label>
       <p class="form-error" role="alert" hidden></p>
       <div class="profile-actions"><button class="primary-button" type="submit">Save profile</button><button class="secondary-button sign-out-button" type="button">Log out</button></div>
     </form>`;
   document.querySelector('.modal-backdrop').hidden = false;
   document.body.classList.add('modal-open');
+  modal.querySelector('[name="major"]').addEventListener('change', event => {
+    const other = event.target.value === 'other';
+    const field = modal.querySelector('[name="otherMajor"]');
+    field.closest('label').hidden = !other;
+    field.disabled = !other;
+    field.required = other;
+  });
   modal.querySelector('input').focus();
 }
 
@@ -705,8 +753,8 @@ function bindEvents() {
     layout();
     document.querySelector(state.catalogView === 'courses' ? '#catalog' : '#professors').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
-  document.querySelectorAll('[data-select-department]').forEach((button) => button.addEventListener('click', () => {
-    const params = new URLSearchParams({ department: button.dataset.selectDepartment });
+  document.querySelectorAll('[data-select-major]').forEach((button) => button.addEventListener('click', () => {
+    const params = new URLSearchParams({ major: button.dataset.selectMajor });
     window.location.href = `/courses?${params}`;
   }));
   document.querySelectorAll('[data-select-professor-department]').forEach((button) => button.addEventListener('click', () => {
@@ -835,16 +883,9 @@ function bindEvents() {
       submit.textContent = 'Saving…';
       errorBox.hidden = true;
       try {
-        await saveProfile(state.user.id, {
-          displayName: String(data.get('displayName')),
-          major: String(data.get('major')),
-          classYear: data.get('classYear') ? Number(data.get('classYear')) : null
-        }, completedCourses);
-        state.profile = {
-          display_name: String(data.get('displayName')).trim(),
-          major: String(data.get('major')).trim(),
-          class_year: data.get('classYear') ? Number(data.get('classYear')) : null
-        };
+        const profile = profileFields(data);
+        await saveProfile(state.user.id, profile, completedCourses);
+        state.profile = profile;
         state.completedCourses = completedCourses;
         updateAccountButton();
         closeModal();
@@ -925,7 +966,7 @@ function accountDataError(error) {
 const preferredTheme = localStorage.getItem('bronco-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 document.documentElement.dataset.theme = preferredTheme;
 document.body.dataset.page = routePath === '/courses' ? 'department' : routePath === '/professors' ? 'professors' : 'home';
-document.body.dataset.departmentSelected = requestedParams.has('department') ? 'true' : 'false';
+document.body.dataset.departmentSelected = selection.department ? 'true' : 'false';
 layout();
 if (authConfigured) {
   startAuth();

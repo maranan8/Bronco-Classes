@@ -11,13 +11,17 @@ See the [CS, ECE and CIS audit](MAJOR-AUDIT.md) for verified counts and remainin
 <!-- Paste new lines here. Only unchecked items in this section are pending. -->
 - [x] Computer Science (CS) | College of Science | [Faculty](https://www.cpp.edu/sci/computer-science/faculty-and-staff/permanent-faculty.shtml) | Spring 2027, 118 sections
 
-- [x] Electrical & Computer Engineering (ECE) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/ece/about_us/faculty.shtml) | Spring 2027, 165 sections
+- [x] Electrical Engineering (EE) | Shared subject ECE | College of Engineering | [Faculty](https://www.cpp.edu/engineering/ece/about_us/faculty.shtml) | Spring 2027, 165 sections
+
+- [x] Computer Engineering (CpE) | Shared subject ECE | College of Engineering | [Faculty](https://www.cpp.edu/engineering/ece/about_us/faculty.shtml) | Spring 2027, 165 sections
 
 - [x] Computer Information Systems (CIS) | College of Business Administration | [Faculty](https://www.cpp.edu/cba/computer-information-systems/faculty/faculty-staff-directory.shtml) | Spring 2027, 73 sections
 
 - [x] Mechanical Engineering (ME) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/me/faculty.shtml) | Spring 2027, 190 sections
 
 - [x] Chemical Engineering (CHE) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/cme/about-us/faculty.shtml) | Spring 2027, 57 sections
+
+- [x] Marketing Management (MM) | Shared subject IBM | College of Business Administration | [Faculty](https://www.cpp.edu/cba/international-business-marketing/faculty-staff/ibm-faculty.shtml) | Spring 2027, 68 sections
 
 - [ ] Aerospace Engineering (ARO) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/aro/about/faculty.shtml) | Spring 2027, 96 sections
 
@@ -31,6 +35,12 @@ Use either format. These examples are outside the queue.
 - [ ] Civil Engineering
 - [ ] Major name (CODE) | College name | [Faculty](URL) | Spring 2027, N sections
 ```
+
+## Shared departments and catalog years
+
+- For a shared department, add one queue entry per major with its major code and shared CPP subject. The section count applies once to the subject.
+- Register every major in the department’s `sharedMajors` list in [src/majors.js](src/majors.js). Reuse the existing department’s courses, professor directory, grade records, ratings and refresh jobs. Skip duplicate imports when adding a major that already has a current shared subject.
+- Both EE and CpE browse all ECE courses. Verify degree requirements separately for each major and academic catalog year before adding requirement labels. Keep older catalogs intact and leave unknown years unclassified. A student's class year and the schedule term cannot determine their catalog year.
 
 ## Implementation instructions
 

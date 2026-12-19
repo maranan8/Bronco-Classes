@@ -1,3 +1,4 @@
+import { ibmFaculty } from './ibm-faculty.js';
 import { cheFaculty } from './che-faculty.js';
 import { meFaculty } from './me-faculty.js';
 
@@ -283,4 +284,4 @@ export const eceFaculty = {
 };
 
 // Maini has separate CS and CIS directory entries with different titles and offices.
-export const professorProfiles = { ...meFaculty, ...cheFaculty, ...csFaculty, ...cisFaculty, ...eceFaculty };
+export const professorProfiles = { ...ibmFaculty, ...meFaculty, ...cheFaculty, ...csFaculty, ...cisFaculty, ...eceFaculty };

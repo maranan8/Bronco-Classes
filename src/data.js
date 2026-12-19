@@ -1,3 +1,4 @@
+import { ibmDepartment } from './ibm-data.js';
 import { cheDepartment } from './che-data.js';
 import { meDepartment } from './me-data.js';
 import { scheduleDataByTerm } from './schedule-data-terms.js';
@@ -126,6 +127,7 @@ export const departmentDefinitions = {
   },
   ME: meDepartment,
   CHE: cheDepartment,
+  IBM: ibmDepartment,
   CIS: {
     id: 'CIS', college: 'College of Business Administration', name: 'Computer Information Systems', monogram: 'CIS',
     description: 'Business applications, analytics, information systems, and cybersecurity',
