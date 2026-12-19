@@ -147,3 +147,16 @@ export async function submitMajorRequest(request) {
   if (error) throw error;
   return true;
 }
+
+export async function submitBugReport(report) {
+  const { error } = await requireClient()
+    .from('bug_reports')
+    .insert({
+      user_id: report.userId || null,
+      summary: report.summary.trim(),
+      location: report.location?.trim() || null,
+      details: report.details.trim()
+    });
+  if (error) throw error;
+  return true;
+}

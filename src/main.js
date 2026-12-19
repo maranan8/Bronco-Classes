@@ -23,6 +23,7 @@ import {
   signInWithGoogle,
   signOut,
   signUp,
+  submitBugReport,
   submitMajorRequest,
   watchAuth
 } from './auth.js';
@@ -248,7 +249,10 @@ function layout() {
       <section class="coming-soon">
         <span class="big-cp">CPP</span>
         <div><p class="section-kicker">Growing with you</p><h2>More of Cal Poly Pomona,<br/>one department at a time.</h2><p>Explore computer science, engineering, business, and more in one student-friendly course guide.</p></div>
-        <button class="outline-button request-major">Request a major ${icons.arrow}</button>
+        <div class="coming-soon-actions">
+          <button class="outline-button request-major">Request a major ${icons.arrow}</button>
+          <button class="outline-button report-bug">Report a bug ${icons.arrow}</button>
+        </div>
       </section>
     </main>
     <footer><div>${logo()}<p>An unofficial, student-made course explorer for Cal Poly Pomona.</p></div><div class="footer-meta"><span>Made with care in Pomona, CA</span><span>Course information may change. Always verify with the official catalog.</span></div></footer>
@@ -623,6 +627,30 @@ function openMajorRequest() {
   modal.querySelector('input').focus();
 }
 
+function openBugReport() {
+  state.selected = null;
+  state.selectedType = 'bug-report';
+  const modal = document.querySelector('.course-modal');
+  modal.innerHTML = `
+    <div class="modal-controls"><button class="modal-close icon-button" type="button" aria-label="Close bug report">${icons.close}</button></div>
+    <div class="modal-code">Help improve Bronco Classes</div>
+    <h2 id="modal-title">Report a bug</h2>
+    <p class="auth-intro">Found incorrect course information or something that is not working? Tell us what happened and where you saw it.</p>
+    <form class="request-form" data-request-type="bug">
+      <label>What went wrong?<input name="summary" required maxlength="160" placeholder="For example, the instructor is listed incorrectly"></label>
+      <label>Where did you see it? <span class="optional-label">Optional</span><input name="location" maxlength="160" placeholder="For example, MAT 1300 or Professor catalog"></label>
+      <label>Details<textarea name="details" required rows="5" maxlength="1000" placeholder="Include the expected information or steps to reproduce the problem."></textarea></label>
+      <label class="request-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="primary-button request-submit" type="submit">Send bug report</button>
+    </form>`;
+  const backdrop = document.querySelector('.modal-backdrop');
+  backdrop.hidden = false;
+  backdrop.classList.remove('is-fullscreen');
+  document.body.classList.add('modal-open');
+  modal.querySelector('input').focus();
+}
+
 async function handleSession(session) {
   state.authReady = true;
   state.user = session?.user || null;
@@ -805,6 +833,7 @@ function bindEvents() {
   });
   document.querySelector('.clear-filters').addEventListener('click', clearFilters);
   document.querySelector('.request-major').addEventListener('click', openMajorRequest);
+  document.querySelector('.report-bug').addEventListener('click', openBugReport);
   document.addEventListener('submit', async (event) => {
     const requestForm = event.target.closest('.request-form');
     if (requestForm) {
@@ -817,20 +846,30 @@ function bindEvents() {
       submit.textContent = 'Submitting…';
       errorBox.hidden = true;
       try {
-        const request = {
+        const isBugReport = requestForm.dataset.requestType === 'bug';
+        const request = isBugReport ? {
+          userId: state.user?.id,
+          summary: String(data.get('summary') || ''),
+          location: String(data.get('location') || ''),
+          details: String(data.get('details') || '')
+        } : {
           userId: state.user?.id,
           majorName: String(data.get('majorName') || ''),
           college: String(data.get('college') || ''),
           comments: String(data.get('comments') || '')
         };
         if (authConfigured) {
-          await submitMajorRequest(request);
+          if (isBugReport) await submitBugReport(request);
+          else await submitMajorRequest(request);
         } else {
-          const localRequests = JSON.parse(localStorage.getItem('bronco-major-requests') || '[]');
+          const storageKey = isBugReport ? 'bronco-bug-reports' : 'bronco-major-requests';
+          const localRequests = JSON.parse(localStorage.getItem(storageKey) || '[]');
           localRequests.push({ ...request, createdAt: new Date().toISOString() });
-          localStorage.setItem('bronco-major-requests', JSON.stringify(localRequests));
+          localStorage.setItem(storageKey, JSON.stringify(localRequests));
         }
-        requestForm.innerHTML = '<div class="auth-confirmation"><strong>Request received</strong><p>Thanks for helping us decide what to build next.</p></div>';
+        requestForm.innerHTML = isBugReport
+          ? '<div class="auth-confirmation"><strong>Report received</strong><p>Thanks for helping us make Bronco Classes more accurate and reliable.</p></div>'
+          : '<div class="auth-confirmation"><strong>Request received</strong><p>Thanks for helping us decide what to build next.</p></div>';
       } catch (error) {
         errorBox.textContent = accountDataError(error);
         errorBox.hidden = false;

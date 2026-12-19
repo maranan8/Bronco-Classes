@@ -8,6 +8,9 @@ import { scheduleData as eceFallSchedule } from './ece-schedule-data.js';
 import { scheduleData as eceSpringSchedule } from './ece-schedule-data-spring-2027.js';
 import { scheduleData as eceSummerSchedule } from './ece-schedule-data-summer-2026.js';
 import { cisCourseDetails, cisScheduleDataByTerm } from './cis-data.js';
+import { aroDepartment } from './aro-data.js';
+import { mhrDepartment } from './mhr-data.js';
+import { matDepartment } from './mat-data.js';
 
 const csCourseDetails = {
   'CS 1300': { area: 'Foundations', description: 'Logic, sets, functions, relations, induction, recursion, combinatorics, graphs, and trees with applications to computer science.', tags: ['logic', 'proofs', 'discrete math'] },
@@ -135,5 +138,8 @@ export const departmentDefinitions = {
     faculty: Object.keys(cisFaculty),
     researchTopics: ['Data mining', 'Cybersecurity', 'Business analytics'],
     metadata: { department: 'Computer Information Systems', directorySource: 'https://www.cpp.edu/cba/computer-information-systems/faculty/faculty-staff-directory.shtml', checked: 'December 18, 2026' }
-  }
+  },
+  ARO: aroDepartment,
+  MHR: mhrDepartment,
+  MAT: matDepartment
 };

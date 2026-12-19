@@ -23,9 +23,11 @@ See the [CS, ECE and CIS audit](MAJOR-AUDIT.md) for verified counts and remainin
 
 - [x] Marketing Management (MM) | Shared subject IBM | College of Business Administration | [Faculty](https://www.cpp.edu/cba/international-business-marketing/faculty-staff/ibm-faculty.shtml) | Spring 2027, 68 sections
 
-- [ ] Aerospace Engineering (ARO) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/aro/about/faculty.shtml) | Spring 2027, 96 sections
+- [x] Aerospace Engineering (ARO) | College of Engineering | [Faculty](https://www.cpp.edu/engineering/aro/about/faculty.shtml) | Spring 2027, 96 sections
 
-- [ ] Mathematics (MAT) | College of Science | [Faculty](https://www.cpp.edu/sci/mathematics-statistics/faculty-and-staff/research-areas.shtml) | Spring 2027, 250 sections
+- [x] Management and Human Resources (MHR) | College of Business Administration | [Faculty](https://www.cpp.edu/cba/management-and-human-resources/faculty-staff/index.shtml) | Spring 2027, 73 sections
+
+- [x] Mathematics (MAT) | College of Science | [Faculty](https://www.cpp.edu/sci/mathematics-statistics/faculty-and-staff/research-areas.shtml) | Spring 2027, 250 sections
 
 ## Examples to copy
 

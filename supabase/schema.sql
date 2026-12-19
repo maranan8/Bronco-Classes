@@ -36,13 +36,28 @@ create table if not exists public.major_requests (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.bug_reports (
+  id bigint generated always as identity primary key,
+  user_id uuid references auth.users(id) on delete set null,
+  summary text not null check (char_length(trim(summary)) between 2 and 160),
+  location text,
+  details text not null check (char_length(trim(details)) between 2 and 1000),
+  status text not null default 'reported' check (status in ('reported', 'reviewing', 'fixed', 'closed')),
+  created_at timestamptz not null default now()
+);
+
 alter table public.profiles enable row level security;
 alter table public.saved_courses enable row level security;
 alter table public.completed_courses enable row level security;
 alter table public.major_requests enable row level security;
+alter table public.bug_reports enable row level security;
 
 drop policy if exists "Anyone can submit major requests" on public.major_requests;
 create policy "Anyone can submit major requests" on public.major_requests
+  for insert with check (user_id is null or (select auth.uid()) = user_id);
+
+drop policy if exists "Anyone can submit bug reports" on public.bug_reports;
+create policy "Anyone can submit bug reports" on public.bug_reports
   for insert with check (user_id is null or (select auth.uid()) = user_id);
 
 drop policy if exists "Users can read their own profile" on public.profiles;

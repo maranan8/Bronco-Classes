@@ -38,6 +38,8 @@ export function parseRating(html, id) {
 }
 
 const run = promisify(execFile);
+const departmentFilter = process.argv.find((arg) => arg.startsWith('--department='))
+  ?.split('=')[1].split(',').map(value => value.trim().toUpperCase()).filter(Boolean);
 
 async function requestPage(url) {
   const { stdout } = await run('curl', [
@@ -47,7 +49,7 @@ async function requestPage(url) {
   return { status: Number(stdout.slice(-3)), html: stdout.slice(0, -4) };
 }
 
-export async function refresh(source, { request = requestPage, pause = 1500, date = new Date().toISOString().slice(0, 10) } = {}) {
+export async function refresh(source, { request = requestPage, pause = 1500, concurrency = 1, date = new Date().toISOString().slice(0, 10) } = {}) {
   const { keys, snapshot, url, parse } = source;
   const next = { ...snapshot };
   const missing = [];
@@ -56,6 +58,45 @@ export async function refresh(source, { request = requestPage, pause = 1500, dat
   let checked = 0;
   let streak = 0;
   let attempted = 0;
+  if (concurrency > 1) {
+    const uniqueKeys = [...new Set(keys)];
+    for (let offset = 0; offset < uniqueKeys.length; offset += concurrency) {
+      const batch = uniqueKeys.slice(offset, offset + concurrency);
+      const results = await Promise.all(batch.map(async key => {
+        try {
+          const response = await request(url(key));
+          return { key, response };
+        } catch (error) {
+          return { key, error };
+        }
+      }));
+      attempted += batch.length;
+      for (const { key, response, error } of results) {
+        let status = response?.status;
+        try {
+          if (error) throw error;
+          if (status === 404 && !snapshot[key]) {
+            missing.push(key);
+            streak = 0;
+            continue;
+          }
+          if (status !== 200) throw new Error('HTTP ' + status);
+          const record = parse(response.html, key);
+          if (snapshot[key]?.count && record.count === 0) throw new Error('Previously rated profile now has no reviews');
+          const previous = snapshot[key];
+          if (!previous || !isDeepStrictEqual(previous, { ...record, checkedAt: previous.checkedAt })) changed.push(key);
+          next[key] = { ...record, checkedAt: date };
+          checked++;
+          streak = 0;
+        } catch (caught) {
+          const label = source.label?.(key) ?? key;
+          errors.push(label + ' — ' + caught.message.slice(0, 150));
+          if ([401, 403, 429].includes(status) || ++streak >= 5) return { next, checked, changed, missing, errors, attempted };
+        }
+      }
+    }
+    return { next, checked, changed, missing, errors, attempted };
+  }
   for (const key of new Set(keys)) {
     if (attempted > 0) await delay(pause);
     attempted++;
@@ -92,7 +133,9 @@ export function serialize(name, data) {
 
 const sources = {
   grades: {
-    keys: Object.values(departmentDefinitions).flatMap(d => d.courses.map(c => c.code)),
+    keys: Object.values(departmentDefinitions)
+      .filter(d => !departmentFilter?.length || departmentFilter.includes(d.id))
+      .flatMap(d => d.courses.map(c => c.code)),
     snapshot: grades, url: gradeUrl, parse: parseGrade, file: '../src/grade-snapshot.js'
   },
   ratings: {
@@ -109,8 +152,8 @@ export function selectedSources(choice, rmpApproval) {
 
 async function main() {
   const [choice = 'all', ...flags] = process.argv.slice(2);
-  if (!['grades', 'ratings', 'all'].includes(choice) || flags.some(f => f !== '--dry-run')) {
-    throw new Error('Usage: node scripts/refresh-data.mjs [grades|ratings|all] [--dry-run]');
+  if (!['grades', 'ratings', 'all'].includes(choice) || flags.some(f => f !== '--dry-run' && !f.startsWith('--department=') && !f.startsWith('--concurrency='))) {
+    throw new Error('Usage: node scripts/refresh-data.mjs [grades|ratings|all] [--dry-run] [--department=CODE[,CODE...]] [--concurrency=N]');
   }
   const selected = selectedSources(choice, process.env.RMP_AUTOMATION_APPROVED);
   if (choice !== 'grades' && !selected.includes('ratings')) {
@@ -121,7 +164,8 @@ async function main() {
     const source = sources[name];
     const total = new Set(source.keys).size;
     console.log(`Checking ${total} ${name}${flags.includes('--dry-run') ? ' (dry run)' : ''}…`);
-    const { next, checked, changed, missing, errors, attempted } = await refresh(source);
+    const concurrency = Number(flags.find(f => f.startsWith('--concurrency='))?.split('=')[1]) || 1;
+    const { next, checked, changed, missing, errors, attempted } = await refresh(source, { concurrency, pause: concurrency > 1 ? 0 : 1500 });
     console.log(`
 ### ${name}
 ${checked} verified, ${changed.length} new or changed, ${missing.length} unavailable, ${errors.length} errors, ${total - attempted} unattempted.

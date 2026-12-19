@@ -196,6 +196,7 @@ body[data-page="professors"][data-department-selected="false"] .professor-browse
 .coming-soon > div { position: relative; z-index: 1; }
 .coming-soon .section-kicker { color: var(--gold); }
 .coming-soon p:not(.section-kicker) { max-width: 560px; color: #c8ddd1; line-height: 1.7; }
+.coming-soon-actions { position: relative; z-index: 1; display: grid; gap: 10px; justify-items: stretch; }
 .outline-button { position: relative; z-index: 1; display: flex; align-items: center; gap: 15px; padding: 13px 17px; border: 1px solid rgba(255,255,255,.4); border-radius: 11px; background: transparent; color: white; cursor: pointer; }
 .outline-button:hover { background: white; color: var(--green); }
 .big-cp { position: absolute; left: -40px; bottom: -110px; color: rgba(255,255,255,.035); font: 800 300px/1 'Manrope'; letter-spacing: -30px; }
